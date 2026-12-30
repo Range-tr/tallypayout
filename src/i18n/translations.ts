@@ -13,6 +13,7 @@ export interface TranslationDict {
   navUsCalc: string;
   navUkCalc: string;
   navCompare: string;
+  navBulk: string;
   navHistory: string;
   navAbout: string;
   navCta: string;
@@ -129,6 +130,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUsCalc: "US Calculators",
     navUkCalc: "UK (£)",
     navCompare: "Compare",
+    navBulk: "Bulk CSV",
     navHistory: "Fee History",
     navAbout: "About",
     navCta: "Compare Profit",
@@ -254,7 +256,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUsCalc: "美国站计算器",
     navUkCalc: "英国站 (£)",
     navCompare: "多平台对比",
-    navHistory: "历史费率变更",
+    navBulk: "批量选品表",
+    navHistory: "历史费率",
     navAbout: "关于本站",
     navCta: "跨平台比价",
 
@@ -379,6 +382,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUsCalc: "EE. UU. ($)",
     navUkCalc: "Reino Unido (£)",
     navCompare: "Comparar",
+    navBulk: "Lote CSV",
     navHistory: "Historial",
     navAbout: "Acerca de",
     navCta: "Comparar Ganancia",
@@ -504,7 +508,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUsCalc: "US-Rechner ($)",
     navUkCalc: "UK (£)",
     navCompare: "Vergleich",
-    navHistory: "Gebühren-Historie",
+    navBulk: "CSV-Batch",
+    navHistory: "Historie",
     navAbout: "Über uns",
     navCta: "Gewinn vergleichen",
 
@@ -629,6 +634,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUsCalc: "US ($)",
     navUkCalc: "Royaume-Uni (£)",
     navCompare: "Comparer",
+    navBulk: "Lot CSV",
     navHistory: "Historique",
     navAbout: "À propos",
     navCta: "Comparer Profits",

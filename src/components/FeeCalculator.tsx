@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
+  Bookmark,
   Check,
   ChevronDown,
   Copy,
+  Link2,
   RotateCcw,
   ShieldCheck,
   TrendingUp,
+  X,
 } from "lucide-react";
 import { PlatformConfig } from "@/data/platforms";
 import {
@@ -18,6 +21,7 @@ import {
   ShopifyCardType,
   solveRequiredSalePrice,
 } from "@/lib/fee-engine";
+import { computeAdAndImpactMetrics } from "@/lib/bulk-csv";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/components/LanguageProvider";
 
@@ -30,6 +34,16 @@ export interface FeeCalculatorInitialValues {
   shippingMode?: ShippingMode;
   categoryId?: string;
   addons?: PlatformAddons;
+}
+
+interface SavedPreset {
+  id: string;
+  name: string;
+  salePrice: string;
+  buyerShipping: string;
+  sellerShipping: string;
+  itemCost: string;
+  shippingMode: ShippingMode;
 }
 
 function fmtMoney(val: number, sym: string): string {
@@ -74,19 +88,27 @@ function AppleSwitchRow({
 export function FeeCalculator({
   platform,
   initialValues,
+  embedded = false,
 }: {
   platform: PlatformConfig;
   initialValues?: FeeCalculatorInitialValues;
+  embedded?: boolean;
 }) {
   const { t } = useI18n();
   const sym = platform.currencySymbol;
   const isUk = platform.country === "UK";
+  const presetStorageKey = `tallypayout_presets_${platform.id}`;
 
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [reverseType, setReverseType] = useState<"profit" | "margin">("profit");
   const [targetValue, setTargetValue] = useState<string>("15");
-  const [copied, setCopied] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedImpact, setCopiedImpact] = useState(false);
   const [showFormulaDetail, setShowFormulaDetail] = useState(false);
+  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>([]);
+  const [savingPresetOpen, setSavingPresetOpen] = useState(false);
+  const [presetNameInput, setPresetNameInput] = useState("");
 
   const defaultSale = initialValues?.salePrice ?? (isUk ? 29.99 : 39.99);
   const defaultBuyerShip = initialValues?.buyerShipping ?? (isUk ? 3.5 : 5.99);
@@ -145,6 +167,46 @@ export function FeeCalculator({
   const [shopifyThirdParty, setShopifyThirdParty] = useState<boolean>(
     initialValues?.addons?.shopifyThirdPartyGateway ?? false
   );
+
+  // Hydrate shared URL query parameters & local saved presets on mount
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.has("p")) setSalePriceStr(sp.get("p") ?? String(defaultSale));
+      if (sp.has("c")) setItemCostStr(sp.get("c") ?? String(defaultCost));
+      if (sp.has("bs"))
+        setBuyerShippingStr(sp.get("bs") ?? String(defaultBuyerShip));
+      if (sp.has("ss"))
+        setSellerShippingStr(sp.get("ss") ?? String(defaultSellerShip));
+      if (sp.has("tx")) setSalesTaxStr(sp.get("tx") ?? String(defaultTax));
+      const sm = sp.get("sm");
+      if (sm === "buyer_pays" || sm === "free_shipping") setShippingMode(sm);
+      const cat = sp.get("cat");
+      if (cat && platform.categories.some((x) => x.id === cat)) {
+        setCategoryId(cat);
+      }
+      const m = sp.get("m");
+      if (m === "reverse" || m === "forward") setMode(m);
+      if (sp.has("tv")) setTargetValue(sp.get("tv") ?? "15");
+      if (sp.has("aff")) setTiktokAffiliateStr(sp.get("aff") ?? "0");
+      if (sp.has("pr")) setEbayPromotedStr(sp.get("pr") ?? "0");
+    } catch {
+      // Ignore query parsing errors
+    }
+
+    if (!embedded) {
+      try {
+        const raw = window.localStorage.getItem(presetStorageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setSavedPresets(parsed);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [platform.id]);
 
   const addons: PlatformAddons = useMemo(
     () => ({
@@ -226,6 +288,16 @@ export function FeeCalculator({
       ? forwardResult
       : reverseResult.calculation ?? forwardResult;
 
+  const adImpact = useMemo(
+    () =>
+      computeAdAndImpactMetrics(
+        platform.id,
+        activeResult.grossRevenueToSeller,
+        activeResult.netProfit
+      ),
+    [platform.id, activeResult.grossRevenueToSeller, activeResult.netProfit]
+  );
+
   const handleReset = () => {
     setSalePriceStr(String(defaultSale));
     setBuyerShippingStr(String(defaultBuyerShip));
@@ -262,14 +334,86 @@ export function FeeCalculator({
       ...activeResult.feeItems.map(
         (f) => `  - ${f.label}: -${fmtMoney(f.amount, sym)}`
       ),
-      `Net Profit: ${fmtMoney(activeResult.netProfit, sym)} (Margin: ${activeResult.profitMarginPct.toFixed(1)}%${activeResult.roiPct !== null ? `, ROI: ${activeResult.roiPct.toFixed(1)}%` : ""})`,
+      `Net Profit: ${fmtMoney(activeResult.netProfit, sym)} (Margin: ${activeResult.profitMarginPct.toFixed(1)}%${adImpact.breakEvenRoas ? `, Break-Even ROAS: ${adImpact.breakEvenRoas.toFixed(2)}x` : ""})`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2000);
     } catch {
       // Clipboard unavailable
+    }
+  };
+
+  const handleShareLink = async () => {
+    const sp = new URLSearchParams();
+    sp.set("p", salePriceStr);
+    sp.set("c", itemCostStr);
+    sp.set("bs", buyerShippingStr);
+    sp.set("ss", sellerShippingStr);
+    sp.set("tx", salesTaxStr);
+    sp.set("sm", shippingMode);
+    sp.set("cat", categoryId);
+    if (mode === "reverse") {
+      sp.set("m", "reverse");
+      sp.set("tv", targetValue);
+    }
+    if (parseNum(tiktokAffiliateStr) > 0) sp.set("aff", tiktokAffiliateStr);
+    if (parseNum(ebayPromotedStr) > 0) sp.set("pr", ebayPromotedStr);
+
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${sp.toString()}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleCopyImpactStat = async () => {
+    const verb = adImpact.perOrderDelta > 0 ? "costs an extra" : "saves";
+    const statText = `On ${platform.name}, 2026 fees (${adImpact.currentRate.toFixed(2)}%) vs ${adImpact.historicalFirstLabel} (${adImpact.historicalFirstRate.toFixed(2)}%) ${verb} ${fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}/order — or ${fmtMoney(Math.abs(adImpact.annualDeltaAt100Mo), sym)}/year at 100 sales/mo. Calculated on ${SITE_CONFIG.url}/calculators/${platform.slug}/`;
+    try {
+      await navigator.clipboard.writeText(statText);
+      setCopiedImpact(true);
+      setTimeout(() => setCopiedImpact(false), 2200);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleSavePreset = () => {
+    const trimmed = presetNameInput.trim() || `Preset #${savedPresets.length + 1}`;
+    const next: SavedPreset[] = [
+      {
+        id: `pr-${Date.now()}`,
+        name: trimmed,
+        salePrice: salePriceStr,
+        buyerShipping: buyerShippingStr,
+        sellerShipping: sellerShippingStr,
+        itemCost: itemCostStr,
+        shippingMode,
+      },
+      ...savedPresets,
+    ].slice(0, 8);
+    setSavedPresets(next);
+    setPresetNameInput("");
+    setSavingPresetOpen(false);
+    try {
+      window.localStorage.setItem(presetStorageKey, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleDeletePreset = (id: string) => {
+    const next = savedPresets.filter((p) => p.id !== id);
+    setSavedPresets(next);
+    try {
+      window.localStorage.setItem(presetStorageKey, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
     }
   };
 
@@ -293,6 +437,7 @@ export function FeeCalculator({
   const isEtsy = platform.id === "etsy" || platform.id === "etsy-uk";
   const isDepop = platform.id === "depop" || platform.id === "depop-uk";
   const isEbay = platform.id === "ebay" || platform.id === "ebay-uk";
+  const hasSignificantHistoryDelta = Math.abs(adImpact.perOrderDelta) >= 0.05;
 
   return (
     <div className="apple-card overflow-hidden">
@@ -324,13 +469,32 @@ export function FeeCalculator({
           </button>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          {!embedded && (
+            <button
+              type="button"
+              onClick={handleShareLink}
+              className="apple-btn apple-btn--tinted !min-h-[36px] !px-3.5 !text-[0.8125rem]"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  Link Copied
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Share Link
+                </>
+              )}
+            </button>
+          )}
           <button
             type="button"
             onClick={handleCopySummary}
-            className="apple-btn apple-btn--tinted !min-h-[38px] !px-4 !text-[0.875rem]"
+            className="apple-btn apple-btn--tinted !min-h-[36px] !px-3.5 !text-[0.8125rem]"
           >
-            {copied ? (
+            {copiedSummary ? (
               <>
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 {t.copied}
@@ -345,10 +509,11 @@ export function FeeCalculator({
           <button
             type="button"
             onClick={handleReset}
-            className="apple-btn apple-btn--plain !min-h-[38px] !px-3 !text-[0.875rem]"
+            aria-label={t.reset}
+            title={t.reset}
+            className="apple-btn apple-btn--plain !min-h-[36px] !px-2.5 !text-[0.8125rem]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            {t.reset}
           </button>
         </div>
       </div>
@@ -624,7 +789,7 @@ export function FeeCalculator({
             </div>
           )}
 
-          {/* Clean Platform-Specific Optional Setting */}
+          {/* Platform-Specific Optional Setting */}
           {platform.id !== "whatnot" && (
             <div
               className="rounded-[14px] p-4 space-y-3"
@@ -816,9 +981,94 @@ export function FeeCalculator({
               )}
             </div>
           )}
+
+          {/* Local Saved Product Presets (Workflow Stickiness, Zero Clutter!) */}
+          {!embedded && (
+            <div className="pt-1 flex flex-wrap items-center gap-2">
+              {!savingPresetOpen ? (
+                <button
+                  type="button"
+                  onClick={() => setSavingPresetOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.8125rem] font-medium transition-colors hover:bg-[var(--fill-2)] cursor-pointer"
+                  style={{
+                    border: "1px solid var(--border-strong)",
+                    color: "var(--label-2)",
+                  }}
+                >
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  Save Preset
+                </button>
+              ) : (
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    placeholder="e.g. Bella Tee"
+                    value={presetNameInput}
+                    onChange={(e) => setPresetNameInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleSavePreset();
+                    }}
+                    className="apple-field !min-h-[34px] !w-36 !px-3 !text-[0.8125rem] !rounded-full"
+                    autoFocus
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSavePreset}
+                    className="apple-btn apple-btn--prominent !min-h-[34px] !px-3.5 !text-[0.8125rem]"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSavingPresetOpen(false)}
+                    aria-label="Cancel"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-[var(--fill-2)] cursor-pointer"
+                    style={{ color: "var(--label-2)" }}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {savedPresets.map((preset) => (
+                <span
+                  key={preset.id}
+                  className="inline-flex items-center gap-1 rounded-full pl-3 pr-1.5 py-1 text-[0.8125rem] font-medium"
+                  style={{
+                    background: "var(--bg-2)",
+                    border: "1px solid var(--border)",
+                    color: "var(--label)",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSalePriceStr(preset.salePrice);
+                      setBuyerShippingStr(preset.buyerShipping);
+                      setSellerShippingStr(preset.sellerShipping);
+                      setItemCostStr(preset.itemCost);
+                      setShippingMode(preset.shippingMode);
+                    }}
+                    className="cursor-pointer hover:underline"
+                  >
+                    {preset.name}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeletePreset(preset.id)}
+                    aria-label={`Remove ${preset.name}`}
+                    className="inline-flex h-5 w-5 items-center justify-center rounded-full hover:bg-[var(--fill)] cursor-pointer"
+                    style={{ color: "var(--label-3)" }}
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Right: Clean, Spacious Financial Summary (Decluttered!) */}
+        {/* Right: Clean, Spacious Financial Summary */}
         <div
           className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between lg:border-l border-t lg:border-t-0"
           style={{
@@ -1034,61 +1284,172 @@ export function FeeCalculator({
               </ul>
             </div>
 
-            {/* Collapsible Monthly Volume Planner (Zero Default Clutter!) */}
-            {activeResult.netProfit > 0.05 && (
-              <details
-                className="group rounded-[18px] px-5 py-3.5"
-                style={{
-                  background: "var(--bg-cell)",
-                  border: "1px solid var(--border)",
-                }}
+            {/* Pro Seller Disclosure: Break-Even ROAS, Max CPA, Monthly Goals & Historical Fee Impact */}
+            <details
+              className="group rounded-[18px] px-5 py-3.5"
+              style={{
+                background: "var(--bg-cell)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <summary
+                className="flex cursor-pointer list-none items-center justify-between text-[0.875rem] font-semibold"
+                style={{ color: "var(--label)" }}
               >
-                <summary
-                  className="flex cursor-pointer list-none items-center justify-between text-[0.875rem] font-semibold"
-                  style={{ color: "var(--label)" }}
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <TrendingUp
-                      className="h-4 w-4"
-                      style={{ color: "var(--green-text)" }}
-                      aria-hidden="true"
-                    />
-                    {t.monthlyPlannerTitle}
-                  </span>
-                  <ChevronDown
-                    className="h-4 w-4 transition-transform group-open:rotate-180"
-                    style={{ color: "var(--label-2)" }}
+                <span className="inline-flex items-center gap-2">
+                  <TrendingUp
+                    className="h-4 w-4"
+                    style={{ color: "var(--accent-text)" }}
                     aria-hidden="true"
                   />
-                </summary>
-                <div className="mt-3 pt-3 apple-row-divider grid grid-cols-3 gap-2.5 text-center">
-                  {[1000, 3000, 5000].map((goal) => {
-                    const units = Math.ceil(goal / activeResult.netProfit);
-                    return (
-                      <div
-                        key={goal}
-                        className="rounded-[12px] px-2 py-2.5"
-                        style={{ background: "var(--bg-2)" }}
-                      >
-                        <span
-                          className="block text-[0.75rem]"
-                          style={{ color: "var(--label-2)" }}
-                        >
-                          {sym}
-                          {goal.toLocaleString()}/mo
-                        </span>
-                        <span
-                          className="block text-[1rem] font-bold tabular-nums mt-0.5"
-                          style={{ color: "var(--label)" }}
-                        >
-                          {units.toLocaleString()}
-                        </span>
-                      </div>
-                    );
-                  })}
+                  Paid Ads ROAS, Volume &amp; Fee Hike Impact
+                </span>
+                <ChevronDown
+                  className="h-4 w-4 transition-transform group-open:rotate-180"
+                  style={{ color: "var(--label-2)" }}
+                  aria-hidden="true"
+                />
+              </summary>
+
+              <div className="mt-3.5 pt-3.5 apple-row-divider space-y-4">
+                {/* Break-Even ROAS & Max Ad CPA */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div
+                    className="rounded-[12px] p-3"
+                    style={{ background: "var(--bg-2)" }}
+                  >
+                    <span
+                      className="block text-[0.75rem]"
+                      style={{ color: "var(--label-2)" }}
+                    >
+                      Max Ad CPA
+                    </span>
+                    <span
+                      className="block text-[1.0625rem] font-bold tabular-nums mt-0.5"
+                      style={{ color: "var(--label)" }}
+                    >
+                      {fmtMoney(adImpact.maxCpa, sym)}
+                    </span>
+                  </div>
+                  <div
+                    className="rounded-[12px] p-3"
+                    style={{ background: "var(--bg-2)" }}
+                  >
+                    <span
+                      className="block text-[0.75rem]"
+                      style={{ color: "var(--label-2)" }}
+                    >
+                      Break-Even ROAS
+                    </span>
+                    <span
+                      className="block text-[1.0625rem] font-bold tabular-nums mt-0.5"
+                      style={{ color: "var(--label)" }}
+                    >
+                      {adImpact.breakEvenRoas !== null
+                        ? `${adImpact.breakEvenRoas.toFixed(2)}×`
+                        : "—"}
+                    </span>
+                  </div>
                 </div>
-              </details>
-            )}
+
+                {/* Monthly Profit Volume Targets */}
+                {activeResult.netProfit > 0.05 && (
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    {[1000, 3000, 5000].map((goal) => {
+                      const units = Math.ceil(goal / activeResult.netProfit);
+                      return (
+                        <div
+                          key={goal}
+                          className="rounded-[12px] px-2 py-2"
+                          style={{ background: "var(--bg-2)" }}
+                        >
+                          <span
+                            className="block text-[0.75rem]"
+                            style={{ color: "var(--label-2)" }}
+                          >
+                            {sym}
+                            {goal.toLocaleString()}/mo
+                          </span>
+                          <span
+                            className="block text-[0.9375rem] font-bold tabular-nums mt-0.5"
+                            style={{ color: "var(--label)" }}
+                          >
+                            {units.toLocaleString()}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Historical Fee Hike / Cut Annual Impact */}
+                {hasSignificantHistoryDelta && (
+                  <div
+                    className="rounded-[12px] p-3.5 space-y-2 text-[0.8125rem]"
+                    style={{
+                      background:
+                        adImpact.perOrderDelta > 0
+                          ? "var(--red-tint)"
+                          : "var(--green-tint)",
+                    }}
+                  >
+                    <p
+                      className="leading-snug"
+                      style={{ color: "var(--label)" }}
+                    >
+                      Compared to{" "}
+                      <strong>
+                        {adImpact.historicalFirstLabel} (
+                        {adImpact.historicalFirstRate.toFixed(1)}%)
+                      </strong>
+                      , 2026 fees ({adImpact.currentRate.toFixed(1)}%){" "}
+                      {adImpact.perOrderDelta > 0 ? "cost an extra" : "save"}{" "}
+                      <strong
+                        style={{
+                          color:
+                            adImpact.perOrderDelta > 0
+                              ? "var(--red-text)"
+                              : "var(--green-text)",
+                        }}
+                      >
+                        {fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}/order
+                      </strong>{" "}
+                      — or{" "}
+                      <strong
+                        style={{
+                          color:
+                            adImpact.perOrderDelta > 0
+                              ? "var(--red-text)"
+                              : "var(--green-text)",
+                        }}
+                      >
+                        {fmtMoney(Math.abs(adImpact.annualDeltaAt100Mo), sym)}
+                        /year
+                      </strong>{" "}
+                      at 100 sales/mo.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleCopyImpactStat}
+                      className="inline-flex items-center gap-1 text-[0.75rem] font-semibold hover:underline cursor-pointer"
+                      style={{ color: "var(--accent-text)" }}
+                    >
+                      {copiedImpact ? (
+                        <>
+                          <Check className="h-3 w-3" />
+                          Copied stat!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          Copy impact stat
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </details>
           </div>
 
           {/* Single Quiet Trust Line */}

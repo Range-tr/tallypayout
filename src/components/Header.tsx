@@ -19,6 +19,7 @@ export function Header() {
     { href: `${homeHref}#calculators`, label: t.navUsCalc },
     { href: `${homeHref}#uk-calculators`, label: t.navUkCalc },
     { href: "/compare/", label: t.navCompare },
+    { href: "/bulk-calculator/", label: t.navBulk },
     { href: "/fee-history/", label: t.navHistory },
     { href: "/about/", label: t.navAbout },
   ];

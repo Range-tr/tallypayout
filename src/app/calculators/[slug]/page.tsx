@@ -15,6 +15,7 @@ import {
 import { getScenarioBySlug, SCENARIOS } from "@/data/scenarios";
 import { COMPARISON_PAIRS } from "@/data/comparisons";
 import { FeeCalculator } from "@/components/FeeCalculator";
+import { EmbedWidgetBox } from "@/components/EmbedWidgetBox";
 import { FeeHistoryTimeline } from "@/components/FeeHistoryTimeline";
 import { PlatformBadge } from "@/components/PlatformBadge";
 import { FaqSection } from "@/components/FaqSection";
@@ -158,6 +159,9 @@ export default async function CalculatorDetailPage({
           platform={platform}
           initialValues={scenario?.defaults}
         />
+
+        {/* Free Blog Embed Widget Snippet */}
+        <EmbedWidgetBox slug={platform.slug} platformName={platform.name} />
 
         {/* Scenario-Specific Insight Box */}
         {scenario && (

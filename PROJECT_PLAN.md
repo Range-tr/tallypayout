@@ -83,9 +83,9 @@
 - [x] 初始化静态站点工程（含响应式现代 UI、首页、单平台计算器、反推定价、多平台对比页、完整合规页面）
 - [x] 本地编译运行并验证核心计算逻辑、单元测试、SEO 元数据与移动端适配
 
-### Phase 2：上线与冷启动（需本人花约 30–60 分钟）
-- [ ] 购买域名并推送代码至 GitHub，绑定 Cloudflare Pages 免费上线
-- [ ] 绑定 Google Search Console 并提交 `sitemap.xml`
+### Phase 2：上线与冷启动（核心部署与收录提交已完成）
+- [x] 购买域名（`tallypayout.com`）并推送代码至 GitHub（`Range-tr/tallypayout`），绑定 Cloudflare Pages 免费上线（SSL 已激活）
+- [x] 绑定 Google Search Console（`sc-domain:tallypayout.com`）并成功提交 `sitemap.xml`（已发现 42 个页面）
 - [ ] 在独立开发者/工具目录渠道做基础曝光（获取初始外链与爬虫抓取）
 
 ### Phase 3：AI 自动化扩页与变现迭代

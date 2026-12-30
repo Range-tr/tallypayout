@@ -126,6 +126,15 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/bulk-calculator/"
+                  className="font-medium hover:underline"
+                  style={{ color: "var(--accent-text)" }}
+                >
+                  Bulk SKU CSV Workbench
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/fee-history/"
                   className="font-medium hover:underline"
                   style={{ color: "var(--accent-text)" }}

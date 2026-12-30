@@ -10,6 +10,11 @@
  *   if AI binding is not configured so client seamlessly uses local smart engine.
  */
 
+interface AiRunResult {
+  response?: string | Record<string, unknown>;
+  choices?: { message?: { content?: string } }[];
+}
+
 interface AiBinding {
   run: (
     model: string,
@@ -18,7 +23,7 @@ interface AiBinding {
       max_tokens?: number;
       temperature?: number;
     }
-  ) => Promise<{ response?: string }>;
+  ) => Promise<AiRunResult>;
 }
 
 interface Env {
@@ -30,9 +35,42 @@ interface PagesContext {
   env: Env;
 }
 
-const MODEL_ID = "@cf/meta/llama-3.1-8b-instruct-fast";
+const MODEL_CANDIDATES = [
+  "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+];
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_REQ_PER_WINDOW = 12;
+
+async function runWorkersAiText(
+  ai: AiBinding,
+  messages: { role: "system" | "user"; content: string }[],
+  maxTokens: number,
+  temperature: number
+): Promise<string | null> {
+  for (const model of MODEL_CANDIDATES) {
+    try {
+      const out = await ai.run(model, {
+        messages,
+        max_tokens: maxTokens,
+        temperature,
+      });
+      if (typeof out?.response === "string" && out.response.trim()) {
+        return out.response;
+      }
+      if (out?.response && typeof out.response === "object") {
+        return JSON.stringify(out.response);
+      }
+      const content = out?.choices?.[0]?.message?.content;
+      if (typeof content === "string" && content.trim()) {
+        return content;
+      }
+    } catch {
+      // Try next active Workers AI model
+    }
+  }
+  return null;
+}
 
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
@@ -136,16 +174,17 @@ Return JSON with keys:
   "advice": string (1-2 sharp strategic sentences in user's language; ${langInstruction})
 }`;
 
-      const out = await env.AI.run(MODEL_ID, {
-        messages: [
+      const rawText = await runWorkersAiText(
+        env.AI,
+        [
           { role: "system", content: sys },
           { role: "user", content: text },
         ],
-        max_tokens: 340,
-        temperature: 0.2,
-      });
+        340,
+        0.2
+      );
 
-      const parsed = extractJsonObject(out.response || "");
+      const parsed = rawText ? extractJsonObject(rawText) : null;
       if (!parsed) {
         return jsonResponse({ available: false, reason: "parse_failed" }, 200);
       }
@@ -171,16 +210,17 @@ Return JSON with keys:
 }
 Rules: Up to 30 rows. If shipping or monthlyUnits are omitted, use sensible defaults (buyerShipping: 0, sellerShippingCost: 5, monthlyUnits: 30, targetMarginPct: 30). If prices are in RMB/CNY, convert to USD by dividing by 7.2.`;
 
-      const out = await env.AI.run(MODEL_ID, {
-        messages: [
+      const rawText = await runWorkersAiText(
+        env.AI,
+        [
           { role: "system", content: sys },
           { role: "user", content: text },
         ],
-        max_tokens: 600,
-        temperature: 0.1,
-      });
+        600,
+        0.1
+      );
 
-      const parsed = extractJsonObject(out.response || "");
+      const parsed = rawText ? extractJsonObject(rawText) : null;
       if (!parsed || !Array.isArray(parsed.rows)) {
         return jsonResponse({ available: false, reason: "parse_failed" }, 200);
       }
@@ -197,16 +237,17 @@ Rules: Up to 30 rows. If shipping or monthlyUnits are omitted, use sensible defa
 }
 ${langInstruction}`;
 
-      const out = await env.AI.run(MODEL_ID, {
-        messages: [
+      const rawText = await runWorkersAiText(
+        env.AI,
+        [
           { role: "system", content: sys },
           { role: "user", content: `Exact 2026 seller economics: ${metricsStr}` },
         ],
-        max_tokens: 340,
-        temperature: 0.35,
-      });
+        340,
+        0.35
+      );
 
-      const parsed = extractJsonObject(out.response || "");
+      const parsed = rawText ? extractJsonObject(rawText) : null;
       if (!parsed) {
         return jsonResponse({ available: false, reason: "parse_failed" }, 200);
       }

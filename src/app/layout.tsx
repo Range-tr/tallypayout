@@ -48,6 +48,12 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs.txt"
+          href="/llms.txt"
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <ThemeProvider>

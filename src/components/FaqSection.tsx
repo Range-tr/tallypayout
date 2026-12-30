@@ -1,20 +1,30 @@
+"use client";
+
 import { ChevronDown } from "lucide-react";
 import { PlatformFaq } from "@/data/platforms";
+import { useI18n } from "@/components/LanguageProvider";
 
 export function FaqSection({
-  title = "Frequently Asked Questions",
+  title,
+  subjectName,
   faqs,
 }: {
   title?: string;
+  subjectName?: string;
   faqs: PlatformFaq[];
 }) {
+  const { t } = useI18n();
+  const resolvedTitle = subjectName
+    ? `${subjectName} — ${t.calcFaqHeadingSuffix}`
+    : title ?? t.calcFaqHeadingSuffix;
+
   return (
     <section className="space-y-3">
       <h2
         className="px-4 text-[0.8125rem] font-semibold uppercase tracking-[0.02em]"
         style={{ color: "var(--label-2)" }}
       >
-        {title}
+        {resolvedTitle}
       </h2>
       <div className="apple-list">
         {faqs.map((faq, idx) => (

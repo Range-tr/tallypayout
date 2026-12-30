@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, ChevronDown, Code2, Copy, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { useI18n } from "@/components/LanguageProvider";
 
 export function EmbedWidgetBox({
   slug,
@@ -11,6 +12,7 @@ export function EmbedWidgetBox({
   slug: string;
   platformName: string;
 }) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const embedUrl = `${SITE_CONFIG.url}/embed/${slug}/`;
   const iframeSnippet = `<iframe src="${embedUrl}" title="${platformName} Fee Calculator by ${SITE_CONFIG.name}" width="100%" height="760" style="border:0;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>`;
@@ -37,7 +39,7 @@ export function EmbedWidgetBox({
             style={{ color: "var(--accent-text)" }}
             aria-hidden="true"
           />
-          Embed this {platformName} Calculator on your blog or newsletter (Free)
+          {t.embedTogglePrefix} {platformName} {t.embedToggleSuffix}
         </span>
         <ChevronDown
           className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
@@ -51,9 +53,7 @@ export function EmbedWidgetBox({
           className="text-[0.875rem] leading-relaxed"
           style={{ color: "var(--label-2)" }}
         >
-          Writing a seller guide on WordPress, Substack, Ghost, or Notion? Copy
-          the responsive embed code below to offer a live 2026 {platformName}{" "}
-          calculator directly inside your article — always kept up to date.
+          {t.embedDescription}
         </p>
         <pre
           className="overflow-x-auto rounded-[12px] p-3.5 text-[0.75rem] leading-relaxed select-all"
@@ -61,8 +61,7 @@ export function EmbedWidgetBox({
             background: "var(--bg-2)",
             border: "1px solid var(--border)",
             color: "var(--label)",
-            fontFamily:
-              'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+            fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
           }}
         >
           <code>{iframeSnippet}</code>
@@ -76,12 +75,12 @@ export function EmbedWidgetBox({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                Embed Code Copied!
+                {t.embedCodeCopied}
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                Copy Embed Code
+                {t.embedCopyCode}
               </>
             )}
           </button>
@@ -91,7 +90,7 @@ export function EmbedWidgetBox({
             rel="noopener noreferrer"
             className="apple-btn apple-btn--tinted !min-h-[38px] !px-4 !text-[0.875rem]"
           >
-            Preview Widget
+            {t.embedPreviewWidget}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>

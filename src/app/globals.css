@@ -178,7 +178,6 @@
     background-color: var(--bg-grouped);
     color: var(--label);
     text-rendering: geometricPrecision;
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   :focus-visible {
@@ -254,7 +253,7 @@ a.apple-card:hover {
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: transform var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out;
 }
 .apple-btn:active {
   transform: scale(0.97);
@@ -370,7 +369,7 @@ a.apple-card:hover {
   font-size: 0.96875rem;
   font-weight: 500;
   line-height: 1.25;
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 .apple-field::placeholder {
   color: var(--placeholder);

@@ -24,6 +24,7 @@ import {
   SAMPLE_CSV_TEMPLATE,
 } from "@/lib/bulk-csv";
 import { ShippingMode } from "@/lib/fee-engine";
+import { useI18n } from "@/components/LanguageProvider";
 
 const STORAGE_KEY = "tallypayout_bulk_skus_v1";
 
@@ -31,7 +32,11 @@ const DEFAULT_ROWS: BulkSkuRow[] = parseBulkCsv(SAMPLE_CSV_TEMPLATE);
 
 function fmtMoney(val: number, sym: string): string {
   const sign = val < 0 ? "-" : "";
-  return `${sign}${sym}${Math.abs(val).toFixed(2)}`;
+  const formatted = Math.abs(val).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `${sign}${sym}${formatted}`;
 }
 
 function triggerDownload(filename: string, content: string) {
@@ -47,6 +52,7 @@ function triggerDownload(filename: string, content: string) {
 }
 
 export function BulkSkuWorkbench() {
+  const { t } = useI18n();
   const [platformId, setPlatformId] = useState<PlatformId>("etsy");
   const [mode, setMode] = useState<"profit" | "reverse_margin">("profit");
   const [shippingMode, setShippingMode] = useState<ShippingMode>("buyer_pays");
@@ -104,7 +110,14 @@ export function BulkSkuWorkbench() {
         salesTaxRate,
         categoryId: platform.defaultCategoryId,
       }),
-    [platformId, rows, mode, shippingMode, salesTaxRate, platform.defaultCategoryId]
+    [
+      platformId,
+      rows,
+      mode,
+      shippingMode,
+      salesTaxRate,
+      platform.defaultCategoryId,
+    ]
   );
 
   const summary = useMemo(() => {
@@ -136,11 +149,7 @@ export function BulkSkuWorkbench() {
     };
   }, [computed, shippingMode]);
 
-  const updateRow = (
-    id: string,
-    field: keyof BulkSkuRow,
-    value: string
-  ) => {
+  const updateRow = (id: string, field: keyof BulkSkuRow, value: string) => {
     setRows((prev) =>
       prev.map((row) => {
         if (row.id !== id) return row;
@@ -159,7 +168,7 @@ export function BulkSkuWorkbench() {
       ...prev,
       {
         id: `row-${Date.now()}-${prev.length}`,
-        sku: `New Product #${prev.length + 1}`,
+        sku: `${t.bulkNewProductPrefix} #${prev.length + 1}`,
         salePrice: platform.country === "UK" ? 29.99 : 34.99,
         itemCost: platform.country === "UK" ? 9 : 11,
         buyerShipping: platform.country === "UK" ? 3.5 : 4.99,
@@ -171,17 +180,21 @@ export function BulkSkuWorkbench() {
   };
 
   const removeRow = (id: string) => {
-    setRows((prev) => (prev.length > 1 ? prev.filter((r) => r.id !== id) : prev));
+    setRows((prev) =>
+      prev.length > 1 ? prev.filter((r) => r.id !== id) : prev
+    );
   };
 
   const handleCsvText = (text: string, sourceName: string) => {
     const parsed = parseBulkCsv(text);
     if (parsed.length === 0) {
-      setImportNotice("No valid rows found in CSV. Check column format.");
+      setImportNotice(t.bulkNoticeEmpty);
       return;
     }
     setRows(parsed);
-    setImportNotice(`Imported ${parsed.length} SKUs from ${sourceName}.`);
+    setImportNotice(
+      `${t.bulkNoticeImportedPrefix} ${parsed.length} ${t.bulkNoticeImportedMid} ${sourceName}`
+    );
     setTimeout(() => setImportNotice(null), 4500);
   };
 
@@ -203,7 +216,7 @@ export function BulkSkuWorkbench() {
   const handleReset = () => {
     const fresh = parseBulkCsv(SAMPLE_CSV_TEMPLATE);
     setRows(fresh);
-    setImportNotice("Reset to 5 sample SKUs.");
+    setImportNotice(t.bulkNoticeReset);
     setTimeout(() => setImportNotice(null), 3000);
   };
 
@@ -217,7 +230,7 @@ export function BulkSkuWorkbench() {
             className="block text-[0.8125rem] font-semibold mb-1.5"
             style={{ color: "var(--label-2)" }}
           >
-            Target Marketplace
+            {t.bulkTargetMarketplace}
           </label>
           <select
             id="bulk-platform"
@@ -225,7 +238,7 @@ export function BulkSkuWorkbench() {
             onChange={(e) => handlePlatformChange(e.target.value as PlatformId)}
             className="apple-field cursor-pointer"
           >
-            <optgroup label="United States (USD $)">
+            <optgroup label={t.bulkUsGroup}>
               {US_PLATFORMS.map((p) => (
                 <option
                   key={p.id}
@@ -236,7 +249,7 @@ export function BulkSkuWorkbench() {
                 </option>
               ))}
             </optgroup>
-            <optgroup label="United Kingdom (GBP £)">
+            <optgroup label={t.bulkUkGroup}>
               {UK_PLATFORMS.map((p) => (
                 <option
                   key={p.id}
@@ -255,7 +268,7 @@ export function BulkSkuWorkbench() {
             className="block text-[0.8125rem] font-semibold mb-1.5"
             style={{ color: "var(--label-2)" }}
           >
-            Calculation Mode
+            {t.bulkCalcMode}
           </span>
           <div className="apple-segmented w-full grid grid-cols-2">
             <button
@@ -263,14 +276,14 @@ export function BulkSkuWorkbench() {
               aria-pressed={mode === "profit"}
               onClick={() => setMode("profit")}
             >
-              Profit Check
+              {t.bulkModeProfit}
             </button>
             <button
               type="button"
               aria-pressed={mode === "reverse_margin"}
               onClick={() => setMode("reverse_margin")}
             >
-              Target Margin
+              {t.bulkModeTargetMargin}
             </button>
           </div>
         </div>
@@ -280,7 +293,7 @@ export function BulkSkuWorkbench() {
             className="block text-[0.8125rem] font-semibold mb-1.5"
             style={{ color: "var(--label-2)" }}
           >
-            Shipping Setup
+            {t.bulkShippingSetup}
           </span>
           <div className="apple-segmented w-full grid grid-cols-2">
             <button
@@ -288,14 +301,14 @@ export function BulkSkuWorkbench() {
               aria-pressed={shippingMode === "buyer_pays"}
               onClick={() => setShippingMode("buyer_pays")}
             >
-              Buyer Pays
+              {t.bulkBuyerPays}
             </button>
             <button
               type="button"
               aria-pressed={shippingMode === "free_shipping"}
               onClick={() => setShippingMode("free_shipping")}
             >
-              Free Ship
+              {t.bulkFreeShip}
             </button>
           </div>
         </div>
@@ -306,7 +319,7 @@ export function BulkSkuWorkbench() {
             className="block text-[0.8125rem] font-semibold mb-1.5"
             style={{ color: "var(--label-2)" }}
           >
-            Sales Tax (%)
+            {t.bulkSalesTax}
           </label>
           <input
             id="bulk-tax"
@@ -328,7 +341,7 @@ export function BulkSkuWorkbench() {
             className="text-[0.8125rem] font-medium"
             style={{ color: "var(--label-2)" }}
           >
-            Est. Monthly Revenue
+            {t.bulkKpiRevenue}
           </span>
           <div
             className="mt-1 text-[1.5rem] font-bold tabular-nums"
@@ -342,7 +355,7 @@ export function BulkSkuWorkbench() {
             className="text-[0.8125rem] font-medium"
             style={{ color: "var(--label-2)" }}
           >
-            Est. Monthly Fees
+            {t.bulkKpiFees}
           </span>
           <div
             className="mt-1 text-[1.5rem] font-bold tabular-nums"
@@ -356,7 +369,7 @@ export function BulkSkuWorkbench() {
             className="text-[0.8125rem] font-medium"
             style={{ color: "var(--label-2)" }}
           >
-            Est. Monthly Net Profit
+            {t.bulkKpiProfit}
           </span>
           <div
             className="mt-1 text-[1.5rem] font-bold tabular-nums"
@@ -375,7 +388,7 @@ export function BulkSkuWorkbench() {
             className="text-[0.8125rem] font-medium"
             style={{ color: "var(--label-2)" }}
           >
-            Portfolio Avg. Margin
+            {t.bulkKpiMargin}
           </span>
           <div
             className="mt-1 text-[1.5rem] font-bold tabular-nums"
@@ -386,7 +399,8 @@ export function BulkSkuWorkbench() {
               className="ml-2 text-[0.8125rem] font-medium"
               style={{ color: "var(--label-2)" }}
             >
-              ({summary.profitableCount}/{summary.totalCount} profitable)
+              ({summary.profitableCount}/{summary.totalCount}{" "}
+              {t.bulkProfitableUnit})
             </span>
           </div>
         </div>
@@ -435,7 +449,7 @@ export function BulkSkuWorkbench() {
               className="apple-btn apple-btn--tinted !min-h-[38px] !px-4 !text-[0.875rem]"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              Import CSV
+              {t.bulkImportCsv}
             </button>
             <button
               type="button"
@@ -443,7 +457,7 @@ export function BulkSkuWorkbench() {
               className="apple-btn apple-btn--prominent !min-h-[38px] !px-4 !text-[0.875rem]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Export Excel / CSV
+              {t.bulkExportCsv}
             </button>
             <button
               type="button"
@@ -451,7 +465,7 @@ export function BulkSkuWorkbench() {
               className="apple-btn apple-btn--plain !min-h-[38px] !px-3 !text-[0.8125rem]"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
-              Sample CSV
+              {t.bulkSampleCsv}
             </button>
           </div>
 
@@ -462,13 +476,14 @@ export function BulkSkuWorkbench() {
               className="apple-btn apple-btn--tinted !min-h-[38px] !px-3.5 !text-[0.875rem]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              Add SKU
+              {t.bulkAddSku}
             </button>
             <button
               type="button"
               onClick={handleReset}
               className="apple-btn apple-btn--plain !min-h-[38px] !px-2.5 !text-[0.8125rem]"
-              title="Reset to sample SKUs"
+              title={t.bulkResetTitle}
+              aria-label={t.bulkResetTitle}
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -500,50 +515,61 @@ export function BulkSkuWorkbench() {
                   borderBottom: "1px solid var(--separator)",
                 }}
               >
-                <th className="py-3 pl-5 pr-2 min-w-[165px]">SKU / Product</th>
+                <th className="py-3 pl-5 pr-2 min-w-[168px]">{t.bulkColSku}</th>
                 {mode === "profit" ? (
-                  <th className="py-3 px-2 w-[96px]">Price ({sym})</th>
+                  <th className="py-3 px-2 min-w-[98px] whitespace-nowrap">
+                    {t.bulkColPrice} ({sym})
+                  </th>
                 ) : (
-                  <th className="py-3 px-2 w-[96px]">Target %</th>
-                )}
-                <th className="py-3 px-2 w-[90px]">Cost ({sym})</th>
-                <th className="py-3 px-2 w-[88px]">Buyer Ship</th>
-                <th className="py-3 px-2 w-[88px]">Seller Ship</th>
-                <th className="py-3 px-2 w-[78px]">Qty/Mo</th>
-                {mode === "reverse_margin" && (
-                  <th className="py-3 px-2 text-right whitespace-nowrap">
-                    List Price
+                  <th className="py-3 px-2 min-w-[98px] whitespace-nowrap">
+                    {t.bulkColTargetPct}
                   </th>
                 )}
-                <th className="py-3 px-2 text-right whitespace-nowrap">Fees</th>
+                <th className="py-3 px-2 min-w-[92px] whitespace-nowrap">
+                  {t.bulkColCost} ({sym})
+                </th>
+                <th className="py-3 px-2 min-w-[88px] whitespace-nowrap">
+                  {t.bulkColBuyerShip}
+                </th>
+                <th className="py-3 px-2 min-w-[88px] whitespace-nowrap">
+                  {t.bulkColSellerShip}
+                </th>
+                <th className="py-3 px-2 min-w-[80px] whitespace-nowrap">
+                  {t.bulkColQtyMo}
+                </th>
+                {mode === "reverse_margin" && (
+                  <th className="py-3 px-2 text-right whitespace-nowrap">
+                    {t.bulkColListPrice}
+                  </th>
+                )}
                 <th className="py-3 px-2 text-right whitespace-nowrap">
-                  Net Profit
+                  {t.bulkColFees}
                 </th>
                 <th className="py-3 px-2 text-right whitespace-nowrap">
-                  Margin
+                  {t.bulkColNetProfit}
+                </th>
+                <th className="py-3 px-2 text-right whitespace-nowrap">
+                  {t.bulkColMargin}
                 </th>
                 <th
                   className="py-3 px-2 text-right whitespace-nowrap"
-                  title="Break-Even Return on Ad Spend (Revenue / Net Profit)"
+                  title={t.breakEvenRoasLabel}
                 >
-                  BE ROAS
+                  {t.bulkColBeRoas}
                 </th>
                 <th className="py-3 px-2 text-right whitespace-nowrap">
-                  Mo. Profit
+                  {t.bulkColMoProfit}
                 </th>
                 <th className="py-3 pl-2 pr-4 text-right w-[44px]" />
               </tr>
             </thead>
             <tbody>
               {computed.map((row, idx) => (
-                <tr
-                  key={row.id}
-                  className={idx > 0 ? "apple-row-divider" : ""}
-                >
+                <tr key={row.id} className={idx > 0 ? "apple-row-divider" : ""}>
                   <td className="py-2.5 pl-5 pr-2">
                     <input
                       type="text"
-                      aria-label="SKU name"
+                      aria-label={t.bulkColSku}
                       value={row.sku}
                       onChange={(e) => updateRow(row.id, "sku", e.target.value)}
                       className="apple-field !min-h-[36px] !px-2.5 !text-[0.875rem] !rounded-[8px]"
@@ -556,12 +582,12 @@ export function BulkSkuWorkbench() {
                         type="number"
                         min="0"
                         step="0.01"
-                        aria-label="Sale price"
+                        aria-label={t.bulkColPrice}
                         value={row.salePrice}
                         onChange={(e) =>
                           updateRow(row.id, "salePrice", e.target.value)
                         }
-                        className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                        className="apple-field !min-w-[76px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                       />
                     </td>
                   ) : (
@@ -571,12 +597,12 @@ export function BulkSkuWorkbench() {
                         min="1"
                         max="85"
                         step="1"
-                        aria-label="Target margin percent"
+                        aria-label={t.bulkColTargetPct}
                         value={row.targetMarginPct}
                         onChange={(e) =>
                           updateRow(row.id, "targetMarginPct", e.target.value)
                         }
-                        className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                        className="apple-field !min-w-[76px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                       />
                     </td>
                   )}
@@ -586,12 +612,12 @@ export function BulkSkuWorkbench() {
                       type="number"
                       min="0"
                       step="0.01"
-                      aria-label="Item cost"
+                      aria-label={t.bulkColCost}
                       value={row.itemCost}
                       onChange={(e) =>
                         updateRow(row.id, "itemCost", e.target.value)
                       }
-                      className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                      className="apple-field !min-w-[72px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                     />
                   </td>
 
@@ -600,7 +626,7 @@ export function BulkSkuWorkbench() {
                       type="number"
                       min="0"
                       step="0.01"
-                      aria-label="Buyer shipping"
+                      aria-label={t.bulkColBuyerShip}
                       disabled={shippingMode === "free_shipping"}
                       value={
                         shippingMode === "free_shipping" ? 0 : row.buyerShipping
@@ -608,7 +634,7 @@ export function BulkSkuWorkbench() {
                       onChange={(e) =>
                         updateRow(row.id, "buyerShipping", e.target.value)
                       }
-                      className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                      className="apple-field !min-w-[72px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                     />
                   </td>
 
@@ -617,12 +643,12 @@ export function BulkSkuWorkbench() {
                       type="number"
                       min="0"
                       step="0.01"
-                      aria-label="Seller shipping"
+                      aria-label={t.bulkColSellerShip}
                       value={row.sellerShippingCost}
                       onChange={(e) =>
                         updateRow(row.id, "sellerShippingCost", e.target.value)
                       }
-                      className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                      className="apple-field !min-w-[72px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                     />
                   </td>
 
@@ -631,12 +657,12 @@ export function BulkSkuWorkbench() {
                       type="number"
                       min="0"
                       step="1"
-                      aria-label="Monthly units"
+                      aria-label={t.bulkColQtyMo}
                       value={row.monthlyUnits}
                       onChange={(e) =>
                         updateRow(row.id, "monthlyUnits", e.target.value)
                       }
-                      className="apple-field !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
+                      className="apple-field !min-w-[72px] !min-h-[36px] !px-2 !text-[0.875rem] !rounded-[8px] tabular-nums"
                     />
                   </td>
 
@@ -702,7 +728,7 @@ export function BulkSkuWorkbench() {
                     <button
                       type="button"
                       onClick={() => removeRow(row.id)}
-                      aria-label={`Delete ${row.sku}`}
+                      aria-label={`${t.cancelLabel}: ${row.sku}`}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] transition-colors hover:bg-[var(--red-tint)] cursor-pointer"
                       style={{ color: "var(--label-3)" }}
                     >
@@ -730,11 +756,10 @@ export function BulkSkuWorkbench() {
               style={{ color: "var(--green-text)" }}
               aria-hidden="true"
             />
-            Drag &amp; drop any CSV file above. All SKU data is auto-saved
-            locally in your browser — never uploaded.
+            {t.bulkFooterPrivacy}
           </span>
           <span className="tabular-nums">
-            {rows.length} / 500 SKUs
+            {rows.length} / 500 {t.bulkSkuCountSuffix}
           </span>
         </div>
       </div>

@@ -80,7 +80,7 @@ export function FeeHistoryTrackerClient() {
             aria-pressed={regionFilter === "all"}
             onClick={() => setRegionFilter("all")}
           >
-            All (US &amp; UK)
+            {t.filterRegionAll}
           </button>
           <button
             type="button"
@@ -216,7 +216,13 @@ export function FeeHistoryTrackerClient() {
                   className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold hover:underline"
                   style={{ color: "var(--accent-text)" }}
                 >
-                  Open {platform.shortName} 2026 Calculator
+                  {[
+                    t.chartOpenCalcPrefix,
+                    platform.shortName,
+                    t.chartOpenCalcSuffix,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

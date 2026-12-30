@@ -48,7 +48,11 @@ interface SavedPreset {
 
 function fmtMoney(val: number, sym: string): string {
   const sign = val < 0 ? "-" : "";
-  return `${sign}${sym}${Math.abs(val).toFixed(2)}`;
+  const formatted = Math.abs(val).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `${sign}${sym}${formatted}`;
 }
 
 function parseNum(raw: string): number {
@@ -479,12 +483,12 @@ export function FeeCalculator({
               {copiedLink ? (
                 <>
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  Link Copied
+                  {t.linkCopied}
                 </>
               ) : (
                 <>
                   <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Share Link
+                  {t.shareLink}
                 </>
               )}
             </button>
@@ -802,7 +806,7 @@ export function FeeCalculator({
                 <div>
                   <div className="flex items-center justify-between text-[0.9375rem]">
                     <label htmlFor="tiktok-aff" className="font-medium">
-                      Creator Affiliate Commission
+                      {t.addonTiktokAffiliate}
                     </label>
                     <span
                       className="font-bold tabular-nums"
@@ -834,7 +838,7 @@ export function FeeCalculator({
                         className="block text-[0.875rem] font-medium mb-1.5"
                         style={{ color: "var(--label-2)" }}
                       >
-                        Offsite Ads
+                        {t.addonEtsyOffsite}
                       </label>
                       <select
                         id="etsy-offsite"
@@ -844,9 +848,13 @@ export function FeeCalculator({
                         }
                         className="apple-field !bg-[var(--bg-cell)]"
                       >
-                        <option value="none">None (0%)</option>
-                        <option value="under10k">Under $10k/yr (15%)</option>
-                        <option value="over10k">Over $10k/yr (12%)</option>
+                        <option value="none">{t.addonEtsyOffsiteNone}</option>
+                        <option value="under10k">
+                          {t.addonEtsyOffsiteUnder10k}
+                        </option>
+                        <option value="over10k">
+                          {t.addonEtsyOffsiteOver10k}
+                        </option>
                       </select>
                     </div>
                     <div>
@@ -855,7 +863,7 @@ export function FeeCalculator({
                         className="block text-[0.875rem] font-medium mb-1.5"
                         style={{ color: "var(--label-2)" }}
                       >
-                        Listing Renewals ({isUk ? "£0.16" : "$0.20"})
+                        {t.addonEtsyRenewals} ({isUk ? "£0.16" : "$0.20"})
                       </label>
                       <input
                         id="etsy-renewals"
@@ -871,7 +879,7 @@ export function FeeCalculator({
                   </div>
                   {platform.id === "etsy-uk" && (
                     <AppleSwitchRow
-                      label="Currency Conversion Fee (+2.5%)"
+                      label={t.addonEtsyUkFx}
                       checked={etsyUkFx}
                       onChange={setEtsyUkFx}
                     />
@@ -881,7 +889,7 @@ export function FeeCalculator({
 
               {isDepop && (
                 <AppleSwitchRow
-                  label="Boosted Listing (+12%)"
+                  label={t.addonDepopBoosted}
                   checked={depopBoosted}
                   onChange={setDepopBoosted}
                 />
@@ -891,7 +899,7 @@ export function FeeCalculator({
                 <div>
                   <div className="flex items-center justify-between text-[0.9375rem]">
                     <label htmlFor="ebay-promoted" className="font-medium">
-                      Promoted Listings Ad Rate
+                      {t.addonEbayPromoted}
                     </label>
                     <span
                       className="font-bold tabular-nums"
@@ -920,7 +928,7 @@ export function FeeCalculator({
                     className="block text-[0.875rem] font-medium"
                     style={{ color: "var(--label-2)" }}
                   >
-                    Seller Shipping Discount
+                    {t.addonPoshShipDiscount}
                   </span>
                   <div className="apple-segmented flex-wrap">
                     {[0, 2, 3, 7.97].map((amt) => (
@@ -933,7 +941,7 @@ export function FeeCalculator({
                         {amt === 0
                           ? "$0"
                           : amt === 7.97
-                          ? "Free ($7.97)"
+                          ? t.addonPoshFreeShip
                           : `-$${amt}`}
                       </button>
                     ))}
@@ -943,7 +951,7 @@ export function FeeCalculator({
 
               {platform.id === "mercari" && (
                 <AppleSwitchRow
-                  label="Instant Pay Withdrawal ($3.00)"
+                  label={t.addonMercariInstantPay}
                   checked={mercariInstantPay}
                   onChange={setMercariInstantPay}
                 />
@@ -957,23 +965,23 @@ export function FeeCalculator({
                       aria-pressed={shopifyCardType === "standard"}
                       onClick={() => setShopifyCardType("standard")}
                     >
-                      Standard Card
+                      {t.addonShopifyStandard}
                     </button>
                     <button
                       type="button"
                       aria-pressed={shopifyCardType === "premium"}
                       onClick={() => setShopifyCardType("premium")}
                     >
-                      Premium / Amex (+0.6%)
+                      {t.addonShopifyPremium}
                     </button>
                   </div>
                   <AppleSwitchRow
-                    label="International Card (+1.0%)"
+                    label={t.addonShopifyIntl}
                     checked={shopifyIntl}
                     onChange={setShopifyIntl}
                   />
                   <AppleSwitchRow
-                    label="3rd-Party Payment Provider"
+                    label={t.addonShopifyThirdParty}
                     checked={shopifyThirdParty}
                     onChange={setShopifyThirdParty}
                   />
@@ -996,13 +1004,13 @@ export function FeeCalculator({
                   }}
                 >
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-                  Save Preset
+                  {t.savePreset}
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5">
                   <input
                     type="text"
-                    placeholder="e.g. Bella Tee"
+                    placeholder={t.savePresetPlaceholder}
                     value={presetNameInput}
                     onChange={(e) => setPresetNameInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -1016,12 +1024,12 @@ export function FeeCalculator({
                     onClick={handleSavePreset}
                     className="apple-btn apple-btn--prominent !min-h-[34px] !px-3.5 !text-[0.8125rem]"
                   >
-                    Save
+                    {t.saveBtn}
                   </button>
                   <button
                     type="button"
                     onClick={() => setSavingPresetOpen(false)}
-                    aria-label="Cancel"
+                    aria-label={t.cancelLabel}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-[var(--fill-2)] cursor-pointer"
                     style={{ color: "var(--label-2)" }}
                   >
@@ -1246,7 +1254,7 @@ export function FeeCalculator({
                   className="text-[0.8125rem] font-medium cursor-pointer hover:underline"
                   style={{ color: "var(--accent-text)" }}
                 >
-                  {showFormulaDetail ? "Hide math" : "Show math"}
+                  {showFormulaDetail ? t.hideMath : t.showMath}
                 </button>
               </div>
               <ul className="px-5">
@@ -1302,7 +1310,7 @@ export function FeeCalculator({
                     style={{ color: "var(--accent-text)" }}
                     aria-hidden="true"
                   />
-                  Paid Ads ROAS, Volume &amp; Fee Hike Impact
+                  {t.proMetricsTitle}
                 </span>
                 <ChevronDown
                   className="h-4 w-4 transition-transform group-open:rotate-180"
@@ -1322,7 +1330,7 @@ export function FeeCalculator({
                       className="block text-[0.75rem]"
                       style={{ color: "var(--label-2)" }}
                     >
-                      Max Ad CPA
+                      {t.maxAdCpaLabel}
                     </span>
                     <span
                       className="block text-[1.0625rem] font-bold tabular-nums mt-0.5"
@@ -1339,7 +1347,7 @@ export function FeeCalculator({
                       className="block text-[0.75rem]"
                       style={{ color: "var(--label-2)" }}
                     >
-                      Break-Even ROAS
+                      {t.breakEvenRoasLabel}
                     </span>
                     <span
                       className="block text-[1.0625rem] font-bold tabular-nums mt-0.5"
@@ -1368,7 +1376,8 @@ export function FeeCalculator({
                             style={{ color: "var(--label-2)" }}
                           >
                             {sym}
-                            {goal.toLocaleString()}/mo
+                            {goal.toLocaleString()}
+                            {t.perMonthUnit}
                           </span>
                           <span
                             className="block text-[0.9375rem] font-bold tabular-nums mt-0.5"
@@ -1397,13 +1406,15 @@ export function FeeCalculator({
                       className="leading-snug"
                       style={{ color: "var(--label)" }}
                     >
-                      Compared to{" "}
+                      {t.impactComparedTo}{" "}
                       <strong>
                         {adImpact.historicalFirstLabel} (
                         {adImpact.historicalFirstRate.toFixed(1)}%)
                       </strong>
-                      , 2026 fees ({adImpact.currentRate.toFixed(1)}%){" "}
-                      {adImpact.perOrderDelta > 0 ? "cost an extra" : "save"}{" "}
+                      ,{" "}
+                      {adImpact.perOrderDelta > 0
+                        ? t.impactFeesVerbExtra
+                        : t.impactFeesVerbSave}{" "}
                       <strong
                         style={{
                           color:
@@ -1412,9 +1423,10 @@ export function FeeCalculator({
                               : "var(--green-text)",
                         }}
                       >
-                        {fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}/order
+                        {fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}
+                        {t.impactPerOrder}
                       </strong>{" "}
-                      — or{" "}
+                      {t.impactOrAnnual}{" "}
                       <strong
                         style={{
                           color:
@@ -1424,9 +1436,8 @@ export function FeeCalculator({
                         }}
                       >
                         {fmtMoney(Math.abs(adImpact.annualDeltaAt100Mo), sym)}
-                        /year
                       </strong>{" "}
-                      at 100 sales/mo.
+                      {t.impactPerYearAt100}
                     </p>
                     <button
                       type="button"
@@ -1437,12 +1448,12 @@ export function FeeCalculator({
                       {copiedImpact ? (
                         <>
                           <Check className="h-3 w-3" />
-                          Copied stat!
+                          {t.copiedStat}
                         </>
                       ) : (
                         <>
                           <Copy className="h-3 w-3" />
-                          Copy impact stat
+                          {t.copyImpactStat}
                         </>
                       )}
                     </button>

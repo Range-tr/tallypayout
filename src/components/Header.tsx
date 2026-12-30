@@ -82,7 +82,7 @@ export function Header() {
                 aria-label="Select display language"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
-                className="min-h-[36px] cursor-pointer appearance-none rounded-full pl-7 pr-6 text-[0.8125rem] font-medium focus:outline-none"
+                className="h-[36px] cursor-pointer rounded-full pl-7 pr-3 text-[0.8125rem] font-medium leading-[34px] focus:outline-none"
                 style={{
                   background: "var(--fill-2)",
                   border: "1px solid var(--border)",

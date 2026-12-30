@@ -21,6 +21,7 @@ import {
   US_PLATFORMS,
 } from "@/data/platforms";
 import { PlatformBadge } from "@/components/PlatformBadge";
+import { useI18n } from "@/components/LanguageProvider";
 
 function parseDateMs(iso: string): number {
   return new Date(iso + "T00:00:00Z").getTime();
@@ -187,6 +188,7 @@ function StockChartCanvas({
   compareId?: PlatformId | null;
   showCalculatorLink?: boolean;
 }) {
+  const { t } = useI18n();
   const platform = getPlatformById(platformId);
   const series = getFeeSeries(platformId);
   const pts = series.points;
@@ -308,7 +310,7 @@ function StockChartCanvas({
               <Minus className="h-3 w-3" aria-hidden="true" />
             )}
             {delta > 0 ? "+" : ""}
-            {delta.toFixed(2)}% since {firstPoint.label}
+            {delta.toFixed(2)}% {t.chartSinceLabel} {firstPoint.label}
           </span>
           {comparePlatform && compareRateAtActive !== null && (
             <span
@@ -319,7 +321,7 @@ function StockChartCanvas({
                 border: "1px dashed var(--border-strong)",
               }}
             >
-              vs {comparePlatform.shortName}:{" "}
+              {t.chartVsLabel} {comparePlatform.shortName}:{" "}
               <strong style={{ color: "var(--label)" }}>
                 {compareRateAtActive.toFixed(2)}%
               </strong>
@@ -501,7 +503,7 @@ function StockChartCanvas({
               className="block text-[0.75rem]"
               style={{ color: "var(--label-2)" }}
             >
-              Period Low
+              {t.chartPeriodLow}
             </span>
             <strong style={{ color: "var(--label)" }}>
               {platLow.toFixed(2)}%
@@ -512,7 +514,7 @@ function StockChartCanvas({
               className="block text-[0.75rem]"
               style={{ color: "var(--label-2)" }}
             >
-              Period High
+              {t.chartPeriodHigh}
             </span>
             <strong style={{ color: "var(--label)" }}>
               {platHigh.toFixed(2)}%
@@ -523,7 +525,7 @@ function StockChartCanvas({
               className="block text-[0.75rem]"
               style={{ color: "var(--label-2)" }}
             >
-              2026 Current
+              {t.chartCurrentRate}
             </span>
             <strong style={{ color: trendColor }}>
               {pts[pts.length - 1].rate.toFixed(2)}%
@@ -537,7 +539,9 @@ function StockChartCanvas({
             className="inline-flex items-center gap-1 text-[0.875rem] font-semibold hover:underline"
             style={{ color: "var(--accent-text)" }}
           >
-            Open {platform.shortName} Calculator
+            {[t.chartOpenCalcPrefix, platform.shortName, t.chartOpenCalcSuffix]
+              .filter(Boolean)
+              .join(" ")}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         )}
@@ -573,6 +577,7 @@ export function SinglePlatformFeeChart({
  * for the /fee-history/ page. Zero messy spaghetti lines!
  */
 export function MultiPlatformFeeTrendChart() {
+  const { t } = useI18n();
   const [region, setRegion] = useState<MarketRegion>("US");
   const [selectedId, setSelectedId] = useState<PlatformId>("ebay");
   const [compareId, setCompareId] = useState<PlatformId | null>("mercari");
@@ -618,7 +623,7 @@ export function MultiPlatformFeeTrendChart() {
               className="text-[0.875rem] font-semibold"
               style={{ color: "var(--label)" }}
             >
-              Platforms
+              {t.chartPlatformsTitle}
             </span>
             <div className="apple-segmented">
               <button
@@ -733,7 +738,7 @@ export function MultiPlatformFeeTrendChart() {
                 className="text-[0.8125rem] font-medium shrink-0"
                 style={{ color: "var(--label-2)" }}
               >
-                Compare:
+                {t.chartCompareLabel}
               </label>
               <select
                 id="compare-overlay"
@@ -743,9 +748,9 @@ export function MultiPlatformFeeTrendChart() {
                     e.target.value ? (e.target.value as PlatformId) : null
                   )
                 }
-                className="apple-field !min-h-[36px] !py-0 !px-3 !text-[0.875rem] !w-auto cursor-pointer"
+                className="apple-field !h-[36px] !min-h-[36px] !px-3 !text-[0.875rem] !leading-[34px] !w-auto cursor-pointer"
               >
-                <option value="">None</option>
+                <option value="">{t.chartCompareNone}</option>
                 {regionPlatforms
                   .filter((p) => p.id !== selectedId)
                   .map((p) => (

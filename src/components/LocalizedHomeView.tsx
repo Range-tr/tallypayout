@@ -107,7 +107,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                    2026 Fee Index (US)
+                    {t.heroIndexTitle}
                   </span>
                   <span className="font-mono-num">2022 → 2026</span>
                 </div>
@@ -149,10 +149,10 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
                               }}
                             >
                               {delta > 0.05
-                                ? `+${delta.toFixed(1)}% hike`
+                                ? `+${delta.toFixed(1)}% ${t.indexHikeLabel}`
                                 : delta < -0.05
-                                ? `${delta.toFixed(1)}% cut`
-                                : "Steady"}
+                                ? `${delta.toFixed(1)}% ${t.indexCutLabel}`
+                                : t.indexSteadyLabel}
                             </span>
                           </div>
                         </div>
@@ -405,7 +405,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
               style={{ color: "var(--orange-text)" }}
             >
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              2018 – 2026 Interactive Stock-Style Curves
+              {t.historyBannerBadge}
             </div>
             <h2
               className="text-[1.375rem] font-bold tracking-[-0.015em]"

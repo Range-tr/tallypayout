@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!platform) return {};
 
   return {
-    title: `${platform.name} Embeddable Calculator | ${SITE_CONFIG.name}`,
+    title: `${platform.name} Embeddable Calculator`,
     robots: {
       index: false,
       follow: true,
@@ -46,7 +46,7 @@ export default async function EmbedCalculatorPage({
         style={{ color: "var(--label-2)" }}
       >
         <span>
-          2026 {platform.name} Schedule ({platform.shortRateSummary})
+          2026 {platform.name} · {platform.shortRateSummary}
         </span>
         <a
           href={`${SITE_CONFIG.url}/calculators/${platform.slug}/`}

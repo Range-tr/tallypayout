@@ -9,7 +9,8 @@ import { LOCALES } from "@/i18n/translations";
 import { useI18n } from "@/components/LanguageProvider";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const homeHref = locale === "en" ? "/" : `/${locale}/`;
 
   return (
     <footer
@@ -24,13 +25,16 @@ export function Footer() {
           {/* Brand & Languages */}
           <div className="space-y-4">
             <Link
-              href="/"
+              href={homeHref}
               className="inline-flex items-center gap-2"
               style={{ color: "var(--label)" }}
             >
               <span
-                className="flex h-8 w-8 items-center justify-center rounded-[9px] text-white"
-                style={{ background: "var(--accent-fill)" }}
+                className="flex h-8 w-8 items-center justify-center rounded-[9px]"
+                style={{
+                  background: "var(--btn-primary-bg)",
+                  color: "var(--btn-primary-fg)",
+                }}
               >
                 <Calculator className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -52,7 +56,7 @@ export function Footer() {
               }}
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              100% Browser-Local
+              {t.footerLocalBadge}
             </div>
 
             <div className="flex flex-wrap gap-1.5 pt-1">
@@ -78,7 +82,7 @@ export function Footer() {
               className="text-[0.75rem] font-semibold uppercase tracking-[0.04em]"
               style={{ color: "var(--label-2)" }}
             >
-              US ($) &amp; UK (£) Calculators
+              {t.footerColCalculators}
             </h3>
             <ul className="mt-3 space-y-2 text-[0.875rem]">
               {US_PLATFORMS.map((p) => (
@@ -88,7 +92,7 @@ export function Footer() {
                     className="hover:underline"
                     style={{ color: "var(--label)" }}
                   >
-                    {p.shortName} Fee Calculator
+                    {p.shortName} {t.footerFeeCalcSuffix}
                   </Link>
                 </li>
               ))}
@@ -112,7 +116,7 @@ export function Footer() {
               className="text-[0.75rem] font-semibold uppercase tracking-[0.04em]"
               style={{ color: "var(--label-2)" }}
             >
-              Compare &amp; Fee History
+              {t.footerColCompareHistory}
             </h3>
             <ul className="mt-3 space-y-2 text-[0.875rem]">
               <li>
@@ -121,7 +125,7 @@ export function Footer() {
                   className="font-medium hover:underline"
                   style={{ color: "var(--accent-text)" }}
                 >
-                  12-Platform Profit Matrix
+                  {t.footerLinkMatrix}
                 </Link>
               </li>
               <li>
@@ -130,7 +134,7 @@ export function Footer() {
                   className="font-medium hover:underline"
                   style={{ color: "var(--accent-text)" }}
                 >
-                  Bulk SKU CSV Workbench
+                  {t.footerLinkBulk}
                 </Link>
               </li>
               <li>
@@ -139,7 +143,7 @@ export function Footer() {
                   className="font-medium hover:underline"
                   style={{ color: "var(--accent-text)" }}
                 >
-                  2022–2026 Fee Change Tracker
+                  {t.footerLinkHistory}
                 </Link>
               </li>
               {COMPARISON_PAIRS.slice(0, 6).map((pair) => (
@@ -162,15 +166,15 @@ export function Footer() {
               className="text-[0.75rem] font-semibold uppercase tracking-[0.04em]"
               style={{ color: "var(--label-2)" }}
             >
-              Compliance &amp; Info
+              {t.footerColCompliance}
             </h3>
             <ul className="mt-3 space-y-2 text-[0.875rem]">
               {[
-                { href: "/about/", label: "About & Methodology" },
-                { href: "/disclaimer/", label: "Disclaimer & FTC Disclosure" },
-                { href: "/privacy-policy/", label: "Privacy Policy" },
-                { href: "/terms-of-service/", label: "Terms of Service" },
-                { href: "/contact/", label: "Contact & Fee Updates" },
+                { href: "/about/", label: t.footerLinkAbout },
+                { href: "/disclaimer/", label: t.footerLinkDisclaimer },
+                { href: "/privacy-policy/", label: t.footerLinkPrivacy },
+                { href: "/terms-of-service/", label: t.footerLinkTerms },
+                { href: "/contact/", label: t.footerLinkContact },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -195,9 +199,9 @@ export function Footer() {
           }}
         >
           <p className="font-semibold mb-1" style={{ color: "var(--label)" }}>
-            Independent Third-Party Disclaimer
+            {t.footerDisclaimerHeading}
           </p>
-          <p>{SITE_CONFIG.disclaimerFull}</p>
+          <p>{t.shortDisclaimer}</p>
         </div>
 
         <div
@@ -205,13 +209,10 @@ export function Footer() {
           style={{ color: "var(--label-2)" }}
         >
           <p>
-            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. Fee schedules
-            audited: {SITE_CONFIG.lastFeeAuditDate}.
+            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}.{" "}
+            {t.footerAuditedPrefix} {t.footerAuditedDate}.
           </p>
-          <p>
-            All third-party trademarks belong to their respective owners and are
-            used strictly for descriptive reference.
-          </p>
+          <p>{t.footerTrademarksNote}</p>
         </div>
       </div>
     </footer>

@@ -17,7 +17,11 @@ import { useI18n } from "@/components/LanguageProvider";
 
 function fmtMoney(val: number, sym: string): string {
   const sign = val < 0 ? "-" : "";
-  return `${sign}${sym}${Math.abs(val).toFixed(2)}`;
+  const formatted = Math.abs(val).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `${sign}${sym}${formatted}`;
 }
 
 function parseNum(raw: string): number {
@@ -427,14 +431,14 @@ export function MultiPlatformCompare({
       >
         <span className="flex items-center gap-1.5">
           <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Baseline organic {region} rates shown.
+          {t.compareFooterBaseline} ({region})
         </span>
         <span
           className="inline-flex items-center gap-1 font-medium shrink-0"
           style={{ color: "var(--green-text)" }}
         >
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          {SITE_CONFIG.name} Local Engine
+          {SITE_CONFIG.name} · {t.compareFooterEngine}
         </span>
       </div>
     </div>

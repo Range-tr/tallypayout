@@ -4,6 +4,20 @@ export type ShippingMode = "buyer_pays" | "free_shipping";
 
 export type EtsyOffsiteAdsMode = "none" | "under10k" | "over10k";
 export type ShopifyCardType = "standard" | "premium";
+export type AmazonFbaTier =
+  | "small-std"
+  | "large-std-1lb"
+  | "large-std-2lb"
+  | "large-std-3lb"
+  | "fbm";
+
+export const AMAZON_FBA_TIER_FEES: Record<AmazonFbaTier, number> = {
+  "small-std": 3.3,
+  "large-std-1lb": 4.65,
+  "large-std-2lb": 6.1,
+  "large-std-3lb": 6.75,
+  fbm: 0,
+};
 
 export interface PlatformAddons {
   // TikTok Shop (US & UK)
@@ -24,6 +38,14 @@ export interface PlatformAddons {
   shopifyCardType?: ShopifyCardType;
   shopifyInternational?: boolean; // +1.0%
   shopifyThirdPartyGateway?: boolean; // +2% / 1% / 0.6%
+  // Amazon FBA (US)
+  amazonFbaTier?: AmazonFbaTier;
+  amazonPeakSurcharge?: boolean; // +3.5% fuel & logistics surcharge + peak buffer
+  amazonPpcRate?: number; // % of item sale price (TACoS)
+  // StockX (US)
+  stockxInboundShipping?: boolean; // $5.00 standard US seller shipping (default true)
+  // Vinted (UK)
+  vintedPromoSpend?: number; // optional Bump / Spotlight (£)
 }
 
 export interface CalculatorInput {
@@ -487,6 +509,98 @@ export function calculateFees(
             label: "Third-Party Gateway Fee",
             amount: thirdPartyFee,
             detail: `${thirdPartyRate}% surcharge when not using Shopify Payments`,
+          });
+        }
+        break;
+      }
+
+      case "amazon-fba": {
+        const rate = getCategoryRate("amazon-fba", rawInput.categoryId);
+        const rawReferral = orderSubtotal * (rate / 100);
+        const referralFee = Math.max(0.3, rawReferral);
+        feeItems.push({
+          label: "Amazon Referral Fee",
+          amount: referralFee,
+          detail:
+            rawReferral < 0.3
+              ? `$0.30 minimum referral fee (${rate}% = $${rawReferral.toFixed(2)})`
+              : `${rate}% of $${orderSubtotal.toFixed(2)} (excl. sales tax)`,
+        });
+
+        const tier: AmazonFbaTier = addons.amazonFbaTier ?? "large-std-1lb";
+        const baseFba = AMAZON_FBA_TIER_FEES[tier] ?? 4.65;
+        if (baseFba > 0) {
+          feeItems.push({
+            label: "FBA Fulfillment Fee",
+            amount: baseFba,
+            detail: `2026 Standard-Size tier (${tier})`,
+          });
+          if (addons.amazonPeakSurcharge) {
+            const surcharge = baseFba * 0.035 + 0.35;
+            feeItems.push({
+              label: "Fuel & Peak Logistics Surcharge",
+              amount: surcharge,
+              detail: `3.5% fuel surcharge + $0.35 peak adjustment`,
+            });
+          }
+        }
+
+        const ppcRate = clampNonNegative(addons.amazonPpcRate ?? 0);
+        if (ppcRate > 0) {
+          const ppcFee = salePrice * (ppcRate / 100);
+          feeItems.push({
+            label: "Amazon PPC Ad Spend",
+            amount: ppcFee,
+            detail: `${ppcRate}% TACoS of $${salePrice.toFixed(2)}`,
+          });
+        }
+        break;
+      }
+
+      case "stockx": {
+        const rate = getCategoryRate("stockx", rawInput.categoryId);
+        const rawTx = salePrice * (rate / 100);
+        const txFee = Math.max(5.0, rawTx);
+        feeItems.push({
+          label: "StockX Transaction Fee",
+          amount: txFee,
+          detail:
+            rawTx < 5.0
+              ? `$5.00 US minimum fee (${rate}% = $${rawTx.toFixed(2)})`
+              : `${rate}% of $${salePrice.toFixed(2)}`,
+        });
+
+        const processingFee = salePrice * 0.03;
+        feeItems.push({
+          label: "Payment Processing Fee",
+          amount: processingFee,
+          detail: `3.0% of $${salePrice.toFixed(2)}`,
+        });
+
+        const includeShip = addons.stockxInboundShipping ?? true;
+        if (includeShip) {
+          feeItems.push({
+            label: "Inbound Seller Shipping",
+            amount: 5.0,
+            detail: "$5.00 standard US seller shipping to StockX",
+          });
+        }
+        break;
+      }
+
+      case "vinted-uk": {
+        feeItems.push({
+          label: "Vinted Selling Commission",
+          amount: 0,
+          detail: "£0 seller fee — buyer pays Buyer Protection at checkout",
+        });
+
+        const promo = clampNonNegative(addons.vintedPromoSpend ?? 0);
+        if (promo > 0) {
+          feeItems.push({
+            label: "Optional Bump / Spotlight",
+            amount: promo,
+            detail: `£${promo.toFixed(2)} optional listing visibility boost`,
           });
         }
         break;

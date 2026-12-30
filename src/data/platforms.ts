@@ -1,16 +1,19 @@
 export type PlatformId =
   | "tiktok-shop"
   | "etsy"
+  | "amazon-fba"
   | "whatnot"
   | "depop"
   | "ebay"
   | "poshmark"
   | "mercari"
+  | "stockx"
   | "shopify"
   | "tiktok-shop-uk"
   | "etsy-uk"
   | "depop-uk"
-  | "ebay-uk";
+  | "ebay-uk"
+  | "vinted-uk";
 
 export type MarketRegion = "US" | "UK";
 
@@ -1443,6 +1446,326 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     tips: [
       "Switch the Account / Category dropdown between 'UK Private Seller (0%)' and 'Business Seller' to immediately quantify the margin shift before scaling a side hustle into a registered UK business account.",
+    ],
+  },
+
+  "amazon-fba": {
+    id: "amazon-fba",
+    slug: "amazon-fba-fee-calculator",
+    name: "Amazon FBA (US)",
+    shortName: "Amazon FBA",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "AZ",
+    accentBg: "bg-amber-600",
+    accentText: "text-white",
+    accentBorder: "border-amber-600",
+    shortRateSummary: "15% referral + FBA fulfillment",
+    tagline:
+      "Calculate 2026 Amazon US referral fees, Standard-Size FBA fulfillment tiers, PPC ad spend, and reverse-pricing targets.",
+    seoTitle: "Amazon FBA Fee & Profit Calculator (2026 US Rates)",
+    seoDescription:
+      "Free 2026 Amazon FBA US seller fee calculator. Estimate 15% referral fees, Standard-Size FBA pick-and-pack tiers, 3.5% fuel surcharge, PPC spend, net margin, and Break-Even ROAS.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Amazon US Seller Central 2026 FBA & Referral Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Most Categories — Home, Kitchen, Toys (15%)",
+        rate: 15,
+        note: "$0.30 minimum referral fee",
+      },
+      {
+        id: "electronics",
+        label: "Consumer Electronics & Computers (8%)",
+        rate: 8,
+        note: "Lower 8% referral rate",
+      },
+      {
+        id: "apparel",
+        label: "Clothing & Accessories (17%)",
+        rate: 17,
+        note: "Standard apparel tier ($20+)",
+      },
+      {
+        id: "beauty-low",
+        label: "Beauty / Health ≤ $10 (8%)",
+        rate: 8,
+        note: "Low-price referral bracket",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Referral Fee",
+        rateDisplay: "8% – 17% (15% typical)",
+        appliesTo: "Item price + buyer shipping (excl. sales tax)",
+        notes: "Subject to a $0.30 minimum referral fee per unit.",
+      },
+      {
+        feeName: "FBA Fulfillment Fee (Standard Size)",
+        rateDisplay: "$3.30 – $6.75 / unit",
+        appliesTo: "Per shipped FBA unit (size & weight tier)",
+        notes:
+          "Small Standard (≤1 lb) ~$3.30; Large Standard ≤1 lb ~$4.65; 1–2 lb ~$6.10; 2–3 lb ~$6.75. Switch to FBM for $0 FBA fee.",
+      },
+      {
+        feeName: "2026 Fuel / Peak Adjustment (Optional)",
+        rateDisplay: "+3.5% fuel / Peak window",
+        appliesTo: "Base FBA fulfillment fee",
+        notes:
+          "Toggle on to include 2026 logistics surcharge and Oct–Jan holiday peak buffer.",
+      },
+      {
+        feeName: "Amazon PPC Ad Spend (Optional)",
+        rateDisplay: "0% – 30% TACoS",
+        appliesTo: "Item sale price",
+        notes: "Model Sponsored Products ad spend directly inside unit margin.",
+      },
+    ],
+    formulaSteps: [
+      "Referral Fee = max($0.30, (Sale Price + Buyer Shipping) × Category Referral Rate).",
+      "FBA Fulfillment Fee = Selected 2026 size-tier pick-and-pack rate (or $0 for FBM self-fulfilled).",
+      "Optional Peak / Fuel Surcharge adds 3.5% logistics surcharge + peak buffer when enabled.",
+      "Net Profit = Gross Revenue − Total Amazon Fees − COGS − Inbound/Prep Shipping.",
+    ],
+    workedExamples: [
+      {
+        title: "$29.99 Kitchen Gadget (Large Standard ≤1 lb, 15% Referral)",
+        salePrice: 29.99,
+        buyerShipping: 0,
+        sellerShippingCost: 1.2,
+        itemCost: 7.5,
+        summary:
+          "15% referral ($4.50) + Large Standard FBA ($4.65) = $9.15 total Amazon fees, leaving $12.14 net profit (40.5% margin).",
+      },
+      {
+        title: "$49.99 Consumer Electronics Accessory (8% Referral, 1–2 lb)",
+        salePrice: 49.99,
+        buyerShipping: 0,
+        sellerShippingCost: 1.5,
+        itemCost: 16.0,
+        summary:
+          "8% referral ($4.00) + 1–2 lb FBA ($6.10) = $10.10 total fees, leaving $22.39 net profit (44.8% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Amazon charge referral fees on buyer sales tax?",
+        answer:
+          "No. Amazon calculates referral fees on the item price plus any buyer-paid shipping or gift wrap, excluding marketplace-facilitator sales tax.",
+      },
+      {
+        question: "How much are 2026 Amazon FBA fulfillment fees for standard items?",
+        answer:
+          "In 2026, Small Standard items under 1 lb average ~$3.06–$3.65, while Large Standard items range from ~$3.86 (≤4 oz) to ~$4.65 (12–16 oz) and ~$6.10 (1.5–2 lbs), plus seasonal peak or logistics surcharges.",
+      },
+      {
+        question: "Should I model Amazon PPC inside unit economics?",
+        answer:
+          "Yes. Most private-label Amazon sellers spend 10%–18% TACoS on Sponsored Products. Use the PPC slider to verify your post-ad net profit and Break-Even ROAS before ordering inventory.",
+      },
+    ],
+    tips: [
+      "Trimming packaging thickness below 0.75 inches to qualify for Small Standard FBA can save $1.35+ per unit — over $16,000/year at 1,000 units/month.",
+      "Use the Seller Label & Packaging box for your per-unit inbound FBA freight + prep cost ($0.80–$2.00 typical).",
+    ],
+  },
+
+  stockx: {
+    id: "stockx",
+    slug: "stockx-fee-calculator",
+    name: "StockX (US)",
+    shortName: "StockX",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "SX",
+    accentBg: "bg-emerald-700",
+    accentText: "text-white",
+    accentBorder: "border-emerald-700",
+    shortRateSummary: "9%–7% + 3% processing ($5 min)",
+    tagline:
+      "Calculate 2026 StockX Level 1–5 transaction fees (9% down to 7%), 3% payment processing, $5 minimum fee, and inbound shipping.",
+    seoTitle: "StockX Seller Fee & Payout Calculator (2026 Levels 1–5)",
+    seoDescription:
+      "Free 2026 StockX seller fee calculator for sneakers, streetwear, and collectibles. Supports Seller Levels 1–5 (9%–7%), 3% payment processing, $5 US minimum fee, and shipping.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "StockX Verified Marketplace Seller Program Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "level-1",
+    categories: [
+      { id: "level-1", label: "Level 1 Seller (9.0% + 3% proc)", rate: 9.0 },
+      { id: "level-2", label: "Level 2 Seller (8.5% + 3% proc)", rate: 8.5 },
+      { id: "level-3", label: "Level 3 Seller (8.0% + 3% proc)", rate: 8.0 },
+      { id: "level-4", label: "Level 4 Seller (7.5% + 3% proc)", rate: 7.5 },
+      { id: "level-5", label: "Level 5 Seller (7.0% + 3% proc)", rate: 7.0 },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Transaction Fee (Level 1–5)",
+        rateDisplay: "9.0% down to 7.0%",
+        appliesTo: "Final item sale price",
+        notes: "Subject to a $5.00 US minimum transaction fee on lower-priced items.",
+      },
+      {
+        feeName: "Payment Processing Fee",
+        rateDisplay: "3.0%",
+        appliesTo: "Final item sale price",
+        notes: "Applies across all seller levels on top of the transaction fee.",
+      },
+      {
+        feeName: "Standard Seller Shipping (Optional)",
+        rateDisplay: "$5.00 flat (US)",
+        appliesTo: "Standard inbound shipments to StockX",
+        notes: "Deducted from payout for standard US verification shipping (toggle off for Flex/promo).",
+      },
+    ],
+    formulaSteps: [
+      "Transaction Fee = max($5.00, Sale Price × Seller Level Rate).",
+      "Payment Processing Fee = Sale Price × 3.0%.",
+      "Optional US Seller Shipping = $5.00 when standard inbound shipping applies.",
+      "Net Profit = Sale Price − Total StockX Fees − Purchase Cost (COGS).",
+    ],
+    workedExamples: [
+      {
+        title: "$240 Sneakers (Level 1 Seller, $180 Retail Cost)",
+        salePrice: 240,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 180,
+        summary:
+          "9% transaction ($21.60) + 3% processing ($7.20) + $5.00 shipping = $33.80 total fees, leaving $26.20 net profit.",
+      },
+      {
+        title: "$45 Collectible Cap ($5.00 Minimum Fee Floor Triggered)",
+        salePrice: 45,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 22,
+        summary:
+          "9% of $45 ($4.05) triggers the $5.00 minimum fee + 3% processing ($1.35) + $5.00 shipping = $11.35 total fees.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the StockX minimum seller fee in 2026?",
+        answer:
+          "In the US, StockX applies a $5.00 minimum transaction fee whenever your calculated percentage fee is below $5.00 (typically items under ~$55.56 at Level 1).",
+      },
+      {
+        question: "How much can I save moving from StockX Level 1 to Level 5?",
+        answer:
+          "Level 5 cuts your transaction fee from 9% to 7% (a 2% savings on every sale, or $4.80 per $240 pair of sneakers), while the 3% payment processing fee stays the same.",
+      },
+    ],
+    tips: [
+      "Because StockX enforces a $5.00 minimum transaction fee plus $5.00 shipping, items under $60 often yield much higher net profit on eBay or Depop.",
+      "Compare StockX (12% + $5) against eBay Sneakers ($150+ at 8% FVF) before listing high-ticket pairs.",
+    ],
+  },
+
+  "vinted-uk": {
+    id: "vinted-uk",
+    slug: "vinted-uk-fee-calculator",
+    name: "Vinted (UK)",
+    shortName: "Vinted UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "VT",
+    accentBg: "bg-teal-600",
+    accentText: "text-white",
+    accentBorder: "border-teal-600",
+    shortRateSummary: "£0 selling fee · Optional Bump",
+    tagline:
+      "Calculate 2026 Vinted UK £0 seller fee profits, optional Item Bump or Wardrobe Spotlight promo costs, and packaging margins.",
+    seoTitle: "Vinted UK Seller Fee & Profit Calculator (2026 £0 Commission)",
+    seoDescription:
+      "Free 2026 Vinted UK seller profit calculator. Keep 100% of your sale price with £0 commission, factor in optional Bumps or Wardrobe Spotlight costs, packaging, and COGS.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Vinted UK Seller Fees & Optional Visibility Tools",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Vinted UK Standard (£0 Seller Fee)",
+        rate: 0,
+        note: "Buyer pays Buyer Protection fee & shipping at checkout",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Selling Commission",
+        rateDisplay: "£0 (0%)",
+        appliesTo: "All standard UK listings",
+        notes: "Buyers pay the Vinted Buyer Protection fee (3%–8% + £0.30–£0.80) on top of your price.",
+      },
+      {
+        feeName: "Prepaid Shipping Labels",
+        rateDisplay: "£0 (Buyer Pays)",
+        appliesTo: "Evri, InPost, Yodel, Royal Mail labels",
+        notes: "Prepaid labels are paid by the buyer; you only cover polymailers/tape.",
+      },
+      {
+        feeName: "Optional Item Bump / Spotlight",
+        rateDisplay: "~£1.15 – £6.95 (optional)",
+        appliesTo: "3-day / 7-day Bump or Wardrobe Spotlight",
+        notes: "Dynamically priced by item value; model optional promo spend directly in the calculator.",
+      },
+    ],
+    formulaSteps: [
+      "Platform Selling Commission = £0.00 (100% of listing price goes to your Vinted balance).",
+      "Optional Visibility Spend = Selected Item Bump or Wardrobe Spotlight fee (£0 if organic).",
+      "Net Profit = Listing Sale Price − Optional Promo Cost − COGS − Packaging Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "£24.00 Vintage Fleece (Organic Sale, £6.00 Charity Shop Cost)",
+        salePrice: 24,
+        buyerShipping: 0,
+        sellerShippingCost: 0.45,
+        itemCost: 6,
+        summary:
+          "£0 Vinted fee, £0.45 polymailer, £6.00 COGS → £17.55 pure net profit (73.1% margin).",
+      },
+      {
+        title: "£45.00 Designer Jacket with 7-Day Bump (£2.30)",
+        salePrice: 45,
+        buyerShipping: 0,
+        sellerShippingCost: 0.6,
+        itemCost: 18,
+        summary:
+          "£2.30 optional Bump + £0.60 packaging + £18.00 COGS → £24.10 net profit (53.6% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Vinted UK take any percentage from sellers in 2026?",
+        answer:
+          "No. Vinted UK charges £0 listing fees and £0 selling commission to sellers. Instead, buyers pay a Buyer Protection fee and delivery at checkout.",
+      },
+      {
+        question: "When should I use Vinted Bumps or Wardrobe Spotlight?",
+        answer:
+          "Bumps work best on higher-ticket items (£25+) where a £1.15–£2.30 boost represents less than 10% of the sale price. On £5–£10 items, Bumps quickly erode margin.",
+      },
+    ],
+    tips: [
+      "Even though Vinted takes £0 from sellers, remember that buyers see your price PLUS Buyer Protection and postage — keep total buyer checkout price competitive.",
+      "Track your HMRC UK trading allowance: Vinted reports UK accounts crossing 30 sales or £2,000 in a calendar year.",
     ],
   },
 };

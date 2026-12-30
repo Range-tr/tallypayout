@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Clock,
   FileSpreadsheet,
+  FlaskConical,
   Lightbulb,
   Mail,
   MessageSquareWarning,
@@ -74,6 +75,60 @@ export function BulkCalculatorHeader() {
             style={{ color: "var(--label-2)" }}
           >
             {t.bulkPageSubtitle}
+          </p>
+        </header>
+      </div>
+    </div>
+  );
+}
+
+export function ProfitLabHeader() {
+  const { t } = useI18n();
+  const homeHref = useHomeHref();
+
+  return (
+    <div
+      className="editorial-hero-bg"
+      style={{ borderBottom: "1px solid var(--border)" }}
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 space-y-4">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-[0.8125rem]"
+          style={{ color: "var(--label-2)" }}
+        >
+          <Link href={homeHref} className="hover:underline">
+            {t.breadcrumbHome}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="font-medium" style={{ color: "var(--label)" }}>
+            {t.breadcrumbProfitLab}
+          </span>
+        </nav>
+
+        <header className="max-w-3xl space-y-2.5">
+          <div
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.75rem] font-semibold"
+            style={{
+              background: "var(--bg-cell)",
+              border: "1px solid var(--border-strong)",
+              color: "var(--green-text)",
+            }}
+          >
+            <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.labPageBadge}
+          </div>
+          <h1
+            className="text-[2rem] sm:text-[2.5rem] font-bold tracking-[-0.025em] leading-[1.12]"
+            style={{ color: "var(--label)" }}
+          >
+            {t.labPageTitle}
+          </h1>
+          <p
+            className="text-[1rem] leading-relaxed"
+            style={{ color: "var(--label-2)" }}
+          >
+            {t.labPageSubtitle}
           </p>
         </header>
       </div>

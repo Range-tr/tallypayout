@@ -173,6 +173,42 @@ export const PLATFORM_FEE_SERIES: Record<PlatformId, PlatformFeeSeries> = {
       { date: "2026-12-01", label: "Dec 2026", rate: 0.0, note: "Current 2026 UK private rate (0%; Business ~12.9%)" },
     ],
   },
+  "amazon-fba": {
+    platformId: "amazon-fba",
+    metricLabel: "Standard US Referral Fee (%)",
+    colorLight: "#d97706",
+    colorDark: "#fbbf24",
+    points: [
+      { date: "2020-01-01", label: "2020", rate: 15.0, note: "15% standard referral + ~$3.48 FBA small/std" },
+      { date: "2022-04-28", label: "Apr 2022", rate: 15.0, note: "5% fuel & inflation surcharge added to FBA fulfillment" },
+      { date: "2024-03-01", label: "Mar 2024", rate: 15.0, note: "Inbound placement service fee & low-inventory fee added" },
+      { date: "2026-01-15", label: "Jan 2026", rate: 15.0, note: "2026 price-tiered FBA fulfillment update + 3.5% logistics surcharge" },
+      { date: "2026-12-01", label: "Dec 2026", rate: 15.0, note: "Current 2026 baseline (15% referral + $3.30–$6.75 FBA)" },
+    ],
+  },
+  stockx: {
+    platformId: "stockx",
+    metricLabel: "Level 1 Seller Fee + Processing (%)",
+    colorLight: "#047857",
+    colorDark: "#34d399",
+    points: [
+      { date: "2021-01-01", label: "2021", rate: 13.0, note: "10% Level 1 transaction + 3% processing" },
+      { date: "2023-06-01", label: "Jun 2023", rate: 12.0, note: "Level 1 base lowered to 9% + 3% processing" },
+      { date: "2025-01-01", label: "2025", rate: 12.0, note: "$5.00 US minimum seller fee enforced across low-price sales" },
+      { date: "2026-12-01", label: "Dec 2026", rate: 12.0, note: "Current 2026 Level 1 rate (9% + 3% proc, $5 min)" },
+    ],
+  },
+  "vinted-uk": {
+    platformId: "vinted-uk",
+    metricLabel: "UK Seller Commission (%)",
+    colorLight: "#0d9488",
+    colorDark: "#2dd4bf",
+    points: [
+      { date: "2021-01-01", label: "2021", rate: 0.0, note: "£0 seller fee model (buyer pays Buyer Protection)" },
+      { date: "2024-06-01", label: "2024", rate: 0.0, note: "£0 seller fee retained; dynamic Bump pricing expanded" },
+      { date: "2026-12-01", label: "Dec 2026", rate: 0.0, note: "Current 2026 UK baseline (£0 commission to sellers)" },
+    ],
+  },
 };
 
 export function getFeeSeries(platformId: PlatformId): PlatformFeeSeries {

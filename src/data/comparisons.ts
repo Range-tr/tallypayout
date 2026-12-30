@@ -320,6 +320,78 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       },
     ],
   },
+  {
+    slug: "amazon-fba-vs-shopify-fees",
+    platformA: "amazon-fba",
+    platformB: "shopify",
+    seoTitle: "Amazon FBA vs. Shopify Fees (2026 US Brand Profit Comparison)",
+    seoDescription:
+      "Compare 2026 Amazon FBA US (15% referral + $3.30–$6.75 FBA pick-and-pack) against Shopify Payments (2.9% + $0.30 Basic + self-shipping) side-by-side.",
+    headline: "Amazon FBA vs. Shopify Fees (2026)",
+    intro:
+      "Private-label brands frequently weigh Amazon FBA's built-in Prime demand against Shopify's low 2.9% + $0.30 checkout fees. Compare exact 2026 unit economics below.",
+    verdictSummary:
+      "Shopify keeps ~$4–$9 more net profit per order on organic or repeat customers because you avoid Amazon's 15% referral fee. However, Amazon FBA's $3.30–$4.65 standard fulfillment often beats retail USPS shipping labels and converts cold traffic without Meta/Google ad spend.",
+    defaultSalePrice: 34.99,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 5.2,
+    defaultItemCost: 8.5,
+    faqs: [
+      {
+        question: "Is Amazon FBA or Shopify more profitable per unit in 2026?",
+        answer:
+          "On a $35 product, Shopify nets more per organic sale (~2.9% + $0.30 vs. Amazon's 15% + ~$4.65 FBA). Once you factor in paid customer acquisition (Meta/TikTok ads vs. Amazon PPC), compare Break-Even ROAS on both calculators.",
+      },
+    ],
+  },
+  {
+    slug: "stockx-vs-ebay-fees",
+    platformA: "stockx",
+    platformB: "ebay",
+    seoTitle: "StockX vs. eBay Fees (2026 Sneakers & Collectibles Comparison)",
+    seoDescription:
+      "Compare 2026 StockX Level 1 fees (9% + 3% processing + $5 shipping, $5 min) against eBay US fees side-by-side for sneakers, streetwear, and collectibles.",
+    headline: "StockX vs. eBay Fees (2026)",
+    intro:
+      "Sneaker and streetwear resellers regularly decide between StockX's instant bid liquidity and eBay's authenticity guarantee. Compare exact 2026 take-home payouts.",
+    verdictSummary:
+      "For sneakers over $150, eBay's 8% sneaker category rate beats StockX Level 1 (12% + $5 shipping) significantly. On non-sneaker collectibles over $100, StockX (12% + $5) often edges out eBay's standard 13.6% FVF on taxed totals, while eBay wins on items under $60 where StockX's $5 minimum fee hurts.",
+    defaultSalePrice: 220,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 12,
+    defaultItemCost: 160,
+    faqs: [
+      {
+        question: "Is StockX or eBay cheaper for selling $200 sneakers in 2026?",
+        answer:
+          "eBay's Authenticity Guarantee sneaker tier charges 8% on pairs $150+, compared to StockX Level 1's 12% combined (9% transaction + 3% processing) plus $5 inbound shipping.",
+      },
+    ],
+  },
+  {
+    slug: "vinted-uk-vs-depop-uk-fees",
+    platformA: "vinted-uk",
+    platformB: "depop-uk",
+    seoTitle: "Vinted UK vs. Depop UK Fees (2026 GBP Reseller Comparison)",
+    seoDescription:
+      "Compare 2026 Vinted UK (£0 seller fee) against Depop UK (0% selling + 2.9% + £0.30 processing) side-by-side in GBP (£).",
+    headline: "Vinted UK vs. Depop UK Fees (2026)",
+    intro:
+      "Both Vinted UK and Depop UK dropped 10% selling fees, making them the top UK fashion resale apps. Compare Vinted's pure £0 payout against Depop's 2.9% + £0.30 processing.",
+    verdictSummary:
+      "Vinted UK lets sellers keep 100% of the sale price (£0 seller fee), beating Depop UK's 2.9% + £0.30 payment processing by ~£1–£2 per order. However, Depop UK often commands higher streetwear/vintage sale prices that can offset the small processing fee.",
+    defaultSalePrice: 28,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 0.5,
+    defaultItemCost: 7,
+    faqs: [
+      {
+        question: "Which pays more in the UK in 2026: Vinted or Depop?",
+        answer:
+          "At the exact same listing price, Vinted UK pays slightly more because sellers pay £0 while Depop UK deducts 2.9% + £0.30 payment processing.",
+      },
+    ],
+  },
 ];
 
 export function getComparisonBySlug(slug: string): ComparisonPair | undefined {

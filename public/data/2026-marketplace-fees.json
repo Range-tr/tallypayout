@@ -172,6 +172,48 @@
       "optionalModifiers": ["Business Seller 12.9% + £0.30", "Promoted Listings 0-20%"],
       "calculatorUrl": "https://tallypayout.com/calculators/ebay-uk-fee-calculator/",
       "embedUrl": "https://tallypayout.com/embed/ebay-uk-fee-calculator/"
+    },
+    {
+      "id": "amazon-fba",
+      "name": "Amazon FBA (US)",
+      "region": "US",
+      "currency": "USD",
+      "standardRateSummary": "15% referral + $3.30-$6.75 Standard-Size FBA fulfillment",
+      "headlinePctRate2026": 15.0,
+      "fixedFee": 4.65,
+      "chargesFeeOnShipping": true,
+      "chargesFeeOnSalesTax": false,
+      "optionalModifiers": ["FBA size tiers ($3.30-$6.75 or FBM $0)", "3.5% Fuel/Peak Surcharge", "Amazon PPC (0-30%)"],
+      "calculatorUrl": "https://tallypayout.com/calculators/amazon-fba-fee-calculator/",
+      "embedUrl": "https://tallypayout.com/embed/amazon-fba-fee-calculator/"
+    },
+    {
+      "id": "stockx",
+      "name": "StockX (US)",
+      "region": "US",
+      "currency": "USD",
+      "standardRateSummary": "9%-7% (Levels 1-5) + 3% processing ($5 min) + $5 shipping",
+      "headlinePctRate2026": 12.0,
+      "fixedFee": 5.0,
+      "chargesFeeOnShipping": false,
+      "chargesFeeOnSalesTax": false,
+      "optionalModifiers": ["Seller Levels 1-5 (9% down to 7%)", "Optional $5 inbound shipping"],
+      "calculatorUrl": "https://tallypayout.com/calculators/stockx-fee-calculator/",
+      "embedUrl": "https://tallypayout.com/embed/stockx-fee-calculator/"
+    },
+    {
+      "id": "vinted-uk",
+      "name": "Vinted (UK)",
+      "region": "UK",
+      "currency": "GBP",
+      "standardRateSummary": "£0 selling fee (buyer pays Buyer Protection)",
+      "headlinePctRate2026": 0.0,
+      "fixedFee": 0,
+      "chargesFeeOnShipping": false,
+      "chargesFeeOnSalesTax": false,
+      "optionalModifiers": ["Optional Item Bump (£1.15-£2.30)", "Wardrobe Spotlight (£6.95)"],
+      "calculatorUrl": "https://tallypayout.com/calculators/vinted-uk-fee-calculator/",
+      "embedUrl": "https://tallypayout.com/embed/vinted-uk-fee-calculator/"
     }
   ]
 }

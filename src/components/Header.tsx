@@ -20,8 +20,8 @@ export function Header() {
     { href: `${homeHref}#uk-calculators`, label: t.navUkCalc },
     { href: "/compare/", label: t.navCompare },
     { href: "/bulk-calculator/", label: t.navBulk },
+    { href: "/profit-lab/", label: t.navProfitLab },
     { href: "/fee-history/", label: t.navHistory },
-    { href: "/about/", label: t.navAbout },
   ];
 
   return (

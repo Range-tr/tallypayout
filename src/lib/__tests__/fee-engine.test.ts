@@ -380,4 +380,79 @@ describe("2026 Marketplace Fee Calculation Engine", () => {
     // 12.9% * 44 (5.676) + 0.40 + 0.35% * 44 (0.154) = 6.23
     expect(roundCurrency(biz.totalFees)).toBe(6.23);
   });
+
+  it("calculates Amazon FBA US 15% referral, Standard-Size FBA tiers, peak surcharge, and PPC", () => {
+    const res = calculateFees("amazon-fba", {
+      salePrice: 29.99,
+      buyerShipping: 0,
+      sellerShippingCost: 1.2,
+      itemCost: 7.5,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      categoryId: "standard",
+      addons: {
+        amazonFbaTier: "large-std-1lb",
+        amazonPeakSurcharge: false,
+        amazonPpcRate: 10,
+      },
+    });
+    // Referral: 15% of 29.99 = 4.4985; FBA: 4.65; PPC: 10% of 29.99 = 2.999 -> 12.15
+    expect(roundCurrency(res.totalFees)).toBe(12.15);
+    expect(roundCurrency(res.netProfit)).toBe(9.14);
+  });
+
+  it("calculates StockX US Level 1-5 rates, $5.00 minimum fee floor, 3% processing, and $5 inbound shipping", () => {
+    const sneakers = calculateFees("stockx", {
+      salePrice: 240,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 180,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      categoryId: "level-1",
+      addons: { stockxInboundShipping: true },
+    });
+    // 9% (21.60) + 3% (7.20) + $5 shipping = 33.80
+    expect(roundCurrency(sneakers.totalFees)).toBe(33.8);
+
+    const lowPrice = calculateFees("stockx", {
+      salePrice: 45,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 22,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      categoryId: "level-1",
+      addons: { stockxInboundShipping: true },
+    });
+    // $5 min fee + 3% of 45 (1.35) + $5 shipping = 11.35
+    expect(roundCurrency(lowPrice.totalFees)).toBe(11.35);
+  });
+
+  it("calculates Vinted UK £0 selling fee plus optional Bump promo spend", () => {
+    const organic = calculateFees("vinted-uk", {
+      salePrice: 24,
+      buyerShipping: 0,
+      sellerShippingCost: 0.45,
+      itemCost: 6,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+      addons: { vintedPromoSpend: 0 },
+    });
+    expect(organic.currencySymbol).toBe("£");
+    expect(organic.totalFees).toBe(0);
+    expect(roundCurrency(organic.netProfit)).toBe(17.55);
+
+    const bumped = calculateFees("vinted-uk", {
+      salePrice: 45,
+      buyerShipping: 0,
+      sellerShippingCost: 0.6,
+      itemCost: 18,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+      addons: { vintedPromoSpend: 2.3 },
+    });
+    expect(roundCurrency(bumped.totalFees)).toBe(2.3);
+    expect(roundCurrency(bumped.netProfit)).toBe(24.1);
+  });
 });

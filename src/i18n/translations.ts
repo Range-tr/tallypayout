@@ -19,6 +19,7 @@ export interface TranslationDict {
   navUkCalc: string;
   navCompare: string;
   navBulk: string;
+  navProfitLab: string;
   navHistory: string;
   navAbout: string;
   navCta: string;
@@ -29,6 +30,7 @@ export interface TranslationDict {
   breadcrumbCompare: string;
   breadcrumbHistory: string;
   breadcrumbBulk: string;
+  breadcrumbProfitLab: string;
   yesLabel: string;
   noLabel: string;
   cancelLabel: string;
@@ -141,6 +143,89 @@ export interface TranslationDict {
   addonShopifyPremium: string;
   addonShopifyIntl: string;
   addonShopifyThirdParty: string;
+  addonAmazonFbaTier: string;
+  addonAmazonPeak: string;
+  addonAmazonPpc: string;
+  addonStockxShip: string;
+  addonVintedPromo: string;
+  addonVintedNone: string;
+
+  // Money Flow Sankey & Profit Health Doctor & PNG Card
+  sankeyTitle: string;
+  sankeyBuyerPays: string;
+  sankeyNetProfit: string;
+  sankeyNetLoss: string;
+  sankeyCogs: string;
+  sankeyPlatformFees: string;
+  sankeyShipping: string;
+  sankeySalesTax: string;
+  sankeyLossWarning: string;
+  doctorTitle: string;
+  doctorScoreLabel: string;
+  doctorStatusStrong: string;
+  doctorStatusModerate: string;
+  doctorStatusRisky: string;
+  doctorStatusLoss: string;
+  exportReportPng: string;
+  reportCardSubtitle: string;
+  reportCardWatermark: string;
+  doctorCliffStockx: string;
+  doctorCliffPrefix: string;
+  doctorApplyBtn: string;
+  doctorPriceBumpPrefix: string;
+  doctorSwitchPrefix: string;
+  aiStrategyBtn: string;
+  aiThinking: string;
+  aiBadgeEdge: string;
+  aiBadgeSmartLocal: string;
+  aiCopyPrompt: string;
+  aiTipPricing: string;
+  aiTipBundle: string;
+  aiTipChannel: string;
+
+  // Price-Band Heatmap
+  heatmapBadge: string;
+  heatmapTitle: string;
+  heatmapSubtitle: string;
+  heatmapBestLegend: string;
+  heatmapWorstLegend: string;
+  heatmapFootnote: string;
+
+  // Profit Lab (Discount Trap & Bundle Builder)
+  labPageBadge: string;
+  labPageTitle: string;
+  labPageSubtitle: string;
+  labDiscountBadge: string;
+  labDiscountTitle: string;
+  labDiscountSubtitle: string;
+  labPromoDiscount: string;
+  labPromoPrice: string;
+  labTrapSentence1: string;
+  labTrapSentence2: string;
+  labTrapSentence3: string;
+  labUnprofitableDiscount: string;
+  labBundleBadge: string;
+  labBundleTitle: string;
+  labBundleSubtitle: string;
+  labExtraShip: string;
+  labPackUnit: string;
+  labBundlePrice: string;
+  labVsSinglePack: string;
+
+  // AI Spotlight Bar & Bulk AI Paste
+  aiSpotlightTitle: string;
+  aiSpotlightBadge: string;
+  aiSpotlightPlaceholder: string;
+  aiSpotlightBtn: string;
+  aiTryExamples: string;
+  aiExample1: string;
+  aiExample2: string;
+  aiExample3: string;
+  aiOpenPrefilled: string;
+  bulkAiPasteBtn: string;
+  bulkAiPasteTitle: string;
+  bulkAiPastePlaceholder: string;
+  bulkAiParseRun: string;
 
   // Embed Widget Box
   embedTogglePrefix: string;
@@ -291,6 +376,7 @@ export interface TranslationDict {
   footerColCompareHistory: string;
   footerLinkMatrix: string;
   footerLinkBulk: string;
+  footerLinkProfitLab: string;
   footerLinkHistory: string;
   footerColCompliance: string;
   footerLinkAbout: string;
@@ -350,6 +436,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUkCalc: "UK (£)",
     navCompare: "Compare",
     navBulk: "Bulk CSV",
+    navProfitLab: "Profit Lab",
     navHistory: "Fee History",
     navAbout: "About",
     navCta: "Compare Profit",
@@ -359,12 +446,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breadcrumbCompare: "Compare",
     breadcrumbHistory: "Fee Change History",
     breadcrumbBulk: "Bulk SKU Calculator",
+    breadcrumbProfitLab: "Profit Lab",
     yesLabel: "Yes",
     noLabel: "No",
     cancelLabel: "Cancel",
 
     heroBadge:
-      "12 US & UK Marketplaces Audited for 2026 • 100% Free & Browser-Local",
+      "15 US & UK Marketplaces Audited for 2026 • 100% Free & Browser-Local",
     heroTitleStart: "Know your exact seller profit",
     heroTitleHighlight: "before you list.",
     heroSubtitle:
@@ -386,10 +474,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Every calculation runs 100% locally inside your browser. Zero accounts, zero paywalls, and no cost data sent to any server.",
     usSectionTitle: "US Marketplace Fee Calculators ($)",
     usSectionDesc:
-      "8 major US platforms with granular ad toggles, reverse pricing, historical fee changes, and 2026 rate tables.",
+      "10 major US platforms (incl. Amazon FBA & StockX) with granular ad toggles, live Money Flow Sankey, reverse pricing, and 2026 rate tables.",
     ukSectionTitle: "UK Marketplace Fee Calculators (£)",
     ukSectionDesc:
-      "Dedicated UK schedules including TikTok Shop UK 9%, Etsy UK 0.48% Regulatory Fee, Depop UK 2.9%+£0.30, and eBay UK 0% Private Seller.",
+      "5 dedicated UK schedules including TikTok Shop UK 9%, Etsy UK 0.48% Regulatory Fee, Vinted UK £0, Depop UK, and eBay UK 0% Private Seller.",
     openCalculator: "Open Calculator",
     openUkCalculator: "Open UK Calculator",
     compareHomeTitle: "Where Does Your Product Earn the Most?",
@@ -481,6 +569,91 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0.6%)",
     addonShopifyIntl: "International Card (+1.0%)",
     addonShopifyThirdParty: "3rd-Party Payment Provider",
+    addonAmazonFbaTier: "2026 FBA Fulfillment Tier",
+    addonAmazonPeak: "Fuel & Holiday Peak Surcharge (+3.5% + $0.35)",
+    addonAmazonPpc: "Amazon PPC Ad Spend (TACoS)",
+    addonStockxShip: "US Inbound Seller Shipping ($5.00)",
+    addonVintedPromo: "Optional Bump / Spotlight",
+    addonVintedNone: "Organic (£0)",
+
+    sankeyTitle: "Live Cashflow Money Flow",
+    sankeyBuyerPays: "Buyer Total",
+    sankeyNetProfit: "Your Net Profit",
+    sankeyNetLoss: "Net Loss",
+    sankeyCogs: "Item COGS",
+    sankeyPlatformFees: "Platform Fees",
+    sankeyShipping: "Shipping Label",
+    sankeySalesTax: "Sales Tax",
+    sankeyLossWarning: "Unprofitable order — net loss per sale",
+    doctorTitle: "Profit Health Score",
+    doctorScoreLabel: "Health Score",
+    doctorStatusStrong: "Strong unit economics — ready for paid ads",
+    doctorStatusModerate: "Healthy organic margin — watch paid ad CPA",
+    doctorStatusRisky: "Tight margin — optimize price or bundle first",
+    doctorStatusLoss: "Negative profit — raise price or cut costs",
+    exportReportPng: "Export Card PNG",
+    reportCardSubtitle: "2026 Profit Snapshot",
+    reportCardWatermark: "Calculated 100% locally · 2026 Audited Fee Schedules",
+    doctorCliffStockx: "Under $55.56 triggers StockX's $5.00 minimum fee floor — consider eBay or Depop.",
+    doctorCliffPrefix: "Fee cliff detected! Pricing at",
+    doctorApplyBtn: "Apply",
+    doctorPriceBumpPrefix: "Raise price",
+    doctorSwitchPrefix: "Same SKU on",
+    aiStrategyBtn: "AI Pricing Tips",
+    aiThinking: "Analyzing…",
+    aiBadgeEdge: "Cloudflare Workers AI",
+    aiBadgeSmartLocal: "Smart Profit Engine",
+    aiCopyPrompt: "Copy ChatGPT Prompt",
+    aiTipPricing: "Charm Pricing",
+    aiTipBundle: "2-Pack Bundle",
+    aiTipChannel: "Channel Strategy",
+
+    heatmapBadge: "Cross-Platform Fee Atlas",
+    heatmapTitle: "Price-Band Winner Matrix ($12 → $2,000)",
+    heatmapSubtitle:
+      "See which marketplace charges the lowest effective fee rate at every price tier — including $15 cliffs and $1,500 caps.",
+    heatmapBestLegend: "Lowest Fee / Best Payout",
+    heatmapWorstLegend: "Highest Effective Fee",
+    heatmapFootnote: "Organic baseline rates (excl. optional paid ads).",
+
+    labPageBadge: "Promo Trap Curve & Bundle Optimizer • 15 Marketplaces",
+    labPageTitle: "Discount, Bundle & Paid Ads Profit Lab",
+    labPageSubtitle:
+      "Test how 5%–40% OFF sales erode unit profit, calculate exact volume lift required to break even, and build high-margin 2-Pack & 3-Pack bundles.",
+    labDiscountBadge: "Promo Discount Trap Simulator",
+    labDiscountTitle: "How Much Extra Volume Does a Sale Require?",
+    labDiscountSubtitle:
+      "Drag the discount slider to see your exact profit decay curve and break-even sales surge.",
+    labPromoDiscount: "Promo Discount",
+    labPromoPrice: "Discounted Sale Price",
+    labTrapSentence1: "This discount cuts unit profit by",
+    labTrapSentence2: ", so you must sell",
+    labTrapSentence3: "more units just to earn the same total profit.",
+    labUnprofitableDiscount: "Warning: This discount pushes unit profit below $0!",
+    labBundleBadge: "Multi-Pack Profit Multiplier",
+    labBundleTitle: "1-Pack vs. 2-Pack vs. 3-Pack Bundle Builder",
+    labBundleSubtitle:
+      "Paying your shipping label and per-order fixed fee once per checkout dramatically multiplies net profit.",
+    labExtraShip: "Extra Ship",
+    labPackUnit: "Pack",
+    labBundlePrice: "Bundle Price",
+    labVsSinglePack: "profit vs. 1-pack",
+
+    aiSpotlightTitle: "One-Sentence Profit Copilot",
+    aiSpotlightBadge: "Natural language → Exact 2026 math",
+    aiSpotlightPlaceholder:
+      "e.g. $9 mug sold for $34.99 free shipping $5.50 label, Etsy vs TikTok 15% affiliate vs Amazon FBA",
+    aiSpotlightBtn: "Compare Now",
+    aiTryExamples: "Try:",
+    aiExample1: "$9 mug sold for $34.99 free shipping $5.50 label, Etsy vs TikTok 15% affiliate",
+    aiExample2: "$180 sneakers sold for $240 on StockX vs eBay vs Depop",
+    aiExample3: "£7 vintage jacket sold for £32 on Vinted UK vs Depop UK vs Etsy UK",
+    aiOpenPrefilled: "Open Pre-Filled",
+    bulkAiPasteBtn: "AI Paste Quotes",
+    bulkAiPasteTitle: "Paste messy supplier quotes or chat text (one item per line)",
+    bulkAiPastePlaceholder:
+      "Graphic Hoodie cost $11 sell $39.99 qty 60\nCeramic Mug cost $5.50 sell $24.99 qty 45\nTote Bag cost $4 sell $22 qty 80",
+    bulkAiParseRun: "Convert to SKU Rows",
 
     embedTogglePrefix: "Embed this",
     embedToggleSuffix: "Calculator on your blog or newsletter (Free)",
@@ -536,7 +709,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Reset to 5 sample SKUs.",
     bulkNewProductPrefix: "New Product",
 
-    comparePageBadge: "12-Platform US & UK Profit Matrix • 2026 Rates",
+    comparePageBadge: "15-Platform US & UK Profit Matrix • 2026 Rates",
     comparePageTitle: "Multi-Platform Seller Fee & Profit Comparison",
     comparePageSubtitle:
       "Wondering where a product makes the highest net profit? Enter your economics once to rank US ($) or UK (£) marketplaces side-by-side.",
@@ -632,8 +805,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "US ($) & UK (£) Calculators",
     footerFeeCalcSuffix: "Fee Calculator",
     footerColCompareHistory: "Compare & Fee History",
-    footerLinkMatrix: "12-Platform Profit Matrix",
+    footerLinkMatrix: "15-Platform Profit Matrix",
     footerLinkBulk: "Bulk SKU CSV Workbench",
+    footerLinkProfitLab: "Discount & Bundle Profit Lab",
     footerLinkHistory: "2022–2026 Fee Change Tracker",
     footerColCompliance: "Compliance & Info",
     footerLinkAbout: "About & Methodology",
@@ -705,6 +879,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUkCalc: "英国站 (£)",
     navCompare: "多平台对比",
     navBulk: "批量选品表",
+    navProfitLab: "利润沙盘",
     navHistory: "历史费率",
     navAbout: "关于本站",
     navCta: "跨平台比价",
@@ -714,11 +889,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breadcrumbCompare: "多平台对比",
     breadcrumbHistory: "历史费率变更",
     breadcrumbBulk: "批量 SKU 选品表",
+    breadcrumbProfitLab: "折扣与套装沙盘",
     yesLabel: "计入",
     noLabel: "不计入",
     cancelLabel: "取消",
 
-    heroBadge: "覆盖 12 个美/英主流平台 2026 最新费率 • 纯前端本地免费计算",
+    heroBadge: "覆盖 15 个美/英主流平台 2026 最新费率 • 纯前端本地免费计算",
     heroTitleStart: "上架之前，先算清",
     heroTitleHighlight: "每一单真实净利润。",
     heroSubtitle:
@@ -740,10 +916,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "所有计算完全在您的浏览器本地执行，无需注册登录，绝不收集或上传您的进货成本与定价数据。",
     usSectionTitle: "美国站平台费率计算器（USD $）",
     usSectionDesc:
-      "覆盖 8 大美国热门平台，支持广告/达人佣金开关、反推定价、月利润单量规划与 2026 最新费率表。",
+      "覆盖 10 大美国热门平台（含 Amazon FBA 与 StockX），支持资金流向桑基图、利润体检分、广告开关与 2026 最新费率表。",
     ukSectionTitle: "英国站平台费率计算器（GBP £）",
     ukSectionDesc:
-      "专为英国卖家定制：含 TikTok Shop 英区 9%、Etsy 英区 0.48% 监管费、Depop 英区 2.9%+£0.30 与 eBay 英区个人 0% 免费卖货。",
+      "覆盖 5 大英国平台：含 Vinted UK £0 佣金、TikTok Shop 英区 9%、Etsy 英区 0.48% 监管费、Depop 英区与 eBay 英区个人 0%。",
     openCalculator: "打开计算器",
     openUkCalculator: "打开英国站计算器",
     compareHomeTitle: "同一件货，挂哪个平台最赚钱？",
@@ -835,6 +1011,91 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "高端卡 / Amex (+0.6%)",
     addonShopifyIntl: "国际跨境卡 (+1.0%)",
     addonShopifyThirdParty: "使用第三方收款网关",
+    addonAmazonFbaTier: "2026 FBA 尺寸重量配送档位",
+    addonAmazonPeak: "燃油物流与旺季附加费 (+3.5% + $0.35)",
+    addonAmazonPpc: "亚马逊站内 PPC 广告占比 (TACoS)",
+    addonStockxShip: "发往 StockX 卖家头程运费 ($5.00)",
+    addonVintedPromo: "可选推广位 (Bump / Spotlight)",
+    addonVintedNone: "自然流量 (£0)",
+
+    sankeyTitle: "实时资金流向桑基图",
+    sankeyBuyerPays: "买家实付总额",
+    sankeyNetProfit: "你的净利润",
+    sankeyNetLoss: "单笔亏损",
+    sankeyCogs: "进货成本",
+    sankeyPlatformFees: "平台扣费",
+    sankeyShipping: "物流包材",
+    sankeySalesTax: "买家消费税",
+    sankeyLossWarning: "警告：当前定价每单亏损",
+    doctorTitle: "商品利润体检分",
+    doctorScoreLabel: "利润健康分",
+    doctorStatusStrong: "盈利结构健康 —— 具备充足广告投放空间",
+    doctorStatusModerate: "自然流量利润良好 —— 投付费广告需严控 CPA",
+    doctorStatusRisky: "毛利偏薄 —— 建议先提价或做 2 件装组合",
+    doctorStatusLoss: "当前处于亏损 —— 请提高售价或压缩成本",
+    exportReportPng: "导出利润海报 PNG",
+    reportCardSubtitle: "2026 选品利润简报",
+    reportCardWatermark: "100% 本地浏览器测算 · 2026 官方费率核实",
+    doctorCliffStockx: "售价低于 $55.56 会触发 StockX $5 最低收费门槛，建议改挂 eBay 或 Depop。",
+    doctorCliffPrefix: "触发费率悬崖！改标价为",
+    doctorApplyBtn: "一键应用",
+    doctorPriceBumpPrefix: "微调提价",
+    doctorSwitchPrefix: "同款商品换到",
+    aiStrategyBtn: "AI 定价诊断",
+    aiThinking: "智能分析中…",
+    aiBadgeEdge: "Cloudflare Workers AI",
+    aiBadgeSmartLocal: "智能定价策略引擎",
+    aiCopyPrompt: "复制给 ChatGPT",
+    aiTipPricing: "心理定价建议",
+    aiTipBundle: "2 件装凑单策略",
+    aiTipChannel: "渠道与广告建议",
+
+    heatmapBadge: "全价位平台费率全景图",
+    heatmapTitle: "全价格带胜者热力矩阵（$12 → $2,000）",
+    heatmapSubtitle:
+      "一眼看清每个价位段哪个平台综合扣费最低、在哪里会触发 $15 断点或 $1,500 封顶。",
+    heatmapBestLegend: "当前价位最低扣费",
+    heatmapWorstLegend: "当前价位最高扣费",
+    heatmapFootnote: "展示各平台 2026 基础自然流量费率（不含可选广告）。",
+
+    labPageBadge: "折扣陷阱曲线与套装利润倍增器 • 15 大平台",
+    labPageTitle: "大促折扣、组合套装与广告沙盘实验室",
+    labPageSubtitle:
+      "直观模拟打 5%–40% 折对单件利润的杀伤力、算出保利润需多卖多少单，并同屏对比 1 件装 / 2 件装 / 3 件装利润暴增效果。",
+    labDiscountBadge: "大促折扣陷阱模拟器",
+    labDiscountTitle: "打折促销，到底要多卖多少单才不亏？",
+    labDiscountSubtitle:
+      "拖动折扣滑块，实时查看单件利润衰减曲线与回本所需销量增幅。",
+    labPromoDiscount: "促销折扣力度",
+    labPromoPrice: "折后售价",
+    labTrapSentence1: "这个折扣会让你的单件净利直接缩水",
+    labTrapSentence2: "，你必须多卖",
+    labTrapSentence3: "的订单量，才能赚回原来的总利润。",
+    labUnprofitableDiscount: "危险警告：当前折扣已经让你每卖一单都在亏钱！",
+    labBundleBadge: "组合套装利润倍增器",
+    labBundleTitle: "1 件装 vs 2 件装 vs 3 件装利润对比",
+    labBundleSubtitle:
+      "每单物流首重与固定通道费只需付一次，卖 2 件装 9 折往往能让单笔净利直接翻倍。",
+    labExtraShip: "续重运费",
+    labPackUnit: "件装",
+    labBundlePrice: "套装售价",
+    labVsSinglePack: "净利较单件提升",
+
+    aiSpotlightTitle: "一句话智能算账 & 跨平台选品推荐",
+    aiSpotlightBadge: "自然语言识别 → 2026 精确引擎秒算",
+    aiSpotlightPlaceholder:
+      "例如：拿货 $9 的陶瓷杯，卖 $34.99 包邮，运费 $5.5，挂 Etsy 还是 TikTok 15% 达人划算？",
+    aiSpotlightBtn: "立即比价",
+    aiTryExamples: "点我试试：",
+    aiExample1: "拿货 $9 的陶瓷杯卖 $34.99 包邮，运费 $5.5，Etsy 还是 TikTok 15% 达人划算？",
+    aiExample2: "成本 $180 的球鞋卖 $240，StockX、eBay 和 Depop 哪个赚得多？",
+    aiExample3: "英国站拿货 £7 的复古外套卖 £32，Vinted UK 和 Depop UK 对比",
+    aiOpenPrefilled: "带参数精算",
+    bulkAiPasteBtn: "AI 粘贴报价识别",
+    bulkAiPasteTitle: "直接粘贴杂乱的微信 / 1688 / 供应商报价文本（每行一件商品）",
+    bulkAiPastePlaceholder:
+      "重磅卫衣 成本 45元 卖 39.99 月销 60\n陶瓷马克杯 成本 $5.5 卖 $24.99 月销 45\n帆布托特包 成本 $4 卖 $22 月销 80",
+    bulkAiParseRun: "一键生成 SKU 表格",
 
     embedTogglePrefix: "免费将此",
     embedToggleSuffix: "计算器嵌入你的博客、公众号文章或独立站",
@@ -890,7 +1151,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "已恢复为 5 条默认示例 SKU。",
     bulkNewProductPrefix: "新商品",
 
-    comparePageBadge: "12 大美/英跨境平台利润矩阵 • 2026 最新费率",
+    comparePageBadge: "15 大美/英跨境平台利润矩阵 • 2026 最新费率",
     comparePageTitle: "多平台卖家费率与净利润同屏对比",
     comparePageSubtitle:
       "拿不准同一款货挂哪个平台赚得最多？只需输入一次成本、售价与运费，即可一键横排对比美区（$）或英区（£）全部平台真实到手利润。",
@@ -985,8 +1246,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "美区 ($) 与英区 (£) 计算器",
     footerFeeCalcSuffix: "费率计算器",
     footerColCompareHistory: "跨平台对比与历史费率",
-    footerLinkMatrix: "12 平台净利润对比矩阵",
+    footerLinkMatrix: "15 平台净利润对比矩阵",
     footerLinkBulk: "批量 SKU 选品工作台 (CSV)",
+    footerLinkProfitLab: "折扣与套装利润沙盘",
     footerLinkHistory: "2022–2026 历史费率追踪",
     footerColCompliance: "方法论与合规信息",
     footerLinkAbout: "关于本站与核算方法",
@@ -1056,6 +1318,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUkCalc: "Reino Unido (£)",
     navCompare: "Comparar",
     navBulk: "Lote CSV",
+    navProfitLab: "Lab Margen",
     navHistory: "Historial",
     navAbout: "Acerca de",
     navCta: "Comparar Ganancia",
@@ -1065,12 +1328,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breadcrumbCompare: "Comparar",
     breadcrumbHistory: "Historial de Tarifas",
     breadcrumbBulk: "Calculadora CSV por Lotes",
+    breadcrumbProfitLab: "Lab de Ofertas",
     yesLabel: "Sí",
     noLabel: "No",
     cancelLabel: "Cancelar",
 
     heroBadge:
-      "12 plataformas de EE. UU. y Reino Unido auditadas 2026 • 100% Gratis y Local",
+      "15 plataformas de EE. UU. y Reino Unido auditadas 2026 • 100% Gratis y Local",
     heroTitleStart: "Conoce tu ganancia real",
     heroTitleHighlight: "antes de publicar.",
     heroSubtitle:
@@ -1188,6 +1452,91 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0.6%)",
     addonShopifyIntl: "Tarjeta Internacional (+1.0%)",
     addonShopifyThirdParty: "Pasarela de Pago Externa",
+    addonAmazonFbaTier: "Nivel Logístico FBA 2026",
+    addonAmazonPeak: "Recargo Combustible y Temporada Alta (+3.5% + $0.35)",
+    addonAmazonPpc: "Gasto Amazon PPC (TACoS)",
+    addonStockxShip: "Envío Estándar del Vendedor ($5.00)",
+    addonVintedPromo: "Bump / Destacado Opcional",
+    addonVintedNone: "Orgánico (£0)",
+
+    sankeyTitle: "Flujo de Dinero en Vivo",
+    sankeyBuyerPays: "Paga el Comprador",
+    sankeyNetProfit: "Tu Ganancia Neta",
+    sankeyNetLoss: "Pérdida Neta",
+    sankeyCogs: "Costo Producto",
+    sankeyPlatformFees: "Comisiones",
+    sankeyShipping: "Envío Vendedor",
+    sankeySalesTax: "Impuesto",
+    sankeyLossWarning: "Pedido no rentable — pérdida por venta",
+    doctorTitle: "Diagnóstico de Margen",
+    doctorScoreLabel: "Salud Margen",
+    doctorStatusStrong: "Márgenes sólidos — apto para anuncios pagados",
+    doctorStatusModerate: "Buen margen orgánico — controla tu CPA",
+    doctorStatusRisky: "Margen ajustado — sube precio o crea packs",
+    doctorStatusLoss: "Sin rentabilidad — ajusta precio o costos",
+    exportReportPng: "Exportar Tarjeta PNG",
+    reportCardSubtitle: "Resumen de Ganancia 2026",
+    reportCardWatermark: "Calculado 100% localmente · Tarifas 2026 verificadas",
+    doctorCliffStockx: "Por debajo de $55.56 aplica la tarifa mínima de $5 en StockX — prueba eBay o Depop.",
+    doctorCliffPrefix: "¡Salto de tarifa detectado! Publicar a",
+    doctorApplyBtn: "Aplicar",
+    doctorPriceBumpPrefix: "Subir precio",
+    doctorSwitchPrefix: "Mismo producto en",
+    aiStrategyBtn: "Consejos IA",
+    aiThinking: "Analizando…",
+    aiBadgeEdge: "Cloudflare Workers AI",
+    aiBadgeSmartLocal: "Motor Inteligente",
+    aiCopyPrompt: "Copiar para ChatGPT",
+    aiTipPricing: "Precio Psicológico",
+    aiTipBundle: "Pack de 2 Unidades",
+    aiTipChannel: "Estrategia del Canal",
+
+    heatmapBadge: "Atlas de Tarifas 2026",
+    heatmapTitle: "Matriz Ganadora por Rango de Precio ($12 → $2,000)",
+    heatmapSubtitle:
+      "Descubre qué plataforma cobra menos comisión efectiva en cada tramo de precio.",
+    heatmapBestLegend: "Menor Comisión",
+    heatmapWorstLegend: "Mayor Comisión",
+    heatmapFootnote: "Tarifas orgánicas base (sin anuncios opcionales).",
+
+    labPageBadge: "Simulador de Descuentos y Packs • 15 Plataformas",
+    labPageTitle: "Laboratorio de Ofertas, Packs y Anuncios",
+    labPageSubtitle:
+      "Comprueba cómo un 5%–40% de descuento reduce tu beneficio, cuántas ventas extra necesitas y cuánto más ganas con packs de 2 o 3 unidades.",
+    labDiscountBadge: "Trampa de los Descuentos",
+    labDiscountTitle: "¿Cuántas Ventas Extra Exige un Descuento?",
+    labDiscountSubtitle:
+      "Mueve el deslizador para ver la caída real de ganancia por pedido.",
+    labPromoDiscount: "Descuento Promo",
+    labPromoPrice: "Precio con Descuento",
+    labTrapSentence1: "Este descuento reduce tu ganancia por unidad en un",
+    labTrapSentence2: ", así que debes vender",
+    labTrapSentence3: "más unidades solo para ganar lo mismo.",
+    labUnprofitableDiscount: "¡Alerta: este descuento genera pérdida en cada venta!",
+    labBundleBadge: "Multiplicador de Margen con Packs",
+    labBundleTitle: "Comparativa Pack 1 vs. Pack 2 vs. Pack 3",
+    labBundleSubtitle:
+      "Al pagar el envío base y tarifa fija una sola vez, un pack de 2 puede duplicar tu beneficio.",
+    labExtraShip: "Envío Extra",
+    labPackUnit: "Uds.",
+    labBundlePrice: "Precio Pack",
+    labVsSinglePack: "beneficio vs. 1 ud.",
+
+    aiSpotlightTitle: "Copiloto de Ganancias en Una Frase",
+    aiSpotlightBadge: "Lenguaje natural → Cálculo exacto 2026",
+    aiSpotlightPlaceholder:
+      "ej. Taza costo $9 vendida a $34.99 envío gratis $5.50, Etsy vs TikTok 15% afiliado",
+    aiSpotlightBtn: "Comparar",
+    aiTryExamples: "Prueba:",
+    aiExample1: "Taza costo $9 a $34.99 envío gratis $5.50, Etsy vs TikTok 15% afiliado",
+    aiExample2: "Zapatillas costo $180 vendidas a $240 en StockX vs eBay vs Depop",
+    aiExample3: "Chaqueta costo £7 vendida a £32 en Vinted UK vs Depop UK",
+    aiOpenPrefilled: "Abrir Relleno",
+    bulkAiPasteBtn: "Pegar Texto IA",
+    bulkAiPasteTitle: "Pega cotizaciones de proveedor o texto libre (un producto por línea)",
+    bulkAiPastePlaceholder:
+      "Sudadera costo $11 precio $39.99 qty 60\nTaza costo $5.50 precio $24.99 qty 45",
+    bulkAiParseRun: "Convertir a Filas SKU",
 
     embedTogglePrefix: "Inserta esta calculadora de",
     embedToggleSuffix: "en tu blog o boletín (Gratis)",
@@ -1244,7 +1593,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Restaurado a 5 SKUs de ejemplo.",
     bulkNewProductPrefix: "Nuevo Producto",
 
-    comparePageBadge: "Matriz de 12 Plataformas EE. UU. y UK • Tarifas 2026",
+    comparePageBadge: "Matriz de 15 Plataformas EE. UU. y UK • Tarifas 2026",
     comparePageTitle: "Comparador Multiplataforma de Comisiones y Ganancias",
     comparePageSubtitle:
       "¿Quieres saber dónde deja más margen tu producto? Ingresa tus costos una vez y compara plataformas de EE. UU. ($) o Reino Unido (£) lado a lado.",
@@ -1340,8 +1689,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "Calculadoras US ($) y UK (£)",
     footerFeeCalcSuffix: "Calculadora",
     footerColCompareHistory: "Comparar e Historial",
-    footerLinkMatrix: "Matriz de 12 Plataformas",
+    footerLinkMatrix: "Matriz de 15 Plataformas",
     footerLinkBulk: "Calculadora CSV por Lotes",
+    footerLinkProfitLab: "Lab de Ofertas y Packs",
     footerLinkHistory: "Historial de Tarifas 2022–2026",
     footerColCompliance: "Información Legal",
     footerLinkAbout: "Acerca de y Metodología",
@@ -1413,6 +1763,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUkCalc: "UK (£)",
     navCompare: "Vergleich",
     navBulk: "CSV-Batch",
+    navProfitLab: "Profit-Lab",
     navHistory: "Historie",
     navAbout: "Über uns",
     navCta: "Gewinn vergleichen",
@@ -1422,12 +1773,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breadcrumbCompare: "Vergleich",
     breadcrumbHistory: "Gebühren-Historie",
     breadcrumbBulk: "CSV-Batch-Rechner",
+    breadcrumbProfitLab: "Profit-Lab",
     yesLabel: "Ja",
     noLabel: "Nein",
     cancelLabel: "Abbrechen",
 
     heroBadge:
-      "12 US- & UK-Marktplätze für 2026 geprüft • 100% Kostenlos & Lokal",
+      "15 US- & UK-Marktplätze für 2026 geprüft • 100% Kostenlos & Lokal",
     heroTitleStart: "Kenne deinen echten Gewinn",
     heroTitleHighlight: "vor dem Einstellen.",
     heroSubtitle:
@@ -1545,6 +1897,91 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0,6%)",
     addonShopifyIntl: "Internationale Karte (+1,0%)",
     addonShopifyThirdParty: "Drittanbieter-Zahlungsdienst",
+    addonAmazonFbaTier: "2026 FBA-Größenstufe",
+    addonAmazonPeak: "Kraftstoff- & Peak-Zuschlag (+3,5% + $0,35)",
+    addonAmazonPpc: "Amazon PPC Werbekosten (TACoS)",
+    addonStockxShip: "US-Versand an StockX ($5,00)",
+    addonVintedPromo: "Optionaler Push / Best Matches",
+    addonVintedNone: "Organisch (£0)",
+
+    sankeyTitle: "Live-Geldfluss-Diagramm",
+    sankeyBuyerPays: "Käufer zahlt",
+    sankeyNetProfit: "Dein Nettogewinn",
+    sankeyNetLoss: "Nettoverlust",
+    sankeyCogs: "Wareneinsatz",
+    sankeyPlatformFees: "Gebühren",
+    sankeyShipping: "Versandlabel",
+    sankeySalesTax: "Steuer",
+    sankeyLossWarning: "Unrentabel — Verlust pro Bestellung",
+    doctorTitle: "Profit-Gesundheitscheck",
+    doctorScoreLabel: "Profit-Score",
+    doctorStatusStrong: "Starke Marge — ideal für bezahlte Werbung",
+    doctorStatusModerate: "Solide organische Marge — CPA im Blick behalten",
+    doctorStatusRisky: "Knappe Marge — erst Preis oder Bundle optimieren",
+    doctorStatusLoss: "Negativer Gewinn — Preis erhöhen oder Kosten senken",
+    exportReportPng: "PNG-Karte exportieren",
+    reportCardSubtitle: "2026 Gewinn-Snapshot",
+    reportCardWatermark: "100% lokal berechnet · Geprüfte 2026 Tarife",
+    doctorCliffStockx: "Unter $55,56 greift die $5-Mindestgebühr bei StockX — eBay oder Depop prüfen.",
+    doctorCliffPrefix: "Gebührenschwelle erkannt! Preis auf",
+    doctorApplyBtn: "Übernehmen",
+    doctorPriceBumpPrefix: "Preis anheben",
+    doctorSwitchPrefix: "Gleiches Produkt auf",
+    aiStrategyBtn: "KI-Preistipps",
+    aiThinking: "Analysiere…",
+    aiBadgeEdge: "Cloudflare Workers AI",
+    aiBadgeSmartLocal: "Smarte Profit-Engine",
+    aiCopyPrompt: "ChatGPT-Prompt kopieren",
+    aiTipPricing: "Schwellenpreis",
+    aiTipBundle: "2er-Bundle",
+    aiTipChannel: "Kanal-Strategie",
+
+    heatmapBadge: "Plattform-Gebührenatlas",
+    heatmapTitle: "Preisband-Gewinnermatrix ($12 → $2.000)",
+    heatmapSubtitle:
+      "Sieh auf einen Blick, welcher Marktplatz in jeder Preisklasse die niedrigsten Gebühren hat.",
+    heatmapBestLegend: "Niedrigste Gebühr",
+    heatmapWorstLegend: "Höchste Gebühr",
+    heatmapFootnote: "Organische Standardtarife ohne optionale Werbung.",
+
+    labPageBadge: "Rabatt-Falle & Bundle-Optimierer • 15 Plattformen",
+    labPageTitle: "Rabatt-, Bundle- & Werbe-Profit-Lab",
+    labPageSubtitle:
+      "Simuliere, wie 5%–40% Rabatt deinen Gewinn schmälern, wie viel Mehrabsatz du brauchst und wie 2er-/3er-Bundles deine Marge vervielfachen.",
+    labDiscountBadge: "Rabatt-Fallen-Simulator",
+    labDiscountTitle: "Wie viel mehr musst du bei einem Rabatt verkaufen?",
+    labDiscountSubtitle:
+      "Ziehe den Rabatt-Regler für die exakte Gewinn- und Break-Even-Kurve.",
+    labPromoDiscount: "Aktionsrabatt",
+    labPromoPrice: "Rabattpreis",
+    labTrapSentence1: "Dieser Rabatt senkt deinen Stückgewinn um",
+    labTrapSentence2: "— du musst",
+    labTrapSentence3: "mehr Einheiten verkaufen, um gleich viel zu verdienen.",
+    labUnprofitableDiscount: "Warnung: Mit diesem Rabatt machst du pro Verkauf Verlust!",
+    labBundleBadge: "Multi-Pack Gewinn-Hebel",
+    labBundleTitle: "1er- vs. 2er- vs. 3er-Bundle Vergleich",
+    labBundleSubtitle:
+      "Versandlabel und Fixgebühr fallen nur einmal an — Bundles steigern den Gewinn massiv.",
+    labExtraShip: "Zusatzvers.",
+    labPackUnit: "er-Pack",
+    labBundlePrice: "Bundle-Preis",
+    labVsSinglePack: "Gewinn vs. Einzelkauf",
+
+    aiSpotlightTitle: "Ein-Satz-Profit-Copilot",
+    aiSpotlightBadge: "Klartext → Exakte 2026 Berechnung",
+    aiSpotlightPlaceholder:
+      "z. B. Tasse Einkauf $9, Verkauf $34.99 Gratisversand $5.50, Etsy vs TikTok 15% Affiliate",
+    aiSpotlightBtn: "Vergleichen",
+    aiTryExamples: "Beispiele:",
+    aiExample1: "Tasse Einkauf $9 Verkauf $34.99 Gratisversand $5.50, Etsy vs TikTok 15% Affiliate",
+    aiExample2: "Sneaker Einkauf $180 Verkauf $240 auf StockX vs eBay vs Depop",
+    aiExample3: "Vintage-Jacke Einkauf £7 Verkauf £32 auf Vinted UK vs Depop UK",
+    aiOpenPrefilled: "Vorausgefüllt öffnen",
+    bulkAiPasteBtn: "KI-Text einfügen",
+    bulkAiPasteTitle: "Lieferanten-Text oder Preisliste einfügen (1 Produkt pro Zeile)",
+    bulkAiPastePlaceholder:
+      "Hoodie Einkauf $11 Preis $39.99 Menge 60\nTasse Einkauf $5.50 Preis $24.99 Menge 45",
+    bulkAiParseRun: "In SKU-Zeilen umwandeln",
 
     embedTogglePrefix: "Diesen",
     embedToggleSuffix: "Rechner kostenlos im Blog einbetten",
@@ -1601,7 +2038,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Auf 5 Beispiel-SKUs zurückgesetzt.",
     bulkNewProductPrefix: "Neues Produkt",
 
-    comparePageBadge: "12-Plattformen US & UK Gewinnmatrix • 2026 Tarife",
+    comparePageBadge: "15-Plattformen US & UK Gewinnmatrix • 2026 Tarife",
     comparePageTitle: "Multi-Plattform Gebühren- & Gewinnvergleich",
     comparePageSubtitle:
       "Wo erzielt dein Produkt die höchste Nettomarge? Gib deine Kosten einmal ein und vergleiche US- ($) oder UK-Marktplätze (£) direkt nebeneinander.",
@@ -1697,8 +2134,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "US ($) & UK (£) Rechner",
     footerFeeCalcSuffix: "Gebührenrechner",
     footerColCompareHistory: "Vergleich & Historie",
-    footerLinkMatrix: "12-Plattformen Gewinnmatrix",
+    footerLinkMatrix: "15-Plattformen Gewinnmatrix",
     footerLinkBulk: "Bulk-SKU CSV-Rechner",
+    footerLinkProfitLab: "Rabatt- & Bundle-Lab",
     footerLinkHistory: "2022–2026 Gebühren-Tracker",
     footerColCompliance: "Rechtliches & Info",
     footerLinkAbout: "Über uns & Methodik",
@@ -1770,6 +2208,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     navUkCalc: "Royaume-Uni (£)",
     navCompare: "Comparer",
     navBulk: "Lot CSV",
+    navProfitLab: "Labo Marge",
     navHistory: "Historique",
     navAbout: "À propos",
     navCta: "Comparer Profits",
@@ -1779,12 +2218,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breadcrumbCompare: "Comparer",
     breadcrumbHistory: "Historique des Frais",
     breadcrumbBulk: "Calculateur CSV en Lot",
+    breadcrumbProfitLab: "Labo Promos",
     yesLabel: "Oui",
     noLabel: "Non",
     cancelLabel: "Annuler",
 
     heroBadge:
-      "12 plateformes US & UK vérifiées pour 2026 • 100% Gratuit & Local",
+      "15 plateformes US & UK vérifiées pour 2026 • 100% Gratuit & Local",
     heroTitleStart: "Connaissez votre bénéfice réel",
     heroTitleHighlight: "avant de publier.",
     heroSubtitle:
@@ -1902,6 +2342,91 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0,6%)",
     addonShopifyIntl: "Carte Internationale (+1,0%)",
     addonShopifyThirdParty: "Passerelle de Paiement Tierce",
+    addonAmazonFbaTier: "Palier Expédition FBA 2026",
+    addonAmazonPeak: "Surcharge Carburant & Haute Saison (+3,5% + $0,35)",
+    addonAmazonPpc: "Budget Pub Amazon PPC (TACoS)",
+    addonStockxShip: "Envoi Vendeur vers StockX ($5,00)",
+    addonVintedPromo: "Boost / Vitrine Optionnel",
+    addonVintedNone: "Organique (£0)",
+
+    sankeyTitle: "Flux de Trésorerie en Direct",
+    sankeyBuyerPays: "Total Acheteur",
+    sankeyNetProfit: "Bénéfice Net",
+    sankeyNetLoss: "Perte Nette",
+    sankeyCogs: "Coût Produit",
+    sankeyPlatformFees: "Frais Plateforme",
+    sankeyShipping: "Port Vendeur",
+    sankeySalesTax: "Taxe",
+    sankeyLossWarning: "Commande déficitaire — perte par vente",
+    doctorTitle: "Score de Santé Marge",
+    doctorScoreLabel: "Score Marge",
+    doctorStatusStrong: "Excellente rentabilité — prêt pour la pub",
+    doctorStatusModerate: "Bonne marge organique — surveillez le CPA",
+    doctorStatusRisky: "Marge serrée — ajustez le prix ou créez un lot",
+    doctorStatusLoss: "Rentabilité négative — augmentez le prix",
+    exportReportPng: "Exporter Carte PNG",
+    reportCardSubtitle: "Bilan Rentabilité 2026",
+    reportCardWatermark: "Calculé 100% localement · Barèmes 2026 vérifiés",
+    doctorCliffStockx: "Sous $55,56, le minimum de $5 StockX s'applique — comparez eBay ou Depop.",
+    doctorCliffPrefix: "Seuil de frais détecté ! Vendre à",
+    doctorApplyBtn: "Appliquer",
+    doctorPriceBumpPrefix: "Ajuster le prix",
+    doctorSwitchPrefix: "Même produit sur",
+    aiStrategyBtn: "Conseils IA",
+    aiThinking: "Analyse…",
+    aiBadgeEdge: "Cloudflare Workers AI",
+    aiBadgeSmartLocal: "Moteur Stratégique",
+    aiCopyPrompt: "Copier pour ChatGPT",
+    aiTipPricing: "Prix Psychologique",
+    aiTipBundle: "Lot de 2 Articles",
+    aiTipChannel: "Stratégie Canal",
+
+    heatmapBadge: "Atlas des Frais 2026",
+    heatmapTitle: "Matrice Gagnante par Tranche de Prix ($12 → $2 000)",
+    heatmapSubtitle:
+      "Identifiez instantanément la plateforme la moins chère pour chaque palier de prix.",
+    heatmapBestLegend: "Frais les Plus Bas",
+    heatmapWorstLegend: "Frais les Plus Hauts",
+    heatmapFootnote: "Tarifs organiques standards hors publicité.",
+
+    labPageBadge: "Simulateur Promos & Lots • 15 Plateformes",
+    labPageTitle: "Laboratoire Promos, Lots & Publicité",
+    labPageSubtitle:
+      "Visualisez l'impact réel d'une remise de 5%–40% sur votre marge et comparez les bénéfices en lot de 1, 2 ou 3 articles.",
+    labDiscountBadge: "Piège des Remises",
+    labDiscountTitle: "Combien Vendre en Plus Après une Promo ?",
+    labDiscountSubtitle:
+      "Glissez le curseur pour voir la baisse de profit et le volume requis.",
+    labPromoDiscount: "Remise Promo",
+    labPromoPrice: "Prix Remisé",
+    labTrapSentence1: "Cette remise réduit votre profit unitaire de",
+    labTrapSentence2: "— il faut vendre",
+    labTrapSentence3: "d'unités en plus pour gagner autant.",
+    labUnprofitableDiscount: "Attention : cette remise vous fait perdre de l'argent !",
+    labBundleBadge: "Multiplicateur de Marge par Lots",
+    labBundleTitle: "Comparatif Lot ×1 vs Lot ×2 vs Lot ×3",
+    labBundleSubtitle:
+      "Les frais de port et fixes ne sont payés qu'une fois par commande : un lot ×2 double souvent la marge.",
+    labExtraShip: "Port Suppl.",
+    labPackUnit: "Pack",
+    labBundlePrice: "Prix du Lot",
+    labVsSinglePack: "profit vs. 1 unité",
+
+    aiSpotlightTitle: "Copilote Marge en Une Phrase",
+    aiSpotlightBadge: "Langage naturel → Calcul exact 2026",
+    aiSpotlightPlaceholder:
+      "ex. Mug coût $9 vendu $34.99 livraison gratuite $5.50, Etsy vs TikTok 15% affilié",
+    aiSpotlightBtn: "Comparer",
+    aiTryExamples: "Essayer :",
+    aiExample1: "Mug coût $9 vendu $34.99 livraison gratuite $5.50, Etsy vs TikTok 15% affilié",
+    aiExample2: "Sneakers coût $180 vendues $240 sur StockX vs eBay vs Depop",
+    aiExample3: "Veste coût £7 vendue £32 sur Vinted UK vs Depop UK",
+    aiOpenPrefilled: "Ouvrir Pré-rempli",
+    bulkAiPasteBtn: "Coller Texte IA",
+    bulkAiPasteTitle: "Collez vos tarifs fournisseur en texte libre (un article par ligne)",
+    bulkAiPastePlaceholder:
+      "Sweat coût $11 prix $39.99 qté 60\nMug coût $5.50 prix $24.99 qté 45",
+    bulkAiParseRun: "Convertir en Lignes SKU",
 
     embedTogglePrefix: "Intégrer ce calculateur",
     embedToggleSuffix: "sur votre blog ou newsletter (Gratuit)",
@@ -1958,7 +2483,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Réinitialisé aux 5 SKUs d'exemple.",
     bulkNewProductPrefix: "Nouveau Produit",
 
-    comparePageBadge: "Matrice 12 Plateformes US & UK • Tarifs 2026",
+    comparePageBadge: "Matrice 15 Plateformes US & UK • Tarifs 2026",
     comparePageTitle: "Comparateur Multi-Plateformes de Frais & Bénéfices",
     comparePageSubtitle:
       "Où votre produit génère-t-il le plus de marge nette ? Saisissez vos coûts une fois pour classer les marchés US ($) ou UK (£).",
@@ -2054,8 +2579,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "Calculateurs US ($) & UK (£)",
     footerFeeCalcSuffix: "Calculateur",
     footerColCompareHistory: "Comparateur & Historique",
-    footerLinkMatrix: "Matrice 12 Plateformes",
+    footerLinkMatrix: "Matrice 15 Plateformes",
     footerLinkBulk: "Calculateur CSV en Lot",
+    footerLinkProfitLab: "Labo Promos & Lots",
     footerLinkHistory: "Suivi des Frais 2022–2026",
     footerColCompliance: "Conformité & Infos",
     footerLinkAbout: "À Propos & Méthodologie",

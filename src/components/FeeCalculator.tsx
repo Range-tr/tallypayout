@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PlatformConfig } from "@/data/platforms";
 import {
+  AmazonFbaTier,
   calculateFees,
   EtsyOffsiteAdsMode,
   PlatformAddons,
@@ -22,6 +23,9 @@ import {
   solveRequiredSalePrice,
 } from "@/lib/fee-engine";
 import { computeAdAndImpactMetrics } from "@/lib/bulk-csv";
+import { evaluateProfitHealth } from "@/lib/profit-intelligence";
+import { MoneyFlowSankey } from "@/components/MoneyFlowSankey";
+import { ProfitHealthDoctor } from "@/components/ProfitHealthDoctor";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/components/LanguageProvider";
 
@@ -171,6 +175,21 @@ export function FeeCalculator({
   const [shopifyThirdParty, setShopifyThirdParty] = useState<boolean>(
     initialValues?.addons?.shopifyThirdPartyGateway ?? false
   );
+  const [amazonFbaTier, setAmazonFbaTier] = useState<AmazonFbaTier>(
+    initialValues?.addons?.amazonFbaTier ?? "large-std-1lb"
+  );
+  const [amazonPeak, setAmazonPeak] = useState<boolean>(
+    initialValues?.addons?.amazonPeakSurcharge ?? false
+  );
+  const [amazonPpcStr, setAmazonPpcStr] = useState<string>(
+    String(initialValues?.addons?.amazonPpcRate ?? 0)
+  );
+  const [stockxShip, setStockxShip] = useState<boolean>(
+    initialValues?.addons?.stockxInboundShipping ?? true
+  );
+  const [vintedPromoStr, setVintedPromoStr] = useState<string>(
+    String(initialValues?.addons?.vintedPromoSpend ?? 0)
+  );
 
   // Hydrate shared URL query parameters & local saved presets on mount
   useEffect(() => {
@@ -225,6 +244,11 @@ export function FeeCalculator({
       shopifyCardType,
       shopifyInternational: shopifyIntl,
       shopifyThirdPartyGateway: shopifyThirdParty,
+      amazonFbaTier,
+      amazonPeakSurcharge: amazonPeak,
+      amazonPpcRate: parseNum(amazonPpcStr),
+      stockxInboundShipping: stockxShip,
+      vintedPromoSpend: parseNum(vintedPromoStr),
     }),
     [
       tiktokAffiliateStr,
@@ -238,6 +262,11 @@ export function FeeCalculator({
       shopifyCardType,
       shopifyIntl,
       shopifyThirdParty,
+      amazonFbaTier,
+      amazonPeak,
+      amazonPpcStr,
+      stockxShip,
+      vintedPromoStr,
     ]
   );
 
@@ -302,6 +331,19 @@ export function FeeCalculator({
     [platform.id, activeResult.grossRevenueToSeller, activeResult.netProfit]
   );
 
+  const healthReport = useMemo(
+    () =>
+      evaluateProfitHealth(
+        platform.id,
+        {
+          ...baseInput,
+          salePrice: activeResult.salePrice,
+        },
+        activeResult
+      ),
+    [platform.id, baseInput, activeResult]
+  );
+
   const handleReset = () => {
     setSalePriceStr(String(defaultSale));
     setBuyerShippingStr(String(defaultBuyerShip));
@@ -327,6 +369,11 @@ export function FeeCalculator({
     setShopifyThirdParty(
       initialValues?.addons?.shopifyThirdPartyGateway ?? false
     );
+    setAmazonFbaTier(initialValues?.addons?.amazonFbaTier ?? "large-std-1lb");
+    setAmazonPeak(initialValues?.addons?.amazonPeakSurcharge ?? false);
+    setAmazonPpcStr(String(initialValues?.addons?.amazonPpcRate ?? 0));
+    setStockxShip(initialValues?.addons?.stockxInboundShipping ?? true);
+    setVintedPromoStr(String(initialValues?.addons?.vintedPromoSpend ?? 0));
   };
 
   const handleCopySummary = async () => {
@@ -444,6 +491,7 @@ export function FeeCalculator({
   const hasSignificantHistoryDelta = Math.abs(adImpact.perOrderDelta) >= 0.05;
 
   return (
+    <div className="space-y-6">
     <div className="apple-card overflow-hidden">
       {/* Clean Mode Toolbar */}
       <div
@@ -987,6 +1035,107 @@ export function FeeCalculator({
                   />
                 </div>
               )}
+
+              {platform.id === "amazon-fba" && (
+                <div className="space-y-3">
+                  <div>
+                    <label
+                      htmlFor="amazon-fba-tier"
+                      className="block text-[0.875rem] font-medium mb-1.5"
+                      style={{ color: "var(--label-2)" }}
+                    >
+                      {t.addonAmazonFbaTier}
+                    </label>
+                    <select
+                      id="amazon-fba-tier"
+                      value={amazonFbaTier}
+                      onChange={(e) =>
+                        setAmazonFbaTier(e.target.value as AmazonFbaTier)
+                      }
+                      className="apple-field !bg-[var(--bg-cell)] cursor-pointer"
+                    >
+                      <option value="small-std">
+                        Small Standard ≤ 1 lb ($3.30)
+                      </option>
+                      <option value="large-std-1lb">
+                        Large Standard ≤ 1 lb ($4.65)
+                      </option>
+                      <option value="large-std-2lb">
+                        Large Standard 1–2 lb ($6.10)
+                      </option>
+                      <option value="large-std-3lb">
+                        Large Standard 2–3 lb ($6.75)
+                      </option>
+                      <option value="fbm">FBM Self-Fulfilled ($0 FBA)</option>
+                    </select>
+                  </div>
+                  <AppleSwitchRow
+                    label={t.addonAmazonPeak}
+                    checked={amazonPeak}
+                    onChange={setAmazonPeak}
+                  />
+                  <div>
+                    <div className="flex items-center justify-between text-[0.9375rem]">
+                      <label htmlFor="amazon-ppc" className="font-medium">
+                        {t.addonAmazonPpc}
+                      </label>
+                      <span
+                        className="font-bold tabular-nums"
+                        style={{ color: "var(--accent-text)" }}
+                      >
+                        {parseNum(amazonPpcStr)}%
+                      </span>
+                    </div>
+                    <input
+                      id="amazon-ppc"
+                      type="range"
+                      min="0"
+                      max="30"
+                      step="1"
+                      value={parseNum(amazonPpcStr)}
+                      onChange={(e) => setAmazonPpcStr(e.target.value)}
+                      className="mt-2 w-full"
+                      style={{ accentColor: "var(--accent)" }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {platform.id === "stockx" && (
+                <AppleSwitchRow
+                  label={t.addonStockxShip}
+                  checked={stockxShip}
+                  onChange={setStockxShip}
+                />
+              )}
+
+              {platform.id === "vinted-uk" && (
+                <div className="space-y-2">
+                  <span
+                    className="block text-[0.875rem] font-medium"
+                    style={{ color: "var(--label-2)" }}
+                  >
+                    {t.addonVintedPromo}
+                  </span>
+                  <div className="apple-segmented flex-wrap">
+                    {[
+                      { val: 0, label: t.addonVintedNone },
+                      { val: 1.15, label: "3d Bump (£1.15)" },
+                      { val: 2.3, label: "7d Bump (£2.30)" },
+                      { val: 6.95, label: "Spotlight (£6.95)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        aria-pressed={parseNum(vintedPromoStr) === opt.val}
+                        onClick={() => setVintedPromoStr(String(opt.val))}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1480,6 +1629,36 @@ export function FeeCalculator({
           </div>
         </div>
       </div>
+    </div>
+
+    {/* Visual Intelligence Strip: Live Cashflow Sankey + Profit Health Doctor */}
+    {!embedded && (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <MoneyFlowSankey
+          currencySymbol={sym}
+          buyerTotal={activeResult.grossOrderWithTax}
+          salesTax={activeResult.estimatedSalesTax}
+          platformFees={activeResult.totalFees}
+          sellerShipping={parseNum(sellerShippingStr)}
+          itemCost={parseNum(itemCostStr)}
+          netProfit={activeResult.netProfit}
+        />
+        <ProfitHealthDoctor
+          platform={platform}
+          result={activeResult}
+          report={healthReport}
+          itemCost={parseNum(itemCostStr)}
+          sellerShipping={parseNum(sellerShippingStr)}
+          breakEvenPrice={
+            breakEvenResult.feasible ? breakEvenResult.requiredSalePrice : null
+          }
+          onApplyPrice={(nextPrice) => {
+            setMode("forward");
+            setSalePriceStr(nextPrice.toFixed(2));
+          }}
+        />
+      </div>
+    )}
     </div>
   );
 }

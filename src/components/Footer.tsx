@@ -139,6 +139,15 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/profit-lab/"
+                  className="font-medium hover:underline"
+                  style={{ color: "var(--accent-text)" }}
+                >
+                  {t.footerLinkProfitLab}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/fee-history/"
                   className="font-medium hover:underline"
                   style={{ color: "var(--accent-text)" }}

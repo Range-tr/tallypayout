@@ -1,4 +1,5 @@
 import { MultiPlatformCompare } from "@/components/MultiPlatformCompare";
+import { PriceBandHeatmap } from "@/components/PriceBandHeatmap";
 import {
   CompareGuidesGrid,
   CompareHubHeader,
@@ -12,9 +13,10 @@ import {
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Compare Marketplace Seller Fees Across 12 US & UK Platforms (2026)",
+  title:
+    "Compare Marketplace Seller Fees Across 15 US & UK Platforms + Price-Band Heatmap (2026)",
   description:
-    "Enter your item cost, sale price, and shipping once to compare 2026 seller fees and net profit across 8 US ($) and 4 UK (£) marketplaces side-by-side.",
+    "Enter your item cost, sale price, and shipping once to compare 2026 seller fees and net profit across 10 US ($) and 5 UK (£) marketplaces side-by-side, plus an interactive $12–$2,000 winner heatmap.",
   path: "/compare/",
 });
 
@@ -45,6 +47,8 @@ export default function CompareHubPage() {
         <CompareHubHeader />
 
         <MultiPlatformCompare />
+
+        <PriceBandHeatmap />
 
         <CompareGuidesGrid pairs={COMPARISON_PAIRS} />
       </div>

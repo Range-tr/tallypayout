@@ -386,6 +386,60 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     summary:
       "Shopify rebranded its mid-tier plan to 'Grow' (2.7% + $0.30 standard), adjusted Advanced to 2.5% + $0.30, and separated domestic Premium/Amex cards into a +0.6% tier (3.5% / 3.3% / 3.1%).",
   },
+
+  // Amazon FBA US
+  {
+    id: "amazon-fba-2024-03",
+    platformId: "amazon-fba",
+    date: "2024-03-01",
+    displayDate: "Mar 2024",
+    changeType: "restructure",
+    previousRate: "Standard FBA fulfillment only",
+    newRate: "Added Inbound Placement & Low-Inventory Fees",
+    headline: "Inbound Placement Service & Low-Inventory Fees Introduced",
+    summary:
+      "Amazon lowered base pick-and-pack fees slightly while introducing new inbound placement service fees for single-location shipments and low-inventory-level fees.",
+  },
+  {
+    id: "amazon-fba-2026-01",
+    platformId: "amazon-fba",
+    date: "2026-01-15",
+    displayDate: "Jan 15, 2026",
+    changeType: "increase",
+    previousRate: "2025 Frozen FBA Fulfillment Rates",
+    newRate: "Price-Tiered FBA Fulfillment + 3.5% Logistics Surcharge",
+    headline: "2026 Price-Tiered FBA Fulfillment Fees & Logistics Surcharge",
+    summary:
+      "Following a 2025 rate freeze, Amazon introduced price-banded Standard-Size FBA fulfillment adjustments ($10–$50 vs $50+) alongside a 3.5% fuel and logistics surcharge.",
+  },
+
+  // StockX US
+  {
+    id: "stockx-2023-06",
+    platformId: "stockx",
+    date: "2023-06-01",
+    displayDate: "Jun 2023",
+    changeType: "decrease",
+    previousRate: "10% Level 1 + 3% processing",
+    newRate: "9% Level 1 + 3% processing ($5 min)",
+    headline: "Level 1 Seller Fee Trimmed from 10% to 9%",
+    summary:
+      "StockX reduced its entry-level Level 1 transaction fee by 1% (from 10% to 9%) while enforcing a $5.00 US minimum fee floor on lower-priced items.",
+  },
+
+  // Vinted UK
+  {
+    id: "vinted-uk-2024",
+    platformId: "vinted-uk",
+    date: "2024-06-01",
+    displayDate: "2024 – 2026",
+    changeType: "restructure",
+    previousRate: "£0 seller fee",
+    newRate: "£0 seller fee + dynamic Bump / HMRC reporting",
+    headline: "£0 Seller Commission Maintained Across UK Wardrobe Reselling",
+    summary:
+      "Vinted UK maintained 0% seller commissions (funding platform operations via buyer-paid Buyer Protection fees) while scaling dynamic Item Bumps and Wardrobe Spotlights.",
+  },
 ];
 
 export function getFeeHistoryByPlatform(

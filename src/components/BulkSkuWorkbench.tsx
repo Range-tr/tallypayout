@@ -4,11 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
   FileSpreadsheet,
+  Loader2,
   Plus,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import {
   PlatformId,
@@ -24,6 +27,7 @@ import {
   SAMPLE_CSV_TEMPLATE,
 } from "@/lib/bulk-csv";
 import { ShippingMode } from "@/lib/fee-engine";
+import { runAiParseSupplierText } from "@/lib/ai-client";
 import { useI18n } from "@/components/LanguageProvider";
 
 const STORAGE_KEY = "tallypayout_bulk_skus_v1";
@@ -52,7 +56,7 @@ function triggerDownload(filename: string, content: string) {
 }
 
 export function BulkSkuWorkbench() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [platformId, setPlatformId] = useState<PlatformId>("etsy");
   const [mode, setMode] = useState<"profit" | "reverse_margin">("profit");
   const [shippingMode, setShippingMode] = useState<ShippingMode>("buyer_pays");
@@ -60,6 +64,9 @@ export function BulkSkuWorkbench() {
   const [rows, setRows] = useState<BulkSkuRow[]>(DEFAULT_ROWS);
   const [dragOver, setDragOver] = useState(false);
   const [importNotice, setImportNotice] = useState<string | null>(null);
+  const [aiPasteOpen, setAiPasteOpen] = useState(false);
+  const [aiPasteText, setAiPasteText] = useState("");
+  const [aiParsing, setAiParsing] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -218,6 +225,33 @@ export function BulkSkuWorkbench() {
     setRows(fresh);
     setImportNotice(t.bulkNoticeReset);
     setTimeout(() => setImportNotice(null), 3000);
+  };
+
+  const handleAiParseText = async () => {
+    const trimmed = aiPasteText.trim();
+    if (!trimmed) return;
+    setAiParsing(true);
+    try {
+      const { rows: parsedRows, source } = await runAiParseSupplierText(
+        trimmed,
+        locale
+      );
+      if (parsedRows.length === 0) {
+        setImportNotice(t.bulkNoticeEmpty);
+        return;
+      }
+      setRows(parsedRows);
+      setAiPasteOpen(false);
+      setAiPasteText("");
+      setImportNotice(
+        `${t.bulkNoticeImportedPrefix} ${parsedRows.length} ${t.bulkNoticeImportedMid} ${
+          source === "workers-ai" ? t.aiBadgeEdge : t.aiBadgeSmartLocal
+        }`
+      );
+      setTimeout(() => setImportNotice(null), 4500);
+    } finally {
+      setAiParsing(false);
+    }
   };
 
   return (
@@ -453,6 +487,15 @@ export function BulkSkuWorkbench() {
             </button>
             <button
               type="button"
+              onClick={() => setAiPasteOpen((v) => !v)}
+              className="apple-btn apple-btn--tinted !min-h-[38px] !px-4 !text-[0.875rem]"
+              style={{ color: "var(--accent-text)" }}
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.bulkAiPasteBtn}
+            </button>
+            <button
+              type="button"
               onClick={handleExport}
               className="apple-btn apple-btn--prominent !min-h-[38px] !px-4 !text-[0.875rem]"
             >
@@ -489,6 +532,68 @@ export function BulkSkuWorkbench() {
             </button>
           </div>
         </div>
+
+        {aiPasteOpen && (
+          <div
+            className="p-5 space-y-3"
+            style={{
+              background: "var(--bg-2)",
+              borderBottom: "1px solid var(--separator)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className="text-[0.875rem] font-semibold inline-flex items-center gap-1.5"
+                style={{ color: "var(--label)" }}
+              >
+                <Sparkles
+                  className="h-4 w-4"
+                  style={{ color: "var(--accent-text)" }}
+                  aria-hidden="true"
+                />
+                {t.bulkAiPasteTitle}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAiPasteOpen(false)}
+                aria-label={t.cancelLabel}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--fill)] cursor-pointer"
+                style={{ color: "var(--label-2)" }}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <textarea
+              rows={3}
+              value={aiPasteText}
+              onChange={(e) => setAiPasteText(e.target.value)}
+              placeholder={t.bulkAiPastePlaceholder}
+              className="apple-field !py-3 !min-h-[84px] !bg-[var(--bg-cell)] resize-y"
+            />
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setAiPasteOpen(false)}
+                className="apple-btn apple-btn--plain !min-h-[36px] !text-[0.8125rem]"
+              >
+                {t.cancelLabel}
+              </button>
+              <button
+                type="button"
+                disabled={aiParsing || !aiPasteText.trim()}
+                onClick={handleAiParseText}
+                className="apple-btn apple-btn--prominent !min-h-[36px] !px-4 !text-[0.8125rem]"
+              >
+                {aiParsing ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5" />
+                )}
+                {aiParsing ? t.aiThinking : t.bulkAiParseRun}
+              </button>
+            </div>
+          </div>
+        )}
 
         {importNotice && (
           <div

@@ -24,6 +24,7 @@ import { COMPARISON_PAIRS } from "@/data/comparisons";
 import { PlatformBadge } from "@/components/PlatformBadge";
 import { MultiPlatformCompare } from "@/components/MultiPlatformCompare";
 import { MiniFeeSparkline } from "@/components/FeeTrendChart";
+import { AiSpotlightBar } from "@/components/AiSpotlightBar";
 import { Locale, TRANSLATIONS } from "@/i18n/translations";
 
 const HERO_INDEX_IDS: PlatformId[] = [
@@ -183,8 +184,13 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
+          {/* One-Sentence AI Profit Copilot Bar */}
+          <div className="mt-10">
+            <AiSpotlightBar />
+          </div>
+
           {/* 3 Ruled Capability Strips */}
-          <div className="mt-10 apple-card p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-6 apple-card p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1.5">
               <div
                 className="flex items-center gap-2 text-[0.9375rem] font-semibold"

@@ -141,14 +141,14 @@ export function MultiPlatformCompare({
                   aria-pressed={region === "US"}
                   onClick={() => handleRegionChange("US")}
                 >
-                  US ($ • 8)
+                  US ($ • 10)
                 </button>
                 <button
                   type="button"
                   aria-pressed={region === "UK"}
                   onClick={() => handleRegionChange("UK")}
                 >
-                  UK (£ • 4)
+                  UK (£ • 5)
                 </button>
               </div>
             )}

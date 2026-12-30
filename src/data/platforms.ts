@@ -1,0 +1,1466 @@
+export type PlatformId =
+  | "tiktok-shop"
+  | "etsy"
+  | "whatnot"
+  | "depop"
+  | "ebay"
+  | "poshmark"
+  | "mercari"
+  | "shopify"
+  | "tiktok-shop-uk"
+  | "etsy-uk"
+  | "depop-uk"
+  | "ebay-uk";
+
+export type MarketRegion = "US" | "UK";
+
+export interface PlatformCategoryOption {
+  id: string;
+  label: string;
+  rate: number; // percentage e.g. 6 for 6%
+  note?: string;
+}
+
+export interface FeeScheduleRow {
+  feeName: string;
+  rateDisplay: string;
+  appliesTo: string;
+  notes: string;
+}
+
+export interface WorkedExample {
+  title: string;
+  salePrice: number;
+  buyerShipping: number;
+  sellerShippingCost: number;
+  itemCost: number;
+  summary: string;
+}
+
+export interface PlatformFaq {
+  question: string;
+  answer: string;
+}
+
+export interface PlatformConfig {
+  id: PlatformId;
+  slug: string;
+  name: string;
+  shortName: string;
+  country: MarketRegion;
+  region: string;
+  currency: "USD" | "GBP";
+  currencySymbol: "$" | "£";
+  defaultTaxRate: number; // 7 for US checkout sales tax, 0 for UK VAT-inclusive pricing
+  monogram: string;
+  accentBg: string;
+  accentText: string;
+  accentBorder: string;
+  shortRateSummary: string;
+  tagline: string;
+  seoTitle: string;
+  seoDescription: string;
+  lastVerified: string;
+  officialFeeRefLabel: string;
+  chargesFeeOnSalesTax: boolean;
+  chargesFeeOnShipping: boolean;
+  defaultCategoryId: string;
+  categories: PlatformCategoryOption[];
+  feeScheduleTable: FeeScheduleRow[];
+  formulaSteps: string[];
+  workedExamples: WorkedExample[];
+  faqs: PlatformFaq[];
+  tips: string[];
+}
+
+export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
+  "tiktok-shop": {
+    id: "tiktok-shop",
+    slug: "tiktok-shop-fee-calculator",
+    name: "TikTok Shop (US)",
+    shortName: "TikTok Shop",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "TT",
+    accentBg: "bg-slate-900",
+    accentText: "text-white",
+    accentBorder: "border-slate-900",
+    shortRateSummary: "6% referral · $0 processing",
+    tagline:
+      "Calculate 2026 TikTok Shop US 6% referral fees, creator affiliate commissions, shipping, and true net margin.",
+    seoTitle: "TikTok Shop Fee & Profit Calculator (2026 US Rates)",
+    seoDescription:
+      "Free 2026 TikTok Shop US seller fee calculator. Estimate 6% referral fees, creator affiliate commissions, shipping costs, net profit, and reverse-pricing targets locally in your browser.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "TikTok Shop US Seller Center Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Most Categories (6%)",
+        rate: 6,
+        note: "Beauty, Apparel, Home, Health, Electronics",
+      },
+      {
+        id: "jewelry-preowned",
+        label: "Fine Jewelry & Pre-Owned (5%)",
+        rate: 5,
+        note: "Select fine jewelry, refurbished & pre-owned items",
+      },
+      {
+        id: "new-seller-promo",
+        label: "New Seller Promo Tier (3%)",
+        rate: 3,
+        note: "Temporary onboarding promotional rate where eligible",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Referral Fee (Standard)",
+        rateDisplay: "6.0%",
+        appliesTo: "Item price − seller discounts + buyer-paid shipping",
+        notes: "Applies to most US categories; excludes customer sales tax.",
+      },
+      {
+        feeName: "Select Jewelry / Pre-Owned",
+        rateDisplay: "5.0%",
+        appliesTo: "Item price − seller discounts + buyer-paid shipping",
+        notes: "Reduced rate for select fine jewelry and pre-owned goods.",
+      },
+      {
+        feeName: "Payment Processing Fee",
+        rateDisplay: "Included ($0 extra)",
+        appliesTo: "—",
+        notes: "No standalone payment processing surcharge for US sellers.",
+      },
+      {
+        feeName: "Creator Affiliate Commission",
+        rateDisplay: "Optional (0% – 30%+)",
+        appliesTo: "Item sale price (net of seller discounts)",
+        notes: "Only charged when an order converts via a creator affiliate link.",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Sale Price + Buyer-Paid Shipping (sales tax is excluded).",
+      "Referral Fee = Order Subtotal × Category Rate (6% for most US categories).",
+      "Optional Affiliate Commission = Item Sale Price × Affiliate Rate (%).",
+      "Net Profit = (Item Sale Price + Buyer-Paid Shipping) − Total Fees − Item Cost − Seller Shipping Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "Organic $29.99 Beauty Product (Free Shipping)",
+        salePrice: 29.99,
+        buyerShipping: 0,
+        sellerShippingCost: 4.5,
+        itemCost: 7.5,
+        summary:
+          "At 6% referral fee ($1.80) with no affiliate payout, your net profit is $16.19 (54.0% margin).",
+      },
+      {
+        title: "$35.00 Apparel Item via 15% Creator Affiliate",
+        salePrice: 35,
+        buyerShipping: 5.99,
+        sellerShippingCost: 5.5,
+        itemCost: 11,
+        summary:
+          "Referral fee is 6% of $40.99 ($2.46) plus 15% affiliate commission on $35 ($5.25), leaving $16.78 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the TikTok Shop US seller referral fee in 2026?",
+        answer:
+          "For most US categories including Beauty, Apparel, Home & Kitchen, and Electronics, the standard TikTok Shop referral fee is 6% of the item price plus buyer-paid shipping (excluding sales tax). Select fine jewelry and pre-owned categories carry a 5% rate.",
+      },
+      {
+        question: "Does TikTok Shop charge a separate payment processing fee?",
+        answer:
+          "No. Unlike Etsy or Whatnot, TikTok Shop US does not add a separate 2.9% + $0.30 payment processing line item on top of its referral fee.",
+      },
+      {
+        question: "Does TikTok Shop charge its referral fee on sales tax?",
+        answer:
+          "No. TikTok Shop calculates the referral fee on net item sales minus seller-funded discounts plus customer-paid shipping, excluding sales tax.",
+      },
+      {
+        question: "How do creator affiliate commissions affect my TikTok Shop profit?",
+        answer:
+          "If you enroll products in Open or Target Collaboration, the affiliate commission percentage you set (commonly 10% to 20%) is deducted in addition to the 6% platform referral fee whenever an order is driven by a creator.",
+      },
+    ],
+    tips: [
+      "Always model your worst-case creator affiliate rate (10%–20%) using Reverse Pricing before opening an affiliate campaign.",
+      "Offering free shipping reduces buyer checkout friction, and since TikTok's 6% applies to buyer-paid shipping anyway, rolling shipping into item price keeps the referral fee identical.",
+    ],
+  },
+
+  etsy: {
+    id: "etsy",
+    slug: "etsy-fee-calculator",
+    name: "Etsy (US)",
+    shortName: "Etsy",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "ET",
+    accentBg: "bg-orange-600",
+    accentText: "text-white",
+    accentBorder: "border-orange-600",
+    shortRateSummary: "$0.20 + 6.5% + 3% + $0.25",
+    tagline:
+      "Calculate 2026 Etsy US listing, 6.5% transaction, 3% + $0.25 Etsy Payments, and 12%/15% Offsite Ads fees.",
+    seoTitle: "Etsy Fee & Profit Calculator (2026 US Rates + Offsite Ads)",
+    seoDescription:
+      "Accurate 2026 Etsy US seller fee calculator. Break down $0.20 listing fees, 6.5% transaction fees, 3% + $0.25 Etsy Payments, Offsite Ads (12%/15%), and reverse pricing.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Etsy US Fees & Payments Policy",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Standard US Shop (6.5% + 3% + $0.25)",
+        rate: 6.5,
+        note: "Standard Etsy US transaction and Etsy Payments rates",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Listing Fee",
+        rateDisplay: "$0.20",
+        appliesTo: "Per listing published or auto-renewed on sale",
+        notes: "Active for 4 months or renews each time an item sells.",
+      },
+      {
+        feeName: "Transaction Fee",
+        rateDisplay: "6.5%",
+        appliesTo: "Item price + buyer-paid shipping + gift wrap",
+        notes: "Excludes US state sales tax collected by Etsy.",
+      },
+      {
+        feeName: "Etsy Payments Processing",
+        rateDisplay: "3.0% + $0.25",
+        appliesTo: "Full order total including shipping and sales tax",
+        notes: "Standard US bank account processing rate.",
+      },
+      {
+        feeName: "Offsite Ads Fee (Optional / Mandatory)",
+        rateDisplay: "15% (<$10k/yr) or 12% (≥$10k/yr)",
+        appliesTo: "Item price + shipping (capped at $100 per order)",
+        notes: "Charged only on orders attributed to an Etsy Offsite Ad click within 30 days.",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Sale Price + Buyer-Paid Shipping.",
+      "Listing Fee = $0.20 per unit sold (multiplied by renewal count if applicable).",
+      "Transaction Fee = 6.5% × Order Subtotal.",
+      "Etsy Payments Processing = 3.0% × (Order Subtotal + Estimated Sales Tax) + $0.25.",
+      "Optional Offsite Ads Fee = min(Order Subtotal × 12% or 15%, $100).",
+    ],
+    workedExamples: [
+      {
+        title: "$35.00 Handmade Mug + $5.00 Buyer Shipping (Organic)",
+        salePrice: 35,
+        buyerShipping: 5,
+        sellerShippingCost: 5.5,
+        itemCost: 9,
+        summary:
+          "With 7% sales tax on $40 ($2.80), total Etsy fees are ~$4.33 ($0.20 listing + $2.60 transaction + $1.53 processing), leaving $21.17 profit.",
+      },
+      {
+        title: "$28.00 Print-on-Demand T-Shirt via 15% Offsite Ad",
+        salePrice: 28,
+        buyerShipping: 4.99,
+        sellerShippingCost: 4.99,
+        itemCost: 13.5,
+        summary:
+          "Offsite Ads adds $4.95 on top of standard ~$3.65 fees, cutting net profit to ~$5.90 — highlighting why POD sellers must price for ad attribution.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What percentage does Etsy take per US sale in 2026?",
+        answer:
+          "On an organic US sale, Etsy charges $0.20 listing fee + 6.5% transaction fee (on item + shipping) + 3.0% + $0.25 payment processing (on item + shipping + sales tax). That works out to roughly 10% to 13% depending on order size.",
+      },
+      {
+        question: "When are Etsy Offsite Ads mandatory?",
+        answer:
+          "Shops earning under $10,000 USD in a rolling 365-day period can opt out of Offsite Ads (or stay in at 15% per attributed order). Once a shop crosses $10,000 in 365 days, Offsite Ads become mandatory at a reduced 12% rate, capped at $100 per order.",
+      },
+      {
+        question: "Does Etsy charge fees on shipping and sales tax?",
+        answer:
+          "Yes. The 6.5% transaction fee applies to item price plus buyer-paid shipping (excluding US sales tax), while the 3.0% + $0.25 Etsy Payments fee applies to the full order total including shipping and sales tax.",
+      },
+      {
+        question: "How can I price my Etsy items to survive Offsite Ads?",
+        answer:
+          "Use the Reverse Pricing tab above and turn on the 12% or 15% Offsite Ads option to see the exact break-even and target-profit sale price.",
+      },
+    ],
+    tips: [
+      "Low-priced items (under $10) suffer heavily from the $0.45 combined fixed fees ($0.20 listing + $0.25 processing). Consider bundling digital or small items.",
+      "Always keep a buffer of 2%–3% across all orders to average out occasional 12%–15% Offsite Ads conversions.",
+    ],
+  },
+
+  whatnot: {
+    id: "whatnot",
+    slug: "whatnot-fee-calculator",
+    name: "Whatnot (US)",
+    shortName: "Whatnot",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "WN",
+    accentBg: "bg-amber-500",
+    accentText: "text-slate-950",
+    accentBorder: "border-amber-500",
+    shortRateSummary: "8% commission + 2.9% + $0.30",
+    tagline:
+      "Calculate 2026 Whatnot live-selling commission (8% standard / 4% coins), $1,500 cap, and 2.9% + $0.30 processing.",
+    seoTitle: "Whatnot Seller Fee & Profit Calculator (2026 US Rates)",
+    seoDescription:
+      "Free 2026 Whatnot US seller fee calculator. Estimate 8% standard or 4% Coins commission, $1,500 high-value cap, 2.9% + $0.30 processing on total order, and net payout.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Whatnot US Seller Fee & Commission Schedule",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Standard Categories (8%)",
+        rate: 8,
+        note: "TCG, Sports Cards, Fashion, Toys, Sneakers, Vintage",
+      },
+      {
+        id: "coins",
+        label: "Coins & Money (4%)",
+        rate: 4,
+        note: "Reduced base commission for Coins & Money",
+      },
+      {
+        id: "volume-6",
+        label: "High-Volume Tier (6%)",
+        rate: 6,
+        note: "Illustrative discounted rolling 4-week volume tier",
+      },
+      {
+        id: "volume-4",
+        label: "Top-Volume Tier (4%)",
+        rate: 4,
+        note: "High rolling 4-week GMV seller tier",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Seller Commission (Standard)",
+        rateDisplay: "8.0% (up to $1,500)",
+        appliesTo: "Final item bid/sale price only (excludes shipping & tax)",
+        notes: "Portion above $1,500 in eligible categories carries 0% commission.",
+      },
+      {
+        feeName: "Coins & Money Commission",
+        rateDisplay: "4.0% (up to $1,500)",
+        appliesTo: "Final item sale price only",
+        notes: "Lower baseline category rate; volume tiers can drop rates further.",
+      },
+      {
+        feeName: "Payment Processing Fee",
+        rateDisplay: "2.9% + $0.30",
+        appliesTo: "Total order (item price + buyer shipping + sales tax)",
+        notes: "Applies to every order, including $1 sudden-death auctions.",
+      },
+    ],
+    formulaSteps: [
+      "Seller Commission = Category Rate × min(Item Sale Price, $1,500) — shipping and tax are excluded.",
+      "Total Order With Tax = Item Sale Price + Buyer-Paid Shipping + Estimated Sales Tax.",
+      "Payment Processing = 2.9% × Total Order With Tax + $0.30.",
+      "Net Profit = (Item Sale Price + Buyer Shipping) − Commission − Processing − Item Cost − Seller Shipping Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "$25.00 Trading Card Auction (+$4.50 Buyer Shipping)",
+        salePrice: 25,
+        buyerShipping: 4.5,
+        sellerShippingCost: 0,
+        itemCost: 12,
+        summary:
+          "8% commission on $25 ($2.00) + 2.9% + $0.30 on ~$31.57 taxed total ($1.22) = $3.22 total fees, leaving $9.78 net profit (plus buyer pays label).",
+      },
+      {
+        title: "$5.00 Low-Dollar Live Start (+$4.00 Buyer Shipping)",
+        salePrice: 5,
+        buyerShipping: 4,
+        sellerShippingCost: 0,
+        itemCost: 2,
+        summary:
+          "Because the $0.30 processing fee and 2.9% apply to shipping + tax too, total fees reach ~$0.98 (~19.6% of item price).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Whatnot charge its 8% commission on shipping?",
+        answer:
+          "No. Whatnot's 8% seller commission (or 4% for Coins & Money) applies only to the item's final sale price. However, the 2.9% + $0.30 payment processing fee DOES apply to the total order including buyer-paid shipping and sales tax.",
+      },
+      {
+        question: "How does Whatnot's $1,500 commission cap work?",
+        answer:
+          "For eligible high-value categories (such as Comics, TCG, Toys, Coins, Jewelry, Watches, and Bags), Whatnot charges 0% commission on the portion of a single item's sale price above $1,500. Standard 2.9% + $0.30 payment processing still applies to the full order.",
+      },
+      {
+        question: "Why do $1 starts lose money on Whatnot?",
+        answer:
+          "Even on a $1 sale, you pay $0.08 commission plus $0.30 fixed processing plus 2.9% of the item + buyer shipping + tax. If shipping is $4.50, fees alone eat over $0.55 of your $1 sale before supplies or inventory cost.",
+      },
+      {
+        question: "Can high-volume sellers get lower Whatnot fees?",
+        answer:
+          "Yes. Whatnot's rolling 4-week tiered commission program automatically lowers commission rates for high-volume sellers (starting at $15,000+ in 4-week sales), potentially dropping as low as 3% depending on category.",
+      },
+    ],
+    tips: [
+      "Encourage bundle shipping during livestreams so buyers consolidate orders — this cuts repeated $0.30 fixed processing hits.",
+      "Set minimum starting bids using our Reverse Pricing tab rather than risking $1 starts on mid-cost inventory.",
+    ],
+  },
+
+  depop: {
+    id: "depop",
+    slug: "depop-fee-calculator",
+    name: "Depop (US)",
+    shortName: "Depop",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "DP",
+    accentBg: "bg-red-600",
+    accentText: "text-white",
+    accentBorder: "border-red-600",
+    shortRateSummary: "0% selling · 3.3% + $0.45",
+    tagline:
+      "Calculate 2026 Depop US 0% selling fee, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listing fee.",
+    seoTitle: "Depop Fee & Profit Calculator (2026 US 0% Selling Fee)",
+    seoDescription:
+      "Updated 2026 Depop US fee calculator. Reflects 0% selling commission, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listings fee.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Depop US Selling & Boosting Fee Policy",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "US Standard (0% Selling Fee)",
+        rate: 0,
+        note: "0% Depop selling commission; payment processing still applies",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Depop Selling Commission (US)",
+        rateDisplay: "0%",
+        appliesTo: "All US listings created under current fee policy",
+        notes: "The former 10% selling fee was removed for US sellers.",
+      },
+      {
+        feeName: "Depop Payments Processing",
+        rateDisplay: "3.3% + $0.45",
+        appliesTo: "Total transaction (item price + buyer shipping + sales tax)",
+        notes: "Charged automatically on every completed sale.",
+      },
+      {
+        feeName: "Boosted Listing Fee (Optional)",
+        rateDisplay: "12.0%",
+        appliesTo: "Item sale price (+ shipping if using own shipping)",
+        notes: "Only charged if the buyer clicked a Boosted tile within 28 days.",
+      },
+    ],
+    formulaSteps: [
+      "Selling Commission = $0 (0% for US sellers).",
+      "Total Transaction = Item Sale Price + Buyer-Paid Shipping + Estimated Sales Tax.",
+      "Depop Payments Processing = 3.3% × Total Transaction + $0.45.",
+      "Optional Boosted Listing Fee = 12.0% × (Item Sale Price + Buyer-Paid Shipping) when boosted.",
+    ],
+    workedExamples: [
+      {
+        title: "$40.00 Vintage Hoodie (Organic Sale, Buyer Pays $6.99 Shipping)",
+        salePrice: 40,
+        buyerShipping: 6.99,
+        sellerShippingCost: 0,
+        itemCost: 12,
+        summary:
+          "With 0% selling fee, you only pay ~$2.11 in Depop Payments processing (3.3% + $0.45 on taxed total), keeping $25.89 net profit!",
+      },
+      {
+        title: "$40.00 Vintage Hoodie via 12% Boosted Listing",
+        salePrice: 40,
+        buyerShipping: 6.99,
+        sellerShippingCost: 0,
+        itemCost: 12,
+        summary:
+          "Adding the 12% Boosted Listing fee (~$5.64 on $46.99) brings total fees to ~$7.75, leaving $20.25 profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Depop really 0% selling fees in the US in 2026?",
+        answer:
+          "Yes. Depop removed its 10% selling commission for US sellers. However, sellers still pay the standard Depop Payments processing fee of 3.3% + $0.45 per transaction (calculated on item price + shipping + sales tax).",
+      },
+      {
+        question: "How much is the Depop Boosted Listing fee in 2026?",
+        answer:
+          "Depop charges a 12% Boosted Listing fee only when an item sells as a direct result of a buyer interacting with a boosted placement within 28 days. Organic sales remain at 0% boosting fee.",
+      },
+      {
+        question: "Is Depop cheaper than Poshmark or Mercari for sellers?",
+        answer:
+          "For organic US sales, yes — significantly cheaper. Depop's ~3.3% + $0.45 processing cost beats Mercari's 10% and Poshmark's 20%. Even with Depop's optional 12% Boosted fee, total fees (~15.3%) still undercut Poshmark's 20%.",
+      },
+    ],
+    tips: [
+      "Test organic listing velocity for 7–14 days before enabling the 12% Boosted Listing fee — on Depop US, organic sales have the highest take-home margin of major resale apps.",
+      "Compare Depop vs. Mercari and Poshmark side-by-side on our Compare page to decide where to cross-list high-ticket vintage items.",
+    ],
+  },
+
+  ebay: {
+    id: "ebay",
+    slug: "ebay-fee-calculator",
+    name: "eBay (US)",
+    shortName: "eBay",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "EB",
+    accentBg: "bg-blue-600",
+    accentText: "text-white",
+    accentBorder: "border-blue-600",
+    shortRateSummary: "13.6% FVF + $0.30 / $0.40",
+    tagline:
+      "Calculate 2026 eBay US 13.6% final value fees, $0.30/$0.40 per-order fees, category rates, and Promoted Listings.",
+    seoTitle: "eBay Fee & Profit Calculator (2026 US 13.6% FVF Rates)",
+    seoDescription:
+      "Accurate 2026 eBay US final value fee calculator. Includes 13.6% standard FVF, category rates, $0.30/$0.40 per-order fee, sales tax impact, and Promoted Listings ad rates.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "eBay US Selling Fees for Most Categories",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "most",
+    categories: [
+      {
+        id: "most",
+        label: "Most Categories (13.6%)",
+        rate: 13.6,
+        note: "Clothing, Electronics, Home, General Merchandise (2.35% over $7,500)",
+      },
+      {
+        id: "books-media",
+        label: "Books, Movies & Music (15.3%)",
+        rate: 15.3,
+        note: "Higher FVF category up to $7,500 (2.35% above)",
+      },
+      {
+        id: "cards-coins",
+        label: "Trading Cards & Coins (13.25%)",
+        rate: 13.25,
+        note: "Collectibles, Coins & Paper Money up to $7,500",
+      },
+      {
+        id: "guitars",
+        label: "Guitars & Basses (6.7%)",
+        rate: 6.7,
+        note: "Discounted musical instrument category up to $7,500",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Final Value Fee (Most Categories)",
+        rateDisplay: "13.6% up to $7,500 / 2.35% above",
+        appliesTo: "Total sale amount (item + shipping + handling + sales tax)",
+        notes: "Standard non-store / Starter Store US rate.",
+      },
+      {
+        feeName: "Per-Order Fixed Fee",
+        rateDisplay: "$0.30 (≤$10) / $0.40 (>$10)",
+        appliesTo: "Per order based on total amount of the sale",
+        notes: "Automatically steps up to $0.40 once the taxed order exceeds $10.",
+      },
+      {
+        feeName: "Promoted Listings (Optional)",
+        rateDisplay: "Custom Ad Rate (e.g. 2% – 15%)",
+        appliesTo: "Total sale amount (including shipping & sales tax)",
+        notes: "Charged on attributed promoted sales.",
+      },
+    ],
+    formulaSteps: [
+      "Total Sale Amount = Item Price + Buyer-Paid Shipping + Estimated Sales Tax.",
+      "Final Value Fee = Category Rate (13.6%) × min(Total Sale Amount, $7,500) + 2.35% × max(Total Sale Amount − $7,500, 0).",
+      "Per-Order Fee = $0.30 if Total Sale Amount ≤ $10.00, else $0.40.",
+      "Optional Promoted Listings Fee = Ad Rate (%) × Total Sale Amount.",
+    ],
+    workedExamples: [
+      {
+        title: "$50.00 Sneakers + $10.00 Shipping (Most Categories, 7% Tax)",
+        salePrice: 50,
+        buyerShipping: 10,
+        sellerShippingCost: 9.25,
+        itemCost: 20,
+        summary:
+          "Total taxed sale is $64.20. FVF is 13.6% ($8.73) + $0.40 per-order fee = $9.13 total fees, yielding $21.62 net profit.",
+      },
+      {
+        title: "$12.00 Paperback Book (Free Shipping, 15.3% Category)",
+        salePrice: 12,
+        buyerShipping: 0,
+        sellerShippingCost: 4.63,
+        itemCost: 1.5,
+        summary:
+          "With 7% tax ($0.84), taxed total is $12.84. Fees are $1.96 + $0.40 = $2.36, leaving $3.51 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is eBay's final value fee for most categories in 2026?",
+        answer:
+          "For most US categories without a Basic or higher eBay Store, eBay charges 13.6% on the total sale amount up to $7,500 (and 2.35% on the portion above $7,500), plus a per-order fee of $0.30 for orders $10 or less or $0.40 for orders over $10.",
+      },
+      {
+        question: "Does eBay charge final value fees on sales tax and shipping?",
+        answer:
+          "Yes. eBay calculates its Final Value Fee percentage (and Promoted Listings ad rate) on the entire 'total amount of the sale,' which includes the item price, buyer-paid shipping, handling fees, and buyer sales tax.",
+      },
+      {
+        question: "Why does the per-order fee jump from $0.30 to $0.40?",
+        answer:
+          "eBay charges $0.30 per order when the total sale amount (including shipping and tax) is $10.00 or less, and $0.40 per order when the total exceeds $10.00.",
+      },
+      {
+        question: "Do I pay a separate payment processing fee on eBay?",
+        answer:
+          "No. Under eBay Managed Payments, payment processing is bundled into the Final Value Fee and per-order fee.",
+      },
+    ],
+    tips: [
+      "Remember that eBay charges 13.6% on sales tax too — on a $100 item in a 9% sales tax state, that adds ~$1.22 in extra fee compared to ignoring tax.",
+      "Be conservative with Promoted Listings: a 5% ad rate applies to the full taxed + shipped order, effectively raising your fee rate above 18.6%.",
+    ],
+  },
+
+  poshmark: {
+    id: "poshmark",
+    slug: "poshmark-fee-calculator",
+    name: "Poshmark (US)",
+    shortName: "Poshmark",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "PM",
+    accentBg: "bg-rose-800",
+    accentText: "text-white",
+    accentBorder: "border-rose-800",
+    shortRateSummary: "$2.95 (<$15) · 20% ($15+)",
+    tagline:
+      "Calculate 2026 Poshmark US flat $2.95 (<$15) or 20% (≥$15) commission, shipping discounts, and net payout.",
+    seoTitle: "Poshmark Fee & Profit Calculator (2026 US 20% / $2.95 Rates)",
+    seoDescription:
+      "Simple, accurate 2026 Poshmark US fee calculator. Handles the $2.95 flat fee under $15, 20% commission at $15+, seller shipping discounts, and reverse pricing.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Poshmark US Selling Fee Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "US Standard ($2.95 under $15 / 20% at $15+)",
+        rate: 20,
+        note: "Flat $2.95 under $15; 20% of item price for $15 and above",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Sales Under $15",
+        rateDisplay: "$2.95 flat",
+        appliesTo: "Item sale price only",
+        notes: "No listing fee and no separate payment processing fee.",
+      },
+      {
+        feeName: "Sales $15 and Over",
+        rateDisplay: "20.0%",
+        appliesTo: "Item sale price only",
+        notes: "You keep 80% of the item sale price; shipping & tax excluded.",
+      },
+      {
+        feeName: "Seller Shipping Discount (Optional)",
+        rateDisplay: "$0, $2.00, $3.00, or Full Label",
+        appliesTo: "Deducted from seller earnings when offered",
+        notes: "Optional when sending Offers to Likers.",
+      },
+    ],
+    formulaSteps: [
+      "If Item Sale Price < $15.00: Poshmark Fee = $2.95 flat.",
+      "If Item Sale Price ≥ $15.00: Poshmark Fee = 20% × Item Sale Price.",
+      "Buyer shipping and sales tax do NOT increase your Poshmark commission.",
+      "Net Profit = Item Sale Price − Poshmark Fee − Optional Shipping Discount − Item Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "$45.00 Dress Sold at Full Asking Price",
+        salePrice: 45,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 14,
+        summary:
+          "20% commission is $9.00. Buyer pays the USPS label directly, leaving you $36.00 payout and $22.00 net profit.",
+      },
+      {
+        title: "$12.00 Top (Under $15 Flat-Fee Tier)",
+        salePrice: 12,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 3,
+        summary:
+          "Poshmark takes the $2.95 flat fee (24.6% effective rate), leaving $9.05 payout and $6.05 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What are Poshmark's seller fees in 2026?",
+        answer:
+          "Poshmark US charges a flat $2.95 fee for sales under $15, and a 20% commission for sales of $15 or more. There are no listing fees or separate payment processing fees.",
+      },
+      {
+        question: "Does Poshmark take 20% of shipping or sales tax?",
+        answer:
+          "No. Poshmark's fee is calculated strictly on the item's final sale price. Buyer-paid shipping and sales tax do not add to your commission.",
+      },
+      {
+        question: "How do Offers to Likers shipping discounts work?",
+        answer:
+          "When you send an Offer to Likers with a discounted shipping offer (such as $2.00 or $3.00 off), that subsidy is deducted directly from your net payout after the 20% fee.",
+      },
+    ],
+    tips: [
+      "Avoid pricing items at $14.99 vs. $15.00 blindly: at $14.99 you pay $2.95 (net $12.04), whereas at $15.00 you pay $3.00 (net $12.00) — a tiny cliff!",
+      "Bundle low-dollar items under $15 so buyers pay one shipping fee and you avoid repeated 25%–35% effective flat fees.",
+    ],
+  },
+
+  mercari: {
+    id: "mercari",
+    slug: "mercari-fee-calculator",
+    name: "Mercari (US)",
+    shortName: "Mercari",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "MC",
+    accentBg: "bg-indigo-600",
+    accentText: "text-white",
+    accentBorder: "border-indigo-600",
+    shortRateSummary: "Flat 10% · $0 processing",
+    tagline:
+      "Calculate 2026 Mercari US flat 10% selling fee (zero separate payment processing fee) and optional Instant Pay.",
+    seoTitle: "Mercari Fee & Profit Calculator (2026 US Flat 10% Fee)",
+    seoDescription:
+      "Updated 2026 Mercari US seller fee calculator. Computes the flat 10% selling fee on item + buyer shipping, $0 payment processing fee, and optional $3 Instant Pay.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Mercari US Seller Fee Structure",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "US Standard (Flat 10% Selling Fee)",
+        rate: 10,
+        note: "10% on item price + buyer-paid shipping; $0 payment processing",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Mercari Selling Fee",
+        rateDisplay: "10.0% flat",
+        appliesTo: "Item sale price + buyer-paid shipping",
+        notes: "Excludes sales tax and buyer's 3.6% Buyer Protection fee.",
+      },
+      {
+        feeName: "Payment Processing Fee",
+        rateDisplay: "$0 (Eliminated)",
+        appliesTo: "—",
+        notes: "Mercari no longer charges sellers a separate 2.9% + $0.50 processing fee.",
+      },
+      {
+        feeName: "Direct Deposit (ACH) / Instant Pay",
+        rateDisplay: "$0 ACH / $3.00 Instant Pay",
+        appliesTo: "Per payout withdrawal",
+        notes: "Standard ACH bank transfers are free (up to once per day).",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Sale Price + Buyer-Paid Shipping (sales tax excluded).",
+      "Mercari Selling Fee = 10% × Order Subtotal.",
+      "Payment Processing Fee = $0 (none for US sellers).",
+      "Optional Instant Pay Fee = $3.00 if withdrawing immediately (ACH is $0).",
+    ],
+    workedExamples: [
+      {
+        title: "$50.00 Electronics Item + $7.99 Buyer Shipping",
+        salePrice: 50,
+        buyerShipping: 7.99,
+        sellerShippingCost: 0,
+        itemCost: 22,
+        summary:
+          "10% fee on $57.99 is $5.80 (with $0 payment processing fee), leaving $44.20 after shipping pass-through and $22.20 net profit.",
+      },
+      {
+        title: "$30.00 Collectible (Free Shipping, $5.00 Seller Label)",
+        salePrice: 30,
+        buyerShipping: 0,
+        sellerShippingCost: 5,
+        itemCost: 10,
+        summary:
+          "10% fee on $30.00 is $3.00. After $5.00 label and $10.00 COGS, your net profit is $12.00 (40.0% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is Mercari's US seller fee in 2026?",
+        answer:
+          "Mercari US charges sellers a flat 10% selling fee calculated on the item price plus buyer-paid shipping. There is no separate payment processing fee for sellers.",
+      },
+      {
+        question: "Does Mercari still charge sellers 2.9% + $0.50 payment processing?",
+        answer:
+          "No. Mercari permanently removed the standalone seller payment processing fee. Buyers pay a separate 3.6% Buyer Protection fee at checkout.",
+      },
+      {
+        question: "Does Mercari charge a fee on free shipping?",
+        answer:
+          "If you offer free shipping (paying for the shipping label yourself), the 10% fee applies only to the item sale price — not to the label you purchase separately. However, if you raise your item price to cover shipping, the 10% applies to that higher item price.",
+      },
+      {
+        question: "Is withdrawing money from Mercari free?",
+        answer:
+          "Standard ACH direct deposit to your bank account is free (limited to once per day). Instant Pay to a debit card costs $3.00 per transfer.",
+      },
+    ],
+    tips: [
+      "Use free ACH Direct Deposit instead of $3.00 Instant Pay — on a $30 order, Instant Pay alone eats an extra 10% margin!",
+      "Keep buyer-paid shipping accurate by weighing packages beforehand so you never get hit with carrier dimensional adjustments.",
+    ],
+  },
+
+  shopify: {
+    id: "shopify",
+    slug: "shopify-fee-calculator",
+    name: "Shopify (US)",
+    shortName: "Shopify",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "SH",
+    accentBg: "bg-emerald-600",
+    accentText: "text-white",
+    accentBorder: "border-emerald-600",
+    shortRateSummary: "2.5% – 2.9% + $0.30",
+    tagline:
+      "Calculate 2026 Shopify Payments US rates (Basic 2.9%, Grow 2.7%, Advanced 2.5% + $0.30), Premium cards, and 3rd-party fees.",
+    seoTitle: "Shopify Fee & Profit Calculator (2026 US Basic, Grow & Advanced)",
+    seoDescription:
+      "Accurate 2026 Shopify US processing fee calculator. Compare Basic (2.9%), Grow (2.7%), and Advanced (2.5%) + $0.30 rates, premium/Amex cards, international cards, and 3rd-party gateway fees.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Shopify US Pricing & Payments Rates",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "basic",
+    categories: [
+      {
+        id: "basic",
+        label: "Basic Plan (2.9% + $0.30)",
+        rate: 2.9,
+        note: "3.5% + $0.30 for Premium/Amex cards; 2.0% if 3rd-party gateway",
+      },
+      {
+        id: "grow",
+        label: "Grow Plan (2.7% + $0.30)",
+        rate: 2.7,
+        note: "Formerly Shopify plan; 3.3% Premium/Amex; 1.0% if 3rd-party gateway",
+      },
+      {
+        id: "advanced",
+        label: "Advanced Plan (2.5% + $0.30)",
+        rate: 2.5,
+        note: "3.1% Premium/Amex; 0.6% if 3rd-party gateway",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Basic Plan — Standard Card",
+        rateDisplay: "2.9% + $0.30",
+        appliesTo: "Total checkout amount (item + shipping + tax)",
+        notes: "Domestic consumer Visa, Mastercard, Discover.",
+      },
+      {
+        feeName: "Grow Plan — Standard Card",
+        rateDisplay: "2.7% + $0.30",
+        appliesTo: "Total checkout amount (item + shipping + tax)",
+        notes: "Formerly named the 'Shopify' plan.",
+      },
+      {
+        feeName: "Advanced Plan — Standard Card",
+        rateDisplay: "2.5% + $0.30",
+        appliesTo: "Total checkout amount (item + shipping + tax)",
+        notes: "Best per-order rate for high-volume DTC stores.",
+      },
+      {
+        feeName: "Premium / Amex / International Add-Ons",
+        rateDisplay: "+0.6% (Premium/Amex) / +1.0% (Intl)",
+        appliesTo: "Total checkout amount",
+        notes: "Applies to domestic commercial/Amex or non-US issued cards.",
+      },
+      {
+        feeName: "Third-Party Payment Provider Fee",
+        rateDisplay: "2.0% (Basic) / 1.0% (Grow) / 0.6% (Adv)",
+        appliesTo: "Order subtotal",
+        notes: "Charged ONLY if you do not use Shopify Payments.",
+      },
+    ],
+    formulaSteps: [
+      "Total Checkout = Item Sale Price + Buyer-Paid Shipping + Estimated Sales Tax.",
+      "Card Rate = Plan Standard Rate (2.9% / 2.7% / 2.5%) + 0.6% (if Premium/Amex) + 1.0% (if International).",
+      "Processing Fee = Card Rate × Total Checkout + $0.30.",
+      "Optional Third-Party Gateway Fee = (2.0% / 1.0% / 0.6%) × (Item Price + Buyer Shipping).",
+    ],
+    workedExamples: [
+      {
+        title: "$65.00 DTC Product on Basic Plan (Free Shipping, Standard Card)",
+        salePrice: 65,
+        buyerShipping: 0,
+        sellerShippingCost: 6.2,
+        itemCost: 18,
+        summary:
+          "With 7% sales tax ($4.55), processing is 2.9% of $69.55 + $0.30 = $2.32. Net profit before ad spend & monthly subscription is $38.48 (59.2%).",
+      },
+      {
+        title: "$120.00 Order on Grow Plan (Amex / Premium Card)",
+        salePrice: 120,
+        buyerShipping: 8,
+        sellerShippingCost: 8,
+        itemCost: 38,
+        summary:
+          "Grow Premium rate is 3.3% + $0.30 on ~$136.96 taxed total = $4.82, leaving $77.18 net profit before marketing.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What are Shopify Payments online card rates in 2026?",
+        answer:
+          "For US stores using Shopify Payments, standard domestic online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow (formerly Shopify), and 2.5% + $0.30 on Advanced. Premium and American Express domestic cards add 0.6% (3.5%, 3.3%, and 3.1% + $0.30).",
+      },
+      {
+        question: "Does Shopify charge a marketplace referral commission?",
+        answer:
+          "No. Because Shopify is your own standalone storefront rather than a marketplace, you pay $0 referral commission per order when using Shopify Payments — only the payment processing rate plus your fixed monthly plan subscription and your own traffic/ad costs.",
+      },
+      {
+        question: "When should I upgrade from Basic to the Grow plan?",
+        answer:
+          "Because Grow saves 0.20% per transaction over Basic, you can calculate the exact break-even monthly GMV by dividing the monthly plan price difference by 0.002 (for example, an $80/month difference breaks even around $40,000/month in sales).",
+      },
+    ],
+    tips: [
+      "Shopify has the lowest per-order fees of any major platform (~3%), but remember to factor your customer acquisition cost (CAC / Meta & Google ads) into your unit economics.",
+      "Always enable Shopify Payments whenever eligible to avoid the extra 0.6%–2.0% third-party transaction surcharge.",
+    ],
+  },
+
+  /* ==================== UNITED KINGDOM (GBP £) PLATFORMS ==================== */
+
+  "tiktok-shop-uk": {
+    id: "tiktok-shop-uk",
+    slug: "tiktok-shop-uk-fee-calculator",
+    name: "TikTok Shop (UK)",
+    shortName: "TikTok Shop UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "TK",
+    accentBg: "bg-slate-800",
+    accentText: "text-white",
+    accentBorder: "border-slate-800",
+    shortRateSummary: "9% UK commission (VAT incl.)",
+    tagline:
+      "Calculate 2026 TikTok Shop UK 9% commission (VAT-inclusive), 5% electronics tier, creator affiliate fees, and net GBP profit.",
+    seoTitle: "TikTok Shop UK Fee & Profit Calculator (2026 GBP 9% Rates)",
+    seoDescription:
+      "Free 2026 TikTok Shop UK seller fee calculator in GBP (£). Calculate the 9% standard commission, 5% select electronics tier, creator affiliate payouts, and reverse pricing.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "TikTok Shop UK Commission Rate Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard-uk",
+    categories: [
+      {
+        id: "standard-uk",
+        label: "Most UK Categories (9% VAT-incl.)",
+        rate: 9,
+        note: "Beauty, Fashion, Home, Health, Accessories",
+      },
+      {
+        id: "electronics-uk",
+        label: "Select Electronics / Special Tier (5%)",
+        rate: 5,
+        note: "Reduced UK commission tier on select electronics categories",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "UK Platform Commission (Standard)",
+        rateDisplay: "9.0% (VAT incl.)",
+        appliesTo: "Item price − seller discounts + customer-paid postage",
+        notes: "Standard UK TikTok Shop commission rate across most categories.",
+      },
+      {
+        feeName: "Select Electronics / Special Tier",
+        rateDisplay: "5.0%",
+        appliesTo: "Item price + customer-paid postage",
+        notes: "Applies to select eligible electronics sub-categories.",
+      },
+      {
+        feeName: "Creator Affiliate Commission",
+        rateDisplay: "Optional (0% – 30%+)",
+        appliesTo: "Net item sale price",
+        notes: "Charged only on creator-attributed affiliate sales.",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Price (£, VAT-inclusive) + Buyer-Paid Postage.",
+      "TikTok Shop UK Commission = Order Subtotal × 9% (or 5% for eligible electronics).",
+      "Optional Affiliate Commission = Item Price × Affiliate Rate (%).",
+      "Net Profit (£) = Order Subtotal − Total Fees − Item COGS − Seller Postage Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "£24.99 Skincare Bundle (Free UK Postage, Organic)",
+        salePrice: 24.99,
+        buyerShipping: 0,
+        sellerShippingCost: 3.2,
+        itemCost: 6.5,
+        summary:
+          "At 9% UK commission (£2.25), your take-home profit before VAT accounting is £13.04 (52.2% margin).",
+      },
+      {
+        title: "£32.00 Hoodie via 15% UK Creator Affiliate",
+        salePrice: 32,
+        buyerShipping: 3.99,
+        sellerShippingCost: 3.99,
+        itemCost: 10,
+        summary:
+          "9% commission on £35.99 (£3.24) + 15% affiliate on £32 (£4.80) = £8.04 total fees, leaving £13.96 profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the TikTok Shop UK seller commission in 2026?",
+        answer:
+          "TikTok Shop UK charges a standard 9% commission (inclusive of VAT) on most product categories, calculated on the item price plus buyer-paid postage. Select electronics sub-categories carry a reduced 5% rate.",
+      },
+      {
+        question: "Why is TikTok Shop UK 9% while TikTok Shop US is 6%?",
+        answer:
+          "TikTok Shop sets regional fee cards independently. UK retail prices are VAT-inclusive and TikTok Shop UK's standard commission rate moved from 5% to 9% across most categories.",
+      },
+      {
+        question: "Does TikTok Shop UK charge commission on postage?",
+        answer:
+          "Yes. The 9% commission applies to the total customer order payment including buyer-paid shipping/postage.",
+      },
+    ],
+    tips: [
+      "Remember that UK retail prices include 20% VAT if you are VAT-registered — factor your net VAT liability into your item cost or target margin.",
+      "With a 9% base commission in the UK, keep Open Collaboration affiliate rates around 10%–12% unless your gross margin exceeds 70%.",
+    ],
+  },
+
+  "etsy-uk": {
+    id: "etsy-uk",
+    slug: "etsy-uk-fee-calculator",
+    name: "Etsy (UK)",
+    shortName: "Etsy UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "EU",
+    accentBg: "bg-orange-700",
+    accentText: "text-white",
+    accentBorder: "border-orange-700",
+    shortRateSummary: "6.5% + 4% + £0.20 + 0.48% reg.",
+    tagline:
+      "Calculate 2026 Etsy UK fees in GBP (£): £0.16 listing, 6.5% transaction, 4% + £0.20 Etsy Payments, 0.48% UK Regulatory Fee, and Offsite Ads.",
+    seoTitle: "Etsy UK Fee & Profit Calculator (2026 GBP + 0.48% Regulatory Fee)",
+    seoDescription:
+      "Accurate 2026 Etsy UK seller fee calculator in GBP (£). Includes £0.16 listing fee, 6.5% transaction fee, 4% + £0.20 UK Etsy Payments, 0.48% UK Regulatory Operating Fee, and Offsite Ads.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Etsy UK Fees, Payments & Regulatory Operating Fee Policy",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Standard UK Shop (6.5% + 4% + £0.20 + 0.48%)",
+        rate: 6.5,
+        note: "Includes UK Etsy Payments and 0.48% UK Regulatory Operating Fee",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Listing Fee",
+        rateDisplay: "~£0.16 ($0.20 USD)",
+        appliesTo: "Per listing published or auto-renewed on sale",
+        notes: "Billed in USD ($0.20); varies slightly with daily GBP/USD FX rate.",
+      },
+      {
+        feeName: "Transaction Fee",
+        rateDisplay: "6.5%",
+        appliesTo: "Item price + buyer-paid postage + gift wrap",
+        notes: "Standard global Etsy transaction commission.",
+      },
+      {
+        feeName: "Etsy Payments Processing (UK)",
+        rateDisplay: "4.0% + £0.20",
+        appliesTo: "Total order amount paid by buyer",
+        notes: "UK bank account Etsy Payments rate.",
+      },
+      {
+        feeName: "UK Regulatory Operating Fee",
+        rateDisplay: "0.48%",
+        appliesTo: "Item price + postage + gift wrap",
+        notes: "Mandatory UK digital services compliance fee.",
+      },
+      {
+        feeName: "Offsite Ads / Currency Conversion",
+        rateDisplay: "12% or 15% (Offsite) / 2.5% (FX)",
+        appliesTo: "Order subtotal",
+        notes: "Offsite Ads capped at ~$100 USD (~£80); 2.5% FX only if listing in non-GBP.",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Price (£) + Buyer-Paid Postage.",
+      "Listing Fee = £0.16 × Renewal Units (~$0.20 USD equivalent).",
+      "Transaction Fee = 6.5% × Order Subtotal.",
+      "UK Etsy Payments = 4.0% × Total Order + £0.20.",
+      "UK Regulatory Operating Fee = 0.48% × Order Subtotal (plus optional 12%/15% Offsite Ads & 2.5% FX fee).",
+    ],
+    workedExamples: [
+      {
+        title: "£28.00 Personalised Print + £3.50 Royal Mail Postage (Organic)",
+        salePrice: 28,
+        buyerShipping: 3.5,
+        sellerShippingCost: 3.35,
+        itemCost: 6,
+        summary:
+          "Total UK Etsy fees come to ~£3.82 (£0.16 listing + £2.05 transaction + £1.46 payments + £0.15 regulatory fee), leaving £18.33 profit.",
+      },
+      {
+        title: "£22.00 Handmade Candle via 15% Offsite Ad",
+        salePrice: 22,
+        buyerShipping: 3.95,
+        sellerShippingCost: 3.95,
+        itemCost: 7.5,
+        summary:
+          "Adding 15% Offsite Ads (£3.89) pushes total Etsy fees to ~£7.10 (~27.4% of total order), leaving £7.40 profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What are the total Etsy UK seller fees in 2026?",
+        answer:
+          "On a standard organic UK sale, Etsy charges ~£0.16 listing fee ($0.20 USD) + 6.5% transaction fee + 4.0% + £0.20 UK Etsy Payments processing + 0.48% UK Regulatory Operating Fee. Combined organic fees typically sit around 12%–14%.",
+      },
+      {
+        question: "What is Etsy's UK Regulatory Operating Fee?",
+        answer:
+          "Etsy charges UK sellers a 0.48% Regulatory Operating Fee on the item price and postage to cover UK Digital Services Tax and local compliance costs.",
+      },
+      {
+        question: "How do I avoid Etsy's 2.5% currency conversion fee in the UK?",
+        answer:
+          "Set your Etsy shop listing currency to British Pounds (GBP) so it matches your UK bank account currency. The 2.5% FX fee only triggers when listing currency and bank payout currency differ.",
+      },
+    ],
+    tips: [
+      "Remember that UK Etsy sellers pay 10.98% + £0.36 in organic percentage/fixed fees BEFORE Offsite Ads — slightly higher than US sellers (~9.5% + $0.45) due to the 4% UK payment rate and 0.48% regulatory fee.",
+      "List in GBP to avoid losing an unnecessary 2.5% on currency conversion.",
+    ],
+  },
+
+  "depop-uk": {
+    id: "depop-uk",
+    slug: "depop-uk-fee-calculator",
+    name: "Depop (UK)",
+    shortName: "Depop UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "DU",
+    accentBg: "bg-red-700",
+    accentText: "text-white",
+    accentBorder: "border-red-700",
+    shortRateSummary: "0% selling · 2.9% + £0.30",
+    tagline:
+      "Calculate 2026 Depop UK 0% selling fee, 2.9% + £0.30 Depop Payments processing, and optional 12% Boosted Listing fee.",
+    seoTitle: "Depop UK Fee & Profit Calculator (2026 GBP 0% Selling Fee)",
+    seoDescription:
+      "Updated 2026 Depop UK seller fee calculator in GBP (£). Reflects 0% selling commission, 2.9% + £0.30 UK Depop Payments fee, and optional 12% Boosted Listings.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "Depop UK Zero Selling Fee & Payments Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "UK Standard (0% Selling Fee)",
+        rate: 0,
+        note: "0% Depop UK selling commission; 2.9% + £0.30 processing applies",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Depop UK Selling Commission",
+        rateDisplay: "0%",
+        appliesTo: "All eligible UK listings",
+        notes: "Buyers pay a separate Marketplace Fee at checkout; seller keeps 100% before payment processing.",
+      },
+      {
+        feeName: "Depop Payments Processing (UK)",
+        rateDisplay: "2.9% + £0.30",
+        appliesTo: "Item price + buyer-paid postage",
+        notes: "Lower than US processing rate (3.3% + $0.45).",
+      },
+      {
+        feeName: "Boosted Listing Fee (Optional)",
+        rateDisplay: "12.0%",
+        appliesTo: "Item price (+ postage if not using Depop shipping)",
+        notes: "Only charged when a sale is attributed to a Boosted click.",
+      },
+    ],
+    formulaSteps: [
+      "Depop UK Selling Fee = £0.00 (0%).",
+      "Depop Payments Processing = 2.9% × (Item Price + Buyer Postage) + £0.30.",
+      "Optional Boosted Listing Fee = 12.0% × (Item Price + Buyer Postage).",
+      "Net Profit (£) = (Item Price + Buyer Postage) − Total Fees − Item Cost − Seller Postage Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "£30.00 Vintage Jacket (Organic UK Sale, £3.50 Buyer Postage)",
+        salePrice: 30,
+        buyerShipping: 3.5,
+        sellerShippingCost: 0,
+        itemCost: 9,
+        summary:
+          "At 0% selling fee, you pay just £1.27 in UK payment processing (2.9% + £0.30), keeping £19.73 net profit!",
+      },
+      {
+        title: "£30.00 Vintage Jacket via 12% Boosted Listing",
+        salePrice: 30,
+        buyerShipping: 3.5,
+        sellerShippingCost: 0,
+        itemCost: 9,
+        summary:
+          "12% Boosted fee (£4.02) + £1.27 processing = £5.29 total fees, leaving £15.71 profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Depop UK charge selling fees in 2026?",
+        answer:
+          "No. Depop UK charges 0% selling commission for UK sellers. You only pay the standard Depop Payments processing fee of 2.9% + £0.30 per order (and 12% only if the item sells via an optional Boosted Listing).",
+      },
+      {
+        question: "Why is Depop UK processing 2.9% + £0.30 instead of 3.3% + $0.45?",
+        answer:
+          "UK domestic card processing interchange rates are lower than US rates, so Depop UK charges 2.9% + £0.30 compared to 3.3% + $0.45 in the United States.",
+      },
+    ],
+    tips: [
+      "Depop UK's 2.9% + £0.30 organic fee is one of the cheapest seller fee structures in the UK fashion resale market — only enable 12% Boost on slow-moving stock.",
+    ],
+  },
+
+  "ebay-uk": {
+    id: "ebay-uk",
+    slug: "ebay-uk-fee-calculator",
+    name: "eBay (UK)",
+    shortName: "eBay UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "EK",
+    accentBg: "bg-blue-700",
+    accentText: "text-white",
+    accentBorder: "border-blue-700",
+    shortRateSummary: "0% Private · 12.9% Business",
+    tagline:
+      "Calculate 2026 eBay UK Private Seller (0% FVF!) vs. Business Seller fees (category FVF + £0.30/£0.40 + 0.35% Regulatory Fee).",
+    seoTitle: "eBay UK Fee Calculator (2026 Private 0% vs. Business Seller)",
+    seoDescription:
+      "Accurate 2026 eBay UK seller fee calculator in GBP (£). Compare 0% Private Seller fees against Business Seller FVF, £0.30/£0.40 per-order fee, 0.35% UK Regulatory Fee, and Promoted Listings.",
+    lastVerified: "2026-12",
+    officialFeeRefLabel: "eBay UK Private & Business Seller Fee Schedules",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "business-standard",
+    categories: [
+      {
+        id: "private-free",
+        label: "UK Private Seller (0% Free Selling)",
+        rate: 0,
+        note: "£0 FVF & £0 Regulatory Fee for UK private sellers (excl. Motors)",
+      },
+      {
+        id: "business-standard",
+        label: "Business Seller — Most Categories (12.9%)",
+        rate: 12.9,
+        note: "Plus £0.30/£0.40 per order + 0.35% UK Regulatory Operating Fee",
+      },
+      {
+        id: "business-fashion",
+        label: "Business Seller — Clothes & Shoes (11.9%)",
+        rate: 11.9,
+        note: "Plus £0.30/£0.40 per order + 0.35% UK Regulatory Operating Fee",
+      },
+      {
+        id: "business-electronics",
+        label: "Business Seller — Consumer Electronics (9.9%)",
+        rate: 9.9,
+        note: "Plus £0.30/£0.40 per order + 0.35% UK Regulatory Operating Fee",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "UK Private Seller FVF (Non-Motors)",
+        rateDisplay: "0% (£0.00)",
+        appliesTo: "Up to 300 free listings/month",
+        notes: "Private sellers pay £0 Final Value Fee and £0 Regulatory Fee on standard domestic sales.",
+      },
+      {
+        feeName: "Business Seller Final Value Fee",
+        rateDisplay: "6.9% – 14.9% (typical 9.9%–12.9%)",
+        appliesTo: "Total sale amount (item price + postage)",
+        notes: "Varies by category; model common tiers with the dropdown above.",
+      },
+      {
+        feeName: "Business Seller Per-Order Fee",
+        rateDisplay: "£0.30 (≤£10) / £0.40 (>£10)",
+        appliesTo: "Per business order",
+        notes: "Not charged on standard £0 UK private seller sales.",
+      },
+      {
+        feeName: "Business Regulatory Operating Fee",
+        rateDisplay: "0.35%",
+        appliesTo: "Total sale amount (item + postage)",
+        notes: "Applies to UK business seller accounts.",
+      },
+    ],
+    formulaSteps: [
+      "UK Private Seller (Non-Motors): FVF = £0, Per-Order Fee = £0, Regulatory Fee = £0 (only optional Promoted Listings if enabled).",
+      "UK Business Seller: FVF = Category Rate × (Item Price + Buyer Postage).",
+      "Business Per-Order Fee = £0.30 (orders ≤ £10) or £0.40 (orders > £10).",
+      "Business Regulatory Operating Fee = 0.35% × (Item Price + Buyer Postage).",
+    ],
+    workedExamples: [
+      {
+        title: "£40.00 Trainers Sold as UK Private Seller (+£4.00 Postage)",
+        salePrice: 40,
+        buyerShipping: 4,
+        sellerShippingCost: 3.95,
+        itemCost: 15,
+        summary:
+          "Under eBay UK's 0% private selling policy, platform fees are £0.00 — leaving £25.05 net profit!",
+      },
+      {
+        title: "£40.00 Item Sold as UK Business Seller (12.9% Category)",
+        salePrice: 40,
+        buyerShipping: 4,
+        sellerShippingCost: 3.95,
+        itemCost: 15,
+        summary:
+          "12.9% FVF (£5.68) + £0.40 order fee + 0.35% regulatory fee (£0.15) = £6.23 total fees, leaving £18.82 profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is selling on eBay UK really free for private sellers in 2026?",
+        answer:
+          "Yes. UK-based private sellers pay £0 Final Value Fees and £0 Regulatory Operating Fees across nearly all categories (excluding Motors) with 300 free listings per month. Optional upgrades or Promoted Listings still cost extra.",
+      },
+      {
+        question: "What fees do eBay UK business sellers pay in 2026?",
+        answer:
+          "UK business sellers pay a category-based Final Value Fee (commonly 9.9%–12.9%), plus a fixed per-order fee (£0.30 for orders up to £10, £0.40 over £10), plus a 0.35% Regulatory Operating Fee on the total sale including postage.",
+      },
+      {
+        question: "When must I register as an eBay UK Business Seller?",
+        answer:
+          "If you buy or manufacture goods specifically to resell for profit rather than clearing personal second-hand items, eBay UK and HMRC guidelines require a Business Seller account.",
+      },
+    ],
+    tips: [
+      "Switch the Account / Category dropdown between 'UK Private Seller (0%)' and 'Business Seller' to immediately quantify the margin shift before scaling a side hustle into a registered UK business account.",
+    ],
+  },
+};
+
+export const PLATFORM_LIST: PlatformConfig[] = Object.values(PLATFORMS);
+
+export const US_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
+  (p) => p.country === "US"
+);
+
+export const UK_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
+  (p) => p.country === "UK"
+);
+
+export function getPlatformBySlug(slug: string): PlatformConfig | undefined {
+  return PLATFORM_LIST.find((p) => p.slug === slug);
+}
+
+export function getPlatformById(id: PlatformId): PlatformConfig {
+  return PLATFORMS[id];
+}

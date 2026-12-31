@@ -3,7 +3,7 @@
   "name": "TallyPayout — 2026 E-Commerce Seller Fee & Profit Calculator",
   "short_name": "TallyPayout",
   "version": "1.0.0",
-  "description": "Free offline 2026 seller fee & reverse-pricing calculator for 15 US ($) and UK (£) marketplaces: Amazon FBA, TikTok Shop, Etsy, eBay, Depop, StockX, Vinted & more.",
+  "description": "Free offline 2026 seller fee & profit calculator for 15 US & UK marketplaces: Amazon FBA, eBay, Etsy, TikTok Shop & more.",
   "homepage_url": "https://tallypayout.com/",
   "icons": {
     "16": "icons/icon16.png",

@@ -70,8 +70,8 @@
   --dur-base: 0.3s;
   --dur-fast: 0.15s;
 
-  /* Fintech-grade crisp typography: IBM Plex Sans (razor-sharp on Windows ClearType & macOS) + Noto Sans SC for Chinese */
-  --font: var(--font-plex), "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* Fintech-grade crisp typography: self-hosted IBM Plex Sans + zero-latency native CJK system fonts */
+  --font: var(--font-plex), "IBM Plex Sans", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --font-mono: var(--font-plex), "IBM Plex Sans", sans-serif;
 }
 

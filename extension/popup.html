@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TallyPayout — 2026 Seller Fee Calculator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top Header -->
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">TP</span>
+          <div>
+            <div class="brand-name">TallyPayout</div>
+            <div class="brand-sub" data-i18n="subtitle">2026 · 15 US &amp; UK Platforms</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="lang-toggle" class="pill-btn" title="Switch language">中文</button>
+          <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Dark/Light mode" aria-label="Toggle theme">◐</button>
+        </div>
+      </header>
+
+      <!-- Platform & Mode Bar -->
+      <section class="card controls">
+        <div class="field">
+          <label for="platform" data-i18n="platform">Marketplace</label>
+          <select id="platform"></select>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Mode">
+          <button type="button" id="mode-forward" class="seg-btn active" data-i18n="modeProfit">Profit Check</button>
+          <button type="button" id="mode-reverse" class="seg-btn" data-i18n="modeReverse">Target Margin %</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" id="sale-price-wrap">
+            <label for="sale-price"><span data-i18n="salePrice">Sale Price</span> (<span class="sym">$</span>)</label>
+            <input id="sale-price" type="number" min="0" step="0.01" value="39.99" />
+          </div>
+          <div class="field hidden" id="target-margin-wrap">
+            <label for="target-margin" data-i18n="targetMargin">Target Margin (%)</label>
+            <input id="target-margin" type="number" min="1" max="85" step="1" value="30" />
+          </div>
+          <div class="field">
+            <label for="item-cost"><span data-i18n="itemCost">Item Cost</span> (<span class="sym">$</span>)</label>
+            <input id="item-cost" type="number" min="0" step="0.01" value="12.00" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="buyer-ship"><span data-i18n="buyerShip">Buyer Ship</span> (<span class="sym">$</span>)</label>
+            <input id="buyer-ship" type="number" min="0" step="0.01" value="5.99" />
+          </div>
+          <div class="field">
+            <label for="seller-ship"><span data-i18n="sellerShip">Seller Ship</span> (<span class="sym">$</span>)</label>
+            <input id="seller-ship" type="number" min="0" step="0.01" value="5.50" />
+          </div>
+          <div class="field">
+            <label for="sales-tax" data-i18n="tax">Tax (%)</label>
+            <input id="sales-tax" type="number" min="0" max="25" step="0.5" value="7" />
+          </div>
+        </div>
+
+        <div class="addon-row" id="addon-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="free-ship" />
+            <span data-i18n="freeShip">Free Shipping (Seller Pays)</span>
+          </label>
+          <div class="field inline-field hidden" id="extra-rate-wrap">
+            <label for="extra-rate" id="extra-rate-label">Ad / Affiliate (%)</label>
+            <input id="extra-rate" type="number" min="0" max="40" step="1" value="0" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Result Card -->
+      <section class="card result-card">
+        <div class="result-top">
+          <div>
+            <div class="result-label" id="hero-label">ESTIMATED NET PROFIT</div>
+            <div class="result-value" id="hero-value">$0.00</div>
+          </div>
+          <div class="grade-pill" id="grade-pill">
+            <span class="grade-letter" id="grade-letter">A</span>
+            <span class="grade-score" id="grade-score">82/100</span>
+          </div>
+        </div>
+
+        <!-- Slim Ratio Bar -->
+        <div class="ratio-bar" aria-hidden="true">
+          <div id="bar-cogs" class="bar-seg bar-cogs"></div>
+          <div id="bar-ship" class="bar-seg bar-ship"></div>
+          <div id="bar-fees" class="bar-seg bar-fees"></div>
+          <div id="bar-net" class="bar-seg bar-net"></div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span data-i18n="fees">Platform Fees</span>
+            <strong id="m-fees" class="neg">-$0.00</strong>
+          </div>
+          <div class="metric">
+            <span data-i18n="margin">Net Margin</span>
+            <strong id="m-margin">0.0%</strong>
+          </div>
+          <div class="metric">
+            <span data-i18n="breakEven">Break-Even</span>
+            <strong id="m-breakeven">$0.00</strong>
+          </div>
+          <div class="metric">
+            <span data-i18n="beRoas">BE ROAS</span>
+            <strong id="m-roas">—</strong>
+          </div>
+        </div>
+
+        <div id="fee-breakdown" class="breakdown"></div>
+      </section>
+
+      <!-- Footer Links to Full Studio -->
+      <footer class="footer">
+        <a id="open-full-link" href="https://tallypayout.com/" target="_blank" rel="noopener" class="primary-link" data-i18n="openFull">
+          Open Full Studio (Sankey · Bulk CSV · AI) →
+        </a>
+        <div class="sub-links">
+          <a href="https://tallypayout.com/bulk-calculator/" target="_blank" rel="noopener" data-i18n="linkBulk">500-SKU CSV</a>
+          <span>·</span>
+          <a href="https://tallypayout.com/profit-lab/" target="_blank" rel="noopener" data-i18n="linkLab">Profit Lab</a>
+          <span>·</span>
+          <a href="https://tallypayout.com/compare/" target="_blank" rel="noopener" data-i18n="linkCompare">15-Platform Matrix</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

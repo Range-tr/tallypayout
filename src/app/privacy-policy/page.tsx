@@ -36,28 +36,50 @@ export default function PrivacyPolicyPage() {
             <strong style={{ color: "var(--label)" }}>
               100% locally inside your web browser
             </strong>
-            . We do not transmit, collect, log, sell, or store your calculator
-            inputs on any server. Your preferred display language is stored only
-            in your browser’s local storage.
+            . We do not transmit, collect, log, sell, or store your standard
+            calculator inputs or uploaded CSV files on any server. Your
+            preferred display language, color theme, and optional Bulk SKU table
+            drafts are saved only in your browser’s local storage.
           </p>
         </section>
 
         <section className="space-y-2 pt-4 apple-row-divider">
           <h2 className="text-[1.0625rem] font-bold" style={{ color: "var(--label)" }}>
-            2. Hosting &amp; Standard Server Logs
+            2. Optional AI Copilot Features
           </h2>
           <p>
-            This website is delivered via a global content delivery network
-            (CDN). Like virtually all websites, the CDN infrastructure may
-            process standard technical request data (such as IP address, browser
-            user agent, and requested URL) strictly to deliver pages securely,
-            mitigate abuse, and maintain service reliability.
+            If you explicitly choose to click an optional AI helper button (such
+            as the homepage One-Sentence Profit Copilot, Bulk CSV messy-quote
+            parser, or AI Pricing Advisor), only the short text prompt you
+            submit is sent ephemerally to our stateless edge endpoint (
+            <code className="text-[0.875rem]">/api/ai-copilot</code>) powered by
+            Cloudflare Workers AI to return structured pricing suggestions. We
+            do not store, log, or sell submitted prompts, and you should never
+            enter personal credentials, payment details, or confidential account
+            tokens into any prompt box. If you never click an AI helper button,
+            zero calculator data leaves your browser.
           </p>
         </section>
 
         <section className="space-y-2 pt-4 apple-row-divider">
           <h2 className="text-[1.0625rem] font-bold" style={{ color: "var(--label)" }}>
-            3. Cookies, Advertising &amp; Consent (GDPR / CCPA)
+            3. Hosting, Cookieless Analytics &amp; Standard Server Logs
+          </h2>
+          <p>
+            This website is delivered via Cloudflare Pages and uses
+            privacy-first, cookieless Cloudflare Web Analytics to measure
+            aggregate page views and site performance without tracking
+            individual users across sites. Like virtually all websites, the CDN
+            infrastructure may process standard technical request data (such as
+            IP address, browser user agent, and requested URL) strictly to
+            deliver pages securely, enforce rate limits, mitigate abuse, and
+            maintain service reliability.
+          </p>
+        </section>
+
+        <section className="space-y-2 pt-4 apple-row-divider">
+          <h2 className="text-[1.0625rem] font-bold" style={{ color: "var(--label)" }}>
+            4. Cookies, Advertising &amp; Consent (GDPR / CCPA)
           </h2>
           <p>
             We do not require user accounts or login cookies. To keep{" "}
@@ -89,7 +111,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-2 pt-4 apple-row-divider">
           <h2 className="text-[1.0625rem] font-bold" style={{ color: "var(--label)" }}>
-            4. Voluntary Contact Emails &amp; Privacy Rights
+            5. Voluntary Contact Emails &amp; Privacy Rights
           </h2>
           <p>
             If you email us at{" "}

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Calculator, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { SITE_CONFIG } from "@/config/site";
 import { UK_PLATFORMS, US_PLATFORMS } from "@/data/platforms";
 import { COMPARISON_PAIRS } from "@/data/comparisons";
@@ -29,15 +30,7 @@ export function Footer() {
               className="inline-flex items-center gap-2"
               style={{ color: "var(--label)" }}
             >
-              <span
-                className="flex h-8 w-8 items-center justify-center rounded-[9px]"
-                style={{
-                  background: "var(--btn-primary-bg)",
-                  color: "var(--btn-primary-fg)",
-                }}
-              >
-                <Calculator className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <BrandMark className="h-8 w-8 shrink-0" />
               <span className="text-[1rem] font-semibold tracking-[-0.015em]">
                 {SITE_CONFIG.name}
               </span>

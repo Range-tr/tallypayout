@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Calculator, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { SITE_CONFIG } from "@/config/site";
 import { LOCALES, Locale } from "@/i18n/translations";
 import { useI18n } from "@/components/LanguageProvider";
@@ -34,15 +35,7 @@ export function Header() {
             className="flex items-center gap-2.5 min-h-[40px] pr-2 transition-opacity hover:opacity-80"
             style={{ color: "var(--label)" }}
           >
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-[10px]"
-              style={{
-                background: "var(--btn-primary-bg)",
-                color: "var(--btn-primary-fg)",
-              }}
-            >
-              <Calculator className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-8 w-8 shrink-0" />
             <span className="text-[1.0625rem] font-bold tracking-[-0.02em]">
               {SITE_CONFIG.name}
             </span>

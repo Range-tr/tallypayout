@@ -452,11 +452,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Cancel",
 
     heroBadge:
-      "15 US & UK Marketplaces Audited for 2026 • 100% Free & Browser-Local",
-    heroTitleStart: "Know your exact seller profit",
-    heroTitleHighlight: "before you list.",
+      "2026 SELLER PROFIT STUDIO • 15 US & UK PLATFORMS • BROWSER-LOCAL",
+    heroTitleStart: "Every marketplace fee,",
+    heroTitleHighlight: "decoded to the cent.",
     heroSubtitle:
-      "Accurate 2026 US ($) & UK (£) marketplace fee calculators, reverse-pricing target solvers, historical fee timelines, and cross-platform profit comparisons.",
+      "Model 2026 US ($) & UK (£) seller commissions, Sankey cashflows, 500-SKU CSV catalogs, promo discounts, and 8-year rate shifts — zero login, 100% private.",
     heroBtnPrimary: "Pick a Platform Calculator",
     heroBtnSecondary: "Compare All Platforms",
     heroIndexTitle: "2026 Fee Index (US)",
@@ -894,11 +894,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     noLabel: "不计入",
     cancelLabel: "取消",
 
-    heroBadge: "覆盖 15 个美/英主流平台 2026 最新费率 • 纯前端本地免费计算",
-    heroTitleStart: "上架之前，先算清",
-    heroTitleHighlight: "每一单真实净利润。",
+    heroBadge: "2026 跨境利润与费率工作台 • 15 大美英平台 • 纯本地免费运行",
+    heroTitleStart: "15 大美英电商费率，",
+    heroTitleHighlight: "精确到每一分净利。",
     heroSubtitle:
-      "专为跨境电商卖家、二手转卖（Reseller）、直播带货与 POD 按需印刷卖家打造：覆盖美区（$）与英区（£）2026 官方费率、目标利润反推定价、平台历史费率演变与跨平台同屏利润对比。",
+      "一站式模拟 2026 美区（$）与英区（£）抽佣、现金流桑基图、500 SKU 批量 CSV 选品、大促折扣沙盘与 8 年历史费率曲线，免登录零上传。",
     heroBtnPrimary: "选择平台计算器",
     heroBtnSecondary: "对比全部平台利润",
     heroIndexTitle: "2026 平台费率指数（美区）",
@@ -1334,11 +1334,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Cancelar",
 
     heroBadge:
-      "15 plataformas de EE. UU. y Reino Unido auditadas 2026 • 100% Gratis y Local",
-    heroTitleStart: "Conoce tu ganancia real",
-    heroTitleHighlight: "antes de publicar.",
+      "ESTUDIO DE RENTABILIDAD 2026 • 15 PLATAFORMAS US & UK • 100% LOCAL",
+    heroTitleStart: "Cada comisión del marketplace,",
+    heroTitleHighlight: "descifrada al centavo.",
     heroSubtitle:
-      "Calculadoras precisas de comisiones 2026 (USD $ y GBP £), precio inverso para ganancia objetivo, historial oficial de cambios de tarifas y comparador multiplataforma.",
+      "Simula comisiones 2026 (USD $ y GBP £), flujo Sankey, catálogos CSV de 500 SKUs, laboratorio de descuentos e historial de 8 años — sin registro.",
     heroBtnPrimary: "Elegir Calculadora",
     heroBtnSecondary: "Comparar Todas las Plataformas",
     heroIndexTitle: "Índice de Tarifas 2026 (EE. UU.)",
@@ -1779,11 +1779,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Abbrechen",
 
     heroBadge:
-      "15 US- & UK-Marktplätze für 2026 geprüft • 100% Kostenlos & Lokal",
-    heroTitleStart: "Kenne deinen echten Gewinn",
-    heroTitleHighlight: "vor dem Einstellen.",
+      "GEWINN-STUDIO 2026 • 15 US- & UK-MARKTPLÄTZE • 100% LOKAL",
+    heroTitleStart: "Jede Marktplatz-Gebühr,",
+    heroTitleHighlight: "auf den Cent entschlüsselt.",
     heroSubtitle:
-      "Präzise 2026 Gebührenrechner (USD $ & GBP £), Rückwärts-Preiskalkulation für Zielgewinne, historische Gebührenänderungen und Plattform-Gewinnvergleich.",
+      "Berechne 2026 US- ($) & UK- (£) Gebühren, Sankey-Cashflows, 500-SKU-CSV-Tabellen, Rabatt-Szenarien und 8-Jahres-Verläufe — ohne Anmeldung.",
     heroBtnPrimary: "Plattform-Rechner wählen",
     heroBtnSecondary: "Alle Plattformen vergleichen",
     heroIndexTitle: "Gebühren-Index 2026 (US)",
@@ -2224,11 +2224,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Annuler",
 
     heroBadge:
-      "15 plateformes US & UK vérifiées pour 2026 • 100% Gratuit & Local",
-    heroTitleStart: "Connaissez votre bénéfice réel",
-    heroTitleHighlight: "avant de publier.",
+      "STUDIO DE MARGE 2026 • 15 PLATEFORMES US & UK • 100% LOCAL",
+    heroTitleStart: "Chaque frais de marketplace,",
+    heroTitleHighlight: "décodé au centime près.",
     heroSubtitle:
-      "Calculateurs précis de frais vendeur 2026 (USD $ & GBP £), calcul de prix inversé, historique officiel des tarifs et comparateur de marge multi-plateformes.",
+      "Modélisez les commissions 2026 (USD $ & GBP £), flux Sankey, catalogues CSV de 500 SKUs, labo promos et 8 ans d'historique — sans inscription.",
     heroBtnPrimary: "Choisir un Calculateur",
     heroBtnSecondary: "Comparer les Plateformes",
     heroIndexTitle: "Indice de Frais 2026 (US)",

@@ -41,21 +41,17 @@ export function Header() {
             </span>
           </Link>
 
-          {/* Centered Utility Pill Navigation (Surbee-inspired) */}
+          {/* Editorial Flat Navigation Links */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-0.5 rounded-full px-1.5 py-1"
-            style={{
-              background: "var(--fill-2)",
-              border: "1px solid var(--border)",
-            }}
+            className="hidden lg:flex items-center gap-1"
           >
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center min-h-[34px] rounded-full px-3.5 text-[0.84375rem] font-medium transition-colors hover:bg-[var(--bg-cell)]"
-                style={{ color: "var(--label)" }}
+                className="inline-flex items-center min-h-[36px] rounded-[10px] px-3 text-[0.84375rem] font-medium transition-colors hover:bg-[var(--fill-2)]"
+                style={{ color: "var(--label-2)" }}
               >
                 {item.label}
               </Link>

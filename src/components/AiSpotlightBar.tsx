@@ -127,7 +127,7 @@ export function AiSpotlightBar() {
             key={idx}
             type="button"
             onClick={() => runQuery(ex)}
-            className="rounded-full px-3 py-1 text-left transition-colors hover:bg-[var(--fill)] cursor-pointer"
+            className="max-w-full rounded-[14px] sm:rounded-full px-3 py-1.5 sm:py-1 text-left leading-snug whitespace-normal break-words transition-colors hover:bg-[var(--fill)] cursor-pointer"
             style={{
               background: "var(--bg-2)",
               border: "1px solid var(--border)",

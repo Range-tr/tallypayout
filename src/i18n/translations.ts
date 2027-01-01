@@ -431,7 +431,7 @@ export interface TranslationDict {
 
 export const TRANSLATIONS: Record<Locale, TranslationDict> = {
   en: {
-    brandSubtitle: "2026 Seller Fee Matrix",
+    brandSubtitle: "2027 Seller Fee Matrix",
     navUsCalc: "US Calculators",
     navUkCalc: "UK (£)",
     navCompare: "Compare",
@@ -452,14 +452,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Cancel",
 
     heroBadge:
-      "2026 SELLER PROFIT STUDIO • 15 US & UK PLATFORMS • BROWSER-LOCAL",
+      "2027 SELLER PROFIT STUDIO • 15 US & UK PLATFORMS • BROWSER-LOCAL",
     heroTitleStart: "Every marketplace fee,",
     heroTitleHighlight: "decoded to the cent.",
     heroSubtitle:
-      "Model 2026 US ($) & UK (£) seller commissions, Sankey cashflows, 500-SKU CSV catalogs, promo discounts, and 8-year rate shifts — zero login, 100% private.",
+      "Model 2027 US ($) & UK (£) seller commissions, Sankey cashflows, 500-SKU CSV catalogs, promo discounts, and 8-year rate shifts — zero login, 100% private.",
     heroBtnPrimary: "Pick a Platform Calculator",
     heroBtnSecondary: "Compare All Platforms",
-    heroIndexTitle: "2026 Fee Index (US)",
+    heroIndexTitle: "2027 Fee Index (US)",
     indexHikeLabel: "hike",
     indexCutLabel: "cut",
     indexSteadyLabel: "Steady",
@@ -468,13 +468,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Enter your item cost and target profit or margin — we solve the exact listing price even across piecewise fee cliffs.",
     pillar2Title: "Hidden Fees & History",
     pillar2Desc:
-      "Models sales tax impact, Etsy UK 0.48% Regulatory Fee, Offsite Ads (12%/15%), Depop 12% Boosted, and tracks 2022–2026 fee hikes.",
+      "Models sales tax impact, Etsy UK 0.48% Regulatory Fee, Offsite Ads (12%/15%), Depop 12% Boosted, and tracks 2022–2027 fee hikes.",
     pillar3Title: "Private & Instant",
     pillar3Desc:
       "Every calculation runs 100% locally inside your browser. Zero accounts, zero paywalls, and no cost data sent to any server.",
     usSectionTitle: "US Marketplace Fee Calculators ($)",
     usSectionDesc:
-      "10 major US platforms (incl. Amazon FBA & StockX) with granular ad toggles, live Money Flow Sankey, reverse pricing, and 2026 rate tables.",
+      "10 major US platforms (incl. Amazon FBA & StockX) with granular ad toggles, live Money Flow Sankey, reverse pricing, and 2027 rate tables.",
     ukSectionTitle: "UK Marketplace Fee Calculators (£)",
     ukSectionDesc:
       "5 dedicated UK schedules including TikTok Shop UK 9%, Etsy UK 0.48% Regulatory Fee, Vinted UK £0, Depop UK, and eBay UK 0% Private Seller.",
@@ -489,11 +489,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Pre-configured calculators for Printful, Printify, digital downloads, trading cards, and creator affiliate campaigns.",
     comparisonsTitle: "Head-to-Head Marketplace Fee Comparisons",
     comparisonsDesc:
-      "Side-by-side 2026 fee tables and interactive calculators for the most cross-listed platform pairs.",
-    historyBannerBadge: "2018 – 2026 Interactive Stock-Style Curves",
-    historyBannerTitle: "2022–2026 Marketplace Fee Change Tracker",
+      "Side-by-side 2027 fee tables and interactive calculators for the most cross-listed platform pairs.",
+    historyBannerBadge: "2018 – 2027 Interactive Stock-Style Curves",
+    historyBannerTitle: "2022–2027 Marketplace Fee Change Tracker",
     historyBannerDesc:
-      "See how TikTok Shop, Etsy, eBay, Depop, Mercari, and Poshmark changed their seller fees over time — from 0% fee experiments to 2026 hikes.",
+      "See how TikTok Shop, Etsy, eBay, Depop, Mercari, and Poshmark changed their seller fees over time — from 0% fee experiments to 2027 hikes.",
     historyBannerCta: "Explore Full Fee History",
 
     tabForward: "Fee & Profit Calculator",
@@ -540,8 +540,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breakEvenRoasLabel: "Break-Even ROAS",
     perMonthUnit: "/mo",
     impactComparedTo: "Compared to",
-    impactFeesVerbExtra: "2026 fees cost an extra",
-    impactFeesVerbSave: "2026 fees save",
+    impactFeesVerbExtra: "2027 fees cost an extra",
+    impactFeesVerbSave: "2027 fees save",
     impactPerOrder: "/order",
     impactOrAnnual: "— or",
     impactPerYearAt100: "/year at 100 sales/mo.",
@@ -569,7 +569,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0.6%)",
     addonShopifyIntl: "International Card (+1.0%)",
     addonShopifyThirdParty: "3rd-Party Payment Provider",
-    addonAmazonFbaTier: "2026 FBA Fulfillment Tier",
+    addonAmazonFbaTier: "2027 FBA Fulfillment Tier",
     addonAmazonPeak: "Fuel & Holiday Peak Surcharge (+3.5% + $0.35)",
     addonAmazonPpc: "Amazon PPC Ad Spend (TACoS)",
     addonStockxShip: "US Inbound Seller Shipping ($5.00)",
@@ -592,8 +592,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusRisky: "Tight margin — optimize price or bundle first",
     doctorStatusLoss: "Negative profit — raise price or cut costs",
     exportReportPng: "Export Card PNG",
-    reportCardSubtitle: "2026 Profit Snapshot",
-    reportCardWatermark: "Calculated 100% locally · 2026 Audited Fee Schedules",
+    reportCardSubtitle: "2027 Profit Snapshot",
+    reportCardWatermark: "Calculated 100% locally · 2027 Audited Fee Schedules",
     doctorCliffStockx: "Under $55.56 triggers StockX's $5.00 minimum fee floor — consider eBay or Depop.",
     doctorCliffPrefix: "Fee cliff detected! Pricing at",
     doctorApplyBtn: "Apply",
@@ -640,7 +640,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     labVsSinglePack: "profit vs. 1-pack",
 
     aiSpotlightTitle: "One-Sentence Profit Copilot",
-    aiSpotlightBadge: "Natural language → Exact 2026 math",
+    aiSpotlightBadge: "Natural language → Exact 2027 math",
     aiSpotlightPlaceholder:
       "e.g. $9 mug sold for $34.99 free shipping $5.50 label, Etsy vs TikTok 15% affiliate vs Amazon FBA",
     aiSpotlightBtn: "Compare Now",
@@ -658,7 +658,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     embedTogglePrefix: "Embed this",
     embedToggleSuffix: "Calculator on your blog or newsletter (Free)",
     embedDescription:
-      "Writing a seller guide on WordPress, Substack, Ghost, or Notion? Copy the responsive embed code below to offer a live 2026 calculator directly inside your article — always kept up to date.",
+      "Writing a seller guide on WordPress, Substack, Ghost, or Notion? Copy the responsive embed code below to offer a live 2027 calculator directly inside your article — always kept up to date.",
     embedCopyCode: "Copy Embed Code",
     embedCodeCopied: "Embed Code Copied!",
     embedPreviewWidget: "Preview Widget",
@@ -666,7 +666,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkPageBadge: "CSV Import & Excel Export • Auto-Saved Locally",
     bulkPageTitle: "Bulk SKU Profit & Pricing Workbench",
     bulkPageSubtitle:
-      "Drop in your product catalog CSV or edit rows inline to calculate 2026 platform fees, reverse target-margin retail prices, Break-Even ROAS, and monthly portfolio profit across up to 500 SKUs at once.",
+      "Drop in your product catalog CSV or edit rows inline to calculate 2027 platform fees, reverse target-margin retail prices, Break-Even ROAS, and monthly portfolio profit across up to 500 SKUs at once.",
     bulkTargetMarketplace: "Target Marketplace",
     bulkUsGroup: "United States (USD $)",
     bulkUkGroup: "United Kingdom (GBP £)",
@@ -709,7 +709,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Reset to 5 sample SKUs.",
     bulkNewProductPrefix: "New Product",
 
-    comparePageBadge: "15-Platform US & UK Profit Matrix • 2026 Rates",
+    comparePageBadge: "15-Platform US & UK Profit Matrix • 2027 Rates",
     comparePageTitle: "Multi-Platform Seller Fee & Profit Comparison",
     comparePageSubtitle:
       "Wondering where a product makes the highest net profit? Enter your economics once to rank US ($) or UK (£) marketplaces side-by-side.",
@@ -719,7 +719,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareSideBySideCta: "Compare Side-by-Side",
     compareInputTitle: "Enter Your Product Economics Once",
     compareInputSubtitle:
-      "Compare 2026 baseline organic fees across marketplaces instantly.",
+      "Compare 2027 baseline organic fees across marketplaces instantly.",
     salePriceShort: "Sale Price",
     itemCostShort: "Item Cost",
     buyerShipShort: "Buyer Ship",
@@ -739,7 +739,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareFooterBaseline: "Baseline organic rates shown.",
     compareFooterEngine: "Local Engine",
 
-    pairVerdictPrefix: "2026 Fee Verdict:",
+    pairVerdictPrefix: "2027 Fee Verdict:",
     pairFeesSuffix: "Fees",
     pairFullCalculator: "Full Calculator",
     pairFeeOnTax: "Fee on buyer sales tax:",
@@ -755,7 +755,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcReferenceLabel: "Reference:",
     calcCompareOtherBtn: "Compare vs. Other Platforms",
     calcTableFeeType: "Fee Type",
-    calcTableRate: "2026 Rate",
+    calcTableRate: "2027 Rate",
     calcTableAppliesTo: "Applies To",
     calcTableDetails: "Key Details",
     calcFormulaHeadingPrefix: "Step-by-Step",
@@ -767,16 +767,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcExamplePrice: "Price",
     calcExampleShip: "Buyer Ship",
     calcExampleCogs: "COGS",
-    calcFaqHeadingSuffix: "Seller Fee FAQs (2026)",
+    calcFaqHeadingSuffix: "Seller Fee FAQs (2027)",
     calcRelatedComparePrefix: "Compare",
     calcRelatedCompareSuffix: "Against Other Marketplaces",
-    calcExploreOthersTitle: "Explore Other 2026 Fee Calculators",
+    calcExploreOthersTitle: "Explore Other 2027 Fee Calculators",
 
-    historyPageBadge: "2018 – 2026 Audited Fee Index",
+    historyPageBadge: "2018 – 2027 Audited Fee Index",
     historyPageTitle: "Marketplace Seller Fee Change Tracker",
     historyPageSubtitle:
-      "Explore interactive step-trend curves and audited policy milestones from 2018 through 2026 — watch TikTok Shop jump to 6% (US) and 9% (UK), Mercari’s 0% → 10% reversal, Depop’s 10% fee elimination, and eBay’s step-by-step climb to 13.6%.",
-    historySectionTitle: "Historical Fee Changes (2018–2026)",
+      "Explore interactive step-trend curves and audited policy milestones from 2018 through 2027 — watch TikTok Shop jump to 6% (US) and 9% (UK), Mercari’s 0% → 10% reversal, Depop’s 10% fee elimination, and eBay’s step-by-step climb to 13.6%.",
+    historySectionTitle: "Historical Fee Changes (2018–2027)",
     historySectionSubtitle:
       "Verified timeline of official commission hikes, fee cuts, and policy shifts.",
     historyViewAll: "View All-Platform Fee Tracker",
@@ -797,7 +797,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     chartVsLabel: "vs",
     chartPeriodLow: "Period Low",
     chartPeriodHigh: "Period High",
-    chartCurrentRate: "2026 Current",
+    chartCurrentRate: "2027 Current",
     chartOpenCalcPrefix: "Open",
     chartOpenCalcSuffix: "Calculator",
 
@@ -808,7 +808,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkMatrix: "15-Platform Profit Matrix",
     footerLinkBulk: "Bulk SKU CSV Workbench",
     footerLinkProfitLab: "Discount & Bundle Profit Lab",
-    footerLinkHistory: "2022–2026 Fee Change Tracker",
+    footerLinkHistory: "2022–2027 Fee Change Tracker",
     footerColCompliance: "Compliance & Info",
     footerLinkAbout: "About & Methodology",
     footerLinkDisclaimer: "Disclaimer & FTC Disclosure",
@@ -817,7 +817,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkContact: "Contact & Fee Updates",
     footerDisclaimerHeading: "Independent Third-Party Disclaimer",
     footerAuditedPrefix: "Fee schedules audited:",
-    footerAuditedDate: "December 2026",
+    footerAuditedDate: "January 2027",
     footerTrademarksNote:
       "All third-party trademarks belong to their respective owners and are used strictly for descriptive reference.",
 
@@ -827,7 +827,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "is an independent, browser-based financial calculator suite designed to help resellers, handmade creators, livestream sellers, print-on-demand shops, and DTC brands understand their true net profit before listing a product.",
     aboutWhyTitle: "Why We Built This Tool",
     aboutWhyBody:
-      "Many marketplace fee calculators online rely on outdated fee rates, ignore sales tax impact on payment processing, or omit optional marketing deductions like Etsy Offsite Ads, Depop Boosted Listings, and TikTok Shop creator affiliate commissions. We built this suite to give sellers transparent, formula-backed numbers — including Reverse Pricing, Bulk CSV pricing, and 2018–2026 fee change timelines — without paywalls or sign-up gates.",
+      "Many marketplace fee calculators online rely on outdated fee rates, ignore sales tax impact on payment processing, or omit optional marketing deductions like Etsy Offsite Ads, Depop Boosted Listings, and TikTok Shop creator affiliate commissions. We built this suite to give sellers transparent, formula-backed numbers — including Reverse Pricing, Bulk CSV pricing, and 2018–2027 fee change timelines — without paywalls or sign-up gates.",
     aboutMethodTitle: "Our Calculation & Audit Methodology",
     aboutMethod1Title: "Public Official Schedules:",
     aboutMethod1Body:
@@ -863,18 +863,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundBadge: "404 • Page Not Found",
     notFoundTitle: "We couldn't find that calculator page.",
     notFoundDesc:
-      "The link may have moved, or the URL may have a typo. Jump straight back to our 2026 seller fee calculators or the 12-platform profit matrix.",
+      "The link may have moved, or the URL may have a typo. Jump straight back to our 2027 seller fee calculators or the 12-platform profit matrix.",
     notFoundBackHome: "Back to Home",
-    notFoundPopularTitle: "Popular 2026 Calculators",
+    notFoundPopularTitle: "Popular 2027 Calculators",
 
     hubSeoTitle:
-      "TallyPayout — 2026 US & UK E-Commerce Seller Fee & Profit Calculators",
+      "TallyPayout — 2027 US & UK E-Commerce Seller Fee & Profit Calculators",
     hubSeoDescription:
-      "Calculate exact 2026 US & UK marketplace fees, reverse-pricing targets, historical fee changes, and cross-platform profit for TikTok Shop, Etsy, Whatnot, Depop, eBay, Poshmark, Mercari, and Shopify.",
+      "Calculate exact 2027 US & UK marketplace fees, reverse-pricing targets, historical fee changes, and cross-platform profit for TikTok Shop, Etsy, Whatnot, Depop, eBay, Poshmark, Mercari, and Shopify.",
   },
 
   zh: {
-    brandSubtitle: "2026 跨境电商费率矩阵",
+    brandSubtitle: "2027 跨境电商费率矩阵",
     navUsCalc: "美国站计算器",
     navUkCalc: "英国站 (£)",
     navCompare: "多平台对比",
@@ -894,14 +894,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     noLabel: "不计入",
     cancelLabel: "取消",
 
-    heroBadge: "2026 跨境利润与费率工作台 • 15 大美英平台 • 纯本地免费运行",
+    heroBadge: "2027 跨境利润与费率工作台 • 15 大美英平台 • 纯本地免费运行",
     heroTitleStart: "15 大美英电商费率，",
     heroTitleHighlight: "精确到每一分净利。",
     heroSubtitle:
-      "一站式模拟 2026 美区（$）与英区（£）抽佣、现金流桑基图、500 SKU 批量 CSV 选品、大促折扣沙盘与 8 年历史费率曲线，免登录零上传。",
+      "一站式模拟 2027 美区（$）与英区（£）抽佣、现金流桑基图、500 SKU 批量 CSV 选品、大促折扣沙盘与 8 年历史费率曲线，免登录零上传。",
     heroBtnPrimary: "选择平台计算器",
     heroBtnSecondary: "对比全部平台利润",
-    heroIndexTitle: "2026 平台费率指数（美区）",
+    heroIndexTitle: "2027 平台费率指数（美区）",
     indexHikeLabel: "上调",
     indexCutLabel: "下调",
     indexSteadyLabel: "保持稳定",
@@ -910,13 +910,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "输入采购成本、运费和目标净赚金额/利润率，自动精准反推出应该标价多少（自动处理分段费率断点）。",
     pillar2Title: "隐藏成本 + 历史费率追踪",
     pillar2Desc:
-      "精准计入消费税对通道费的影响、Etsy 英国 0.48% 监管费、站外广告、达人佣金，并完整收录 2022–2026 平台涨跌费史。",
+      "精准计入消费税对通道费的影响、Etsy 英国 0.48% 监管费、站外广告、达人佣金，并完整收录 2022–2027 平台涨跌费史。",
     pillar3Title: "100% 浏览器本地隐私",
     pillar3Desc:
       "所有计算完全在您的浏览器本地执行，无需注册登录，绝不收集或上传您的进货成本与定价数据。",
     usSectionTitle: "美国站平台费率计算器（USD $）",
     usSectionDesc:
-      "覆盖 10 大美国热门平台（含 Amazon FBA 与 StockX），支持资金流向桑基图、利润体检分、广告开关与 2026 最新费率表。",
+      "覆盖 10 大美国热门平台（含 Amazon FBA 与 StockX），支持资金流向桑基图、利润体检分、广告开关与 2027 最新费率表。",
     ukSectionTitle: "英国站平台费率计算器（GBP £）",
     ukSectionDesc:
       "覆盖 5 大英国平台：含 Vinted UK £0 佣金、TikTok Shop 英区 9%、Etsy 英区 0.48% 监管费、Depop 英区与 eBay 英区个人 0%。",
@@ -931,9 +931,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "预填 Printful、Printify、Etsy 数字模板、球星卡直播与 TikTok 达人带货常用成本参数。",
     comparisonsTitle: "热门平台两两费率对比",
     comparisonsDesc:
-      "针对多平台铺货卖家，直观对比两个平台 2026 费率结构与真实到手差价。",
-    historyBannerBadge: "2018 – 2026 股市级交互费率走势曲线",
-    historyBannerTitle: "2022–2026 欧美电商平台历史费率变更档案",
+      "针对多平台铺货卖家，直观对比两个平台 2027 费率结构与真实到手差价。",
+    historyBannerBadge: "2018 – 2027 股市级交互费率走势曲线",
+    historyBannerTitle: "2022–2027 欧美电商平台历史费率变更档案",
     historyBannerDesc:
       "完整记录 TikTok Shop 从 2% 涨到 6%/9%、Etsy 英国监管费涨至 0.48%、Depop 取消 10% 佣金、Mercari 与 Poshmark 费率反转等关键历史节点。",
     historyBannerCta: "查看完整历史费率变更",
@@ -982,8 +982,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breakEvenRoasLabel: "盈亏平衡 ROAS",
     perMonthUnit: "/月",
     impactComparedTo: "对比",
-    impactFeesVerbExtra: "2026 费率每单多扣",
-    impactFeesVerbSave: "2026 费率每单省下",
+    impactFeesVerbExtra: "2027 费率每单多扣",
+    impactFeesVerbSave: "2027 费率每单省下",
     impactPerOrder: "/单",
     impactOrAnnual: "—— 按月出 100 单算，每年相差",
     impactPerYearAt100: "/年。",
@@ -1011,7 +1011,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "高端卡 / Amex (+0.6%)",
     addonShopifyIntl: "国际跨境卡 (+1.0%)",
     addonShopifyThirdParty: "使用第三方收款网关",
-    addonAmazonFbaTier: "2026 FBA 尺寸重量配送档位",
+    addonAmazonFbaTier: "2027 FBA 尺寸重量配送档位",
     addonAmazonPeak: "燃油物流与旺季附加费 (+3.5% + $0.35)",
     addonAmazonPpc: "亚马逊站内 PPC 广告占比 (TACoS)",
     addonStockxShip: "发往 StockX 卖家头程运费 ($5.00)",
@@ -1034,8 +1034,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusRisky: "毛利偏薄 —— 建议先提价或做 2 件装组合",
     doctorStatusLoss: "当前处于亏损 —— 请提高售价或压缩成本",
     exportReportPng: "导出利润海报 PNG",
-    reportCardSubtitle: "2026 选品利润简报",
-    reportCardWatermark: "100% 本地浏览器测算 · 2026 官方费率核实",
+    reportCardSubtitle: "2027 选品利润简报",
+    reportCardWatermark: "100% 本地浏览器测算 · 2027 官方费率核实",
     doctorCliffStockx: "售价低于 $55.56 会触发 StockX $5 最低收费门槛，建议改挂 eBay 或 Depop。",
     doctorCliffPrefix: "触发费率悬崖！改标价为",
     doctorApplyBtn: "一键应用",
@@ -1056,7 +1056,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "一眼看清每个价位段哪个平台综合扣费最低、在哪里会触发 $15 断点或 $1,500 封顶。",
     heatmapBestLegend: "当前价位最低扣费",
     heatmapWorstLegend: "当前价位最高扣费",
-    heatmapFootnote: "展示各平台 2026 基础自然流量费率（不含可选广告）。",
+    heatmapFootnote: "展示各平台 2027 基础自然流量费率（不含可选广告）。",
 
     labPageBadge: "折扣陷阱曲线与套装利润倍增器 • 15 大平台",
     labPageTitle: "大促折扣、组合套装与广告沙盘实验室",
@@ -1082,7 +1082,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     labVsSinglePack: "净利较单件提升",
 
     aiSpotlightTitle: "一句话智能算账 & 跨平台选品推荐",
-    aiSpotlightBadge: "自然语言识别 → 2026 精确引擎秒算",
+    aiSpotlightBadge: "自然语言识别 → 2027 精确引擎秒算",
     aiSpotlightPlaceholder:
       "例如：拿货 $9 的陶瓷杯，卖 $34.99 包邮，运费 $5.5，挂 Etsy 还是 TikTok 15% 达人划算？",
     aiSpotlightBtn: "立即比价",
@@ -1100,7 +1100,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     embedTogglePrefix: "免费将此",
     embedToggleSuffix: "计算器嵌入你的博客、公众号文章或独立站",
     embedDescription:
-      "正在用 WordPress、Substack、Ghost 或 Notion 撰写跨境选品/运营攻略？复制下方响应式代码，即可把实时同步 2026 最新费率的计算器直接嵌入文章中。",
+      "正在用 WordPress、Substack、Ghost 或 Notion 撰写跨境选品/运营攻略？复制下方响应式代码，即可把实时同步 2027 最新费率的计算器直接嵌入文章中。",
     embedCopyCode: "复制嵌入代码",
     embedCodeCopied: "已复制嵌入代码！",
     embedPreviewWidget: "预览嵌入组件",
@@ -1108,7 +1108,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkPageBadge: "CSV 导入与 Excel 导出 • 浏览器本地自动保存",
     bulkPageTitle: "批量 SKU 选品与定价利润工作台",
     bulkPageSubtitle:
-      "拖入你的选品 CSV 表格或直接在线编辑，一次核算最多 500 个 SKU 的 2026 平台手续费、目标净利率反推定价、广告盈亏平衡 ROAS 与整店月度净利润。",
+      "拖入你的选品 CSV 表格或直接在线编辑，一次核算最多 500 个 SKU 的 2027 平台手续费、目标净利率反推定价、广告盈亏平衡 ROAS 与整店月度净利润。",
     bulkTargetMarketplace: "目标销售平台",
     bulkUsGroup: "美国站 (USD $)",
     bulkUkGroup: "英国站 (GBP £)",
@@ -1151,7 +1151,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "已恢复为 5 条默认示例 SKU。",
     bulkNewProductPrefix: "新商品",
 
-    comparePageBadge: "15 大美/英跨境平台利润矩阵 • 2026 最新费率",
+    comparePageBadge: "15 大美/英跨境平台利润矩阵 • 2027 最新费率",
     comparePageTitle: "多平台卖家费率与净利润同屏对比",
     comparePageSubtitle:
       "拿不准同一款货挂哪个平台赚得最多？只需输入一次成本、售价与运费，即可一键横排对比美区（$）或英区（£）全部平台真实到手利润。",
@@ -1161,7 +1161,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareSideBySideCta: "查看详细对比",
     compareInputTitle: "输入一次商品成本与售价",
     compareInputSubtitle:
-      "立即横排对比各平台 2026 基础自然流量费率与真实到手净利润。",
+      "立即横排对比各平台 2027 基础自然流量费率与真实到手净利润。",
     salePriceShort: "售价",
     itemCostShort: "采购成本",
     buyerShipShort: "买家运费",
@@ -1181,7 +1181,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareFooterBaseline: "当前展示各平台基础自然流量标准费率。",
     compareFooterEngine: "本地离线引擎",
 
-    pairVerdictPrefix: "2026 费率核心结论：",
+    pairVerdictPrefix: "2027 费率核心结论：",
     pairFeesSuffix: "费率表",
     pairFullCalculator: "打开完整计算器",
     pairFeeOnTax: "消费税是否计入扣费基数：",
@@ -1192,11 +1192,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairBottomCtaBtn: "打开完整对比矩阵",
 
     calcScheduleSuffix: "官方费率",
-    calcOfficialTitleSuffix: "2026 官方费率明细表",
+    calcOfficialTitleSuffix: "2027 官方费率明细表",
     calcReferenceLabel: "数据来源：",
     calcCompareOtherBtn: "与其他平台横向对比",
     calcTableFeeType: "费用项目",
-    calcTableRate: "2026 费率",
+    calcTableRate: "2027 费率",
     calcTableAppliesTo: "计费基数",
     calcTableDetails: "规则说明",
     calcFormulaHeadingPrefix: "拆解",
@@ -1208,16 +1208,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcExamplePrice: "售价",
     calcExampleShip: "买家运费",
     calcExampleCogs: "进货成本",
-    calcFaqHeadingSuffix: "卖家常见问题 FAQ (2026)",
+    calcFaqHeadingSuffix: "卖家常见问题 FAQ (2027)",
     calcRelatedComparePrefix: "跨平台对比：",
     calcRelatedCompareSuffix: "与其他平台费率 PK",
-    calcExploreOthersTitle: "探索其他 2026 平台计算器",
+    calcExploreOthersTitle: "探索其他 2027 平台计算器",
 
-    historyPageBadge: "2018 – 2026 核实费率演变指数",
+    historyPageBadge: "2018 – 2027 核实费率演变指数",
     historyPageTitle: "欧美电商平台历史费率变更追踪",
     historyPageSubtitle:
-      "像看股市 K 线一样直观浏览 2018 至 2026 各大平台抽佣演变——包括 TikTok Shop 涨至 6%（美）/ 9%（英）、Mercari 从 0% 反转回 10%、Depop 取消 10% 佣金与 eBay 阶梯涨价至 13.6%。",
-    historySectionTitle: "平台历史费率变更记录（2018–2026）",
+      "像看股市 K 线一样直观浏览 2018 至 2027 各大平台抽佣演变——包括 TikTok Shop 涨至 6%（美）/ 9%（英）、Mercari 从 0% 反转回 10%、Depop 取消 10% 佣金与 eBay 阶梯涨价至 13.6%。",
+    historySectionTitle: "平台历史费率变更记录（2018–2027）",
     historySectionSubtitle:
       "核实整理该平台历次官方涨价、降费与收费模式调整节点。",
     historyViewAll: "查看全平台费率变更史",
@@ -1238,7 +1238,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     chartVsLabel: "对比",
     chartPeriodLow: "历史最低",
     chartPeriodHigh: "历史最高",
-    chartCurrentRate: "2026 当前",
+    chartCurrentRate: "2027 当前",
     chartOpenCalcPrefix: "打开",
     chartOpenCalcSuffix: "计算器",
 
@@ -1249,7 +1249,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkMatrix: "15 平台净利润对比矩阵",
     footerLinkBulk: "批量 SKU 选品工作台 (CSV)",
     footerLinkProfitLab: "折扣与套装利润沙盘",
-    footerLinkHistory: "2022–2026 历史费率追踪",
+    footerLinkHistory: "2022–2027 历史费率追踪",
     footerColCompliance: "方法论与合规信息",
     footerLinkAbout: "关于本站与核算方法",
     footerLinkDisclaimer: "免责声明与独立性说明",
@@ -1258,7 +1258,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkContact: "联系我们与反馈费率更新",
     footerDisclaimerHeading: "独立第三方工具免责声明",
     footerAuditedPrefix: "费率核对日期：",
-    footerAuditedDate: "2026年12月",
+    footerAuditedDate: "2027年1月",
     footerTrademarksNote:
       "所有第三方平台商标均归各自权利人所有，本站仅作指示性说明使用。",
 
@@ -1268,7 +1268,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "是一个独立的纯浏览器端跨境电商财务核算工具矩阵，帮助跨境卖家、二手转卖商、手作商家、直播带货与 POD 按需印刷卖家在上架前算清每一单真实净利润。",
     aboutWhyTitle: "为什么打造这个工具",
     aboutWhyBody:
-      "网上许多旧版计算器费率滞后、忽略买家消费税对收款通道费的影响，也常漏掉 Etsy 站外广告、Depop 推广费和 TikTok 达人佣金。我们希望提供完全透明、公式可查、无需注册付费的免费工具——集反推定价、批量 CSV 选品与 2018–2026 历史费率于一体。",
+      "网上许多旧版计算器费率滞后、忽略买家消费税对收款通道费的影响，也常漏掉 Etsy 站外广告、Depop 推广费和 TikTok 达人佣金。我们希望提供完全透明、公式可查、无需注册付费的免费工具——集反推定价、批量 CSV 选品与 2018–2027 历史费率于一体。",
     aboutMethodTitle: "我们的费率核对与计算方法论",
     aboutMethod1Title: "基于官方公开费率表：",
     aboutMethod1Body:
@@ -1305,15 +1305,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundDesc:
       "该链接可能已迁移或网址有误。您可以直接返回首页，或打开 12 平台净利润对比矩阵。",
     notFoundBackHome: "返回首页",
-    notFoundPopularTitle: "热门 2026 平台计算器",
+    notFoundPopularTitle: "热门 2027 平台计算器",
 
-    hubSeoTitle: "TallyPayout — 2026 欧美电商卖家费率与利润计算器（中文版）",
+    hubSeoTitle: "TallyPayout — 2027 欧美电商卖家费率与利润计算器（中文版）",
     hubSeoDescription:
-      "免费 2026 TikTok Shop 美区/英区、Etsy、eBay、Whatnot、Depop、Poshmark、Mercari、Shopify 手续费与净利润计算器。支持目标利润反推定价、历史费率追踪与跨平台利润对比。",
+      "免费 2027 TikTok Shop 美区/英区、Etsy、eBay、Whatnot、Depop、Poshmark、Mercari、Shopify 手续费与净利润计算器。支持目标利润反推定价、历史费率追踪与跨平台利润对比。",
   },
 
   es: {
-    brandSubtitle: "Matriz de Comisiones 2026",
+    brandSubtitle: "Matriz de Comisiones 2027",
     navUsCalc: "EE. UU. ($)",
     navUkCalc: "Reino Unido (£)",
     navCompare: "Comparar",
@@ -1334,14 +1334,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Cancelar",
 
     heroBadge:
-      "ESTUDIO DE RENTABILIDAD 2026 • 15 PLATAFORMAS US & UK • 100% LOCAL",
+      "ESTUDIO DE RENTABILIDAD 2027 • 15 PLATAFORMAS US & UK • 100% LOCAL",
     heroTitleStart: "Cada comisión del marketplace,",
     heroTitleHighlight: "descifrada al centavo.",
     heroSubtitle:
-      "Simula comisiones 2026 (USD $ y GBP £), flujo Sankey, catálogos CSV de 500 SKUs, laboratorio de descuentos e historial de 8 años — sin registro.",
+      "Simula comisiones 2027 (USD $ y GBP £), flujo Sankey, catálogos CSV de 500 SKUs, laboratorio de descuentos e historial de 8 años — sin registro.",
     heroBtnPrimary: "Elegir Calculadora",
     heroBtnSecondary: "Comparar Todas las Plataformas",
-    heroIndexTitle: "Índice de Tarifas 2026 (EE. UU.)",
+    heroIndexTitle: "Índice de Tarifas 2027 (EE. UU.)",
     indexHikeLabel: "subida",
     indexCutLabel: "bajada",
     indexSteadyLabel: "Estable",
@@ -1350,13 +1350,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Ingresa tu costo y ganancia o margen objetivo: calculamos el precio exacto de venta incluso con tramos escalonados.",
     pillar2Title: "Costos Ocultos e Historial",
     pillar2Desc:
-      "Incluye impuestos en comisiones, Etsy Offsite Ads (12%/15%), Depop Boost 12%, afiliados de TikTok y el historial 2022–2026.",
+      "Incluye impuestos en comisiones, Etsy Offsite Ads (12%/15%), Depop Boost 12%, afiliados de TikTok y el historial 2022–2027.",
     pillar3Title: "100% Privado y Local",
     pillar3Desc:
       "Todos los cálculos se ejecutan en tu navegador. Sin cuentas, sin muros de pago y sin enviar tus costos a ningún servidor.",
     usSectionTitle: "Calculadoras de Comisiones EE. UU. ($)",
     usSectionDesc:
-      "8 plataformas principales de EE. UU. con ajustes de anuncios, precio inverso, historial de tarifas y tablas 2026.",
+      "8 plataformas principales de EE. UU. con ajustes de anuncios, precio inverso, historial de tarifas y tablas 2027.",
     ukSectionTitle: "Calculadoras de Comisiones Reino Unido (£)",
     ukSectionDesc:
       "Tarifas oficiales del Reino Unido: TikTok Shop UK 9%, Etsy UK (tasa regulatoria 0.48%), Depop UK y eBay UK 0% particulares.",
@@ -1371,9 +1371,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Preconfigurados para Printful, Printify, productos digitales, cartas coleccionables y afiliados de TikTok Shop.",
     comparisonsTitle: "Comparaciones Directas Entre Plataformas",
     comparisonsDesc:
-      "Tablas 2026 y calculadoras lado a lado para las plataformas más usadas en cross-listing.",
-    historyBannerBadge: "Curvas Interactivas 2018 – 2026",
-    historyBannerTitle: "Historial de Cambios de Tarifas (2022–2026)",
+      "Tablas 2027 y calculadoras lado a lado para las plataformas más usadas en cross-listing.",
+    historyBannerBadge: "Curvas Interactivas 2018 – 2027",
+    historyBannerTitle: "Historial de Cambios de Tarifas (2022–2027)",
     historyBannerDesc:
       "Consulta cómo TikTok Shop, Etsy, eBay, Depop, Mercari y Poshmark han subido, bajado o revertido sus comisiones.",
     historyBannerCta: "Ver Historial Completo",
@@ -1422,8 +1422,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breakEvenRoasLabel: "ROAS de Equilibrio",
     perMonthUnit: "/mes",
     impactComparedTo: "Frente a",
-    impactFeesVerbExtra: "las tarifas 2026 cuestan extra",
-    impactFeesVerbSave: "las tarifas 2026 ahorran",
+    impactFeesVerbExtra: "las tarifas 2027 cuestan extra",
+    impactFeesVerbSave: "las tarifas 2027 ahorran",
     impactPerOrder: "/pedido",
     impactOrAnnual: "— o",
     impactPerYearAt100: "/año con 100 ventas/mes.",
@@ -1452,7 +1452,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0.6%)",
     addonShopifyIntl: "Tarjeta Internacional (+1.0%)",
     addonShopifyThirdParty: "Pasarela de Pago Externa",
-    addonAmazonFbaTier: "Nivel Logístico FBA 2026",
+    addonAmazonFbaTier: "Nivel Logístico FBA 2027",
     addonAmazonPeak: "Recargo Combustible y Temporada Alta (+3.5% + $0.35)",
     addonAmazonPpc: "Gasto Amazon PPC (TACoS)",
     addonStockxShip: "Envío Estándar del Vendedor ($5.00)",
@@ -1475,8 +1475,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusRisky: "Margen ajustado — sube precio o crea packs",
     doctorStatusLoss: "Sin rentabilidad — ajusta precio o costos",
     exportReportPng: "Exportar Tarjeta PNG",
-    reportCardSubtitle: "Resumen de Ganancia 2026",
-    reportCardWatermark: "Calculado 100% localmente · Tarifas 2026 verificadas",
+    reportCardSubtitle: "Resumen de Ganancia 2027",
+    reportCardWatermark: "Calculado 100% localmente · Tarifas 2027 verificadas",
     doctorCliffStockx: "Por debajo de $55.56 aplica la tarifa mínima de $5 en StockX — prueba eBay o Depop.",
     doctorCliffPrefix: "¡Salto de tarifa detectado! Publicar a",
     doctorApplyBtn: "Aplicar",
@@ -1491,7 +1491,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     aiTipBundle: "Pack de 2 Unidades",
     aiTipChannel: "Estrategia del Canal",
 
-    heatmapBadge: "Atlas de Tarifas 2026",
+    heatmapBadge: "Atlas de Tarifas 2027",
     heatmapTitle: "Matriz Ganadora por Rango de Precio ($12 → $2,000)",
     heatmapSubtitle:
       "Descubre qué plataforma cobra menos comisión efectiva en cada tramo de precio.",
@@ -1523,7 +1523,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     labVsSinglePack: "beneficio vs. 1 ud.",
 
     aiSpotlightTitle: "Copiloto de Ganancias en Una Frase",
-    aiSpotlightBadge: "Lenguaje natural → Cálculo exacto 2026",
+    aiSpotlightBadge: "Lenguaje natural → Cálculo exacto 2027",
     aiSpotlightPlaceholder:
       "ej. Taza costo $9 vendida a $34.99 envío gratis $5.50, Etsy vs TikTok 15% afiliado",
     aiSpotlightBtn: "Comparar",
@@ -1541,7 +1541,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     embedTogglePrefix: "Inserta esta calculadora de",
     embedToggleSuffix: "en tu blog o boletín (Gratis)",
     embedDescription:
-      "¿Escribes una guía en WordPress, Substack, Ghost o Notion? Copia el código adaptable inferior para incrustar esta calculadora 2026 actualizada automáticamente.",
+      "¿Escribes una guía en WordPress, Substack, Ghost o Notion? Copia el código adaptable inferior para incrustar esta calculadora 2027 actualizada automáticamente.",
     embedCopyCode: "Copiar Código",
     embedCodeCopied: "¡Código Copiado!",
     embedPreviewWidget: "Vista Previa",
@@ -1549,7 +1549,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkPageBadge: "Importar CSV y Exportar Excel • Guardado Local Automático",
     bulkPageTitle: "Mesa de Ganancias y Precios por Lotes (CSV)",
     bulkPageSubtitle:
-      "Arrastra tu catálogo CSV o edita filas en línea para calcular comisiones 2026, precios objetivo por margen, ROAS de equilibrio y beneficio mensual de hasta 500 SKUs a la vez.",
+      "Arrastra tu catálogo CSV o edita filas en línea para calcular comisiones 2027, precios objetivo por margen, ROAS de equilibrio y beneficio mensual de hasta 500 SKUs a la vez.",
     bulkTargetMarketplace: "Plataforma Objetivo",
     bulkUsGroup: "Estados Unidos (USD $)",
     bulkUkGroup: "Reino Unido (GBP £)",
@@ -1593,7 +1593,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Restaurado a 5 SKUs de ejemplo.",
     bulkNewProductPrefix: "Nuevo Producto",
 
-    comparePageBadge: "Matriz de 15 Plataformas EE. UU. y UK • Tarifas 2026",
+    comparePageBadge: "Matriz de 15 Plataformas EE. UU. y UK • Tarifas 2027",
     comparePageTitle: "Comparador Multiplataforma de Comisiones y Ganancias",
     comparePageSubtitle:
       "¿Quieres saber dónde deja más margen tu producto? Ingresa tus costos una vez y compara plataformas de EE. UU. ($) o Reino Unido (£) lado a lado.",
@@ -1603,7 +1603,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareSideBySideCta: "Comparar Cara a Cara",
     compareInputTitle: "Ingresa los Costos de Tu Producto Una Vez",
     compareInputSubtitle:
-      "Compara al instante las comisiones orgánicas 2026 y tu ganancia neta.",
+      "Compara al instante las comisiones orgánicas 2027 y tu ganancia neta.",
     salePriceShort: "Precio Venta",
     itemCostShort: "Costo",
     buyerShipShort: "Envío Comp.",
@@ -1623,7 +1623,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareFooterBaseline: "Se muestran tarifas orgánicas estándar.",
     compareFooterEngine: "Motor Local",
 
-    pairVerdictPrefix: "Veredicto 2026:",
+    pairVerdictPrefix: "Veredicto 2027:",
     pairFeesSuffix: "Tarifas",
     pairFullCalculator: "Calculadora Completa",
     pairFeeOnTax: "Comisión sobre impuesto:",
@@ -1635,11 +1635,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairBottomCtaBtn: "Abrir Matriz Completa",
 
     calcScheduleSuffix: "Tarifas",
-    calcOfficialTitleSuffix: "Desglose Oficial de Tarifas 2026",
+    calcOfficialTitleSuffix: "Desglose Oficial de Tarifas 2027",
     calcReferenceLabel: "Referencia:",
     calcCompareOtherBtn: "Comparar con Otras Plataformas",
     calcTableFeeType: "Tipo de Tarifa",
-    calcTableRate: "Tasa 2026",
+    calcTableRate: "Tasa 2027",
     calcTableAppliesTo: "Aplica A",
     calcTableDetails: "Detalles Clave",
     calcFormulaHeadingPrefix: "Fórmula Paso a Paso:",
@@ -1651,16 +1651,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcExamplePrice: "Precio",
     calcExampleShip: "Envío Comp.",
     calcExampleCogs: "Costo",
-    calcFaqHeadingSuffix: "Preguntas Frecuentes (2026)",
+    calcFaqHeadingSuffix: "Preguntas Frecuentes (2027)",
     calcRelatedComparePrefix: "Comparar",
     calcRelatedCompareSuffix: "con Otras Plataformas",
-    calcExploreOthersTitle: "Explorar Otras Calculadoras 2026",
+    calcExploreOthersTitle: "Explorar Otras Calculadoras 2027",
 
-    historyPageBadge: "Índice Auditado de Tarifas 2018 – 2026",
+    historyPageBadge: "Índice Auditado de Tarifas 2018 – 2027",
     historyPageTitle: "Historial de Cambios de Comisiones",
     historyPageSubtitle:
-      "Explora curvas interactivas y cambios oficiales desde 2018 hasta 2026: las subidas de TikTok Shop al 6% (US) y 9% (UK), el giro de Mercari de 0% a 10%, el 0% de Depop y el 13.6% de eBay.",
-    historySectionTitle: "Historial de Cambios de Tarifas (2018–2026)",
+      "Explora curvas interactivas y cambios oficiales desde 2018 hasta 2027: las subidas de TikTok Shop al 6% (US) y 9% (UK), el giro de Mercari de 0% a 10%, el 0% de Depop y el 13.6% de eBay.",
+    historySectionTitle: "Historial de Cambios de Tarifas (2018–2027)",
     historySectionSubtitle:
       "Cronología verificada de subidas, bajadas y cambios de política oficial.",
     historyViewAll: "Ver Historial Global",
@@ -1681,7 +1681,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     chartVsLabel: "vs",
     chartPeriodLow: "Mínimo",
     chartPeriodHigh: "Máximo",
-    chartCurrentRate: "Actual 2026",
+    chartCurrentRate: "Actual 2027",
     chartOpenCalcPrefix: "Abrir Calculadora",
     chartOpenCalcSuffix: "",
 
@@ -1692,7 +1692,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkMatrix: "Matriz de 15 Plataformas",
     footerLinkBulk: "Calculadora CSV por Lotes",
     footerLinkProfitLab: "Lab de Ofertas y Packs",
-    footerLinkHistory: "Historial de Tarifas 2022–2026",
+    footerLinkHistory: "Historial de Tarifas 2022–2027",
     footerColCompliance: "Información Legal",
     footerLinkAbout: "Acerca de y Metodología",
     footerLinkDisclaimer: "Aviso Legal",
@@ -1701,7 +1701,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkContact: "Contacto y Actualizaciones",
     footerDisclaimerHeading: "Aviso Independiente de Terceros",
     footerAuditedPrefix: "Tarifas auditadas:",
-    footerAuditedDate: "Diciembre 2026",
+    footerAuditedDate: "Diciembre 2027",
     footerTrademarksNote:
       "Todas las marcas pertenecen a sus respectivos propietarios y se usan únicamente con fines descriptivos.",
 
@@ -1749,16 +1749,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundDesc:
       "El enlace puede haber cambiado o contener un error. Vuelve al inicio o abre la matriz de 12 plataformas.",
     notFoundBackHome: "Volver al Inicio",
-    notFoundPopularTitle: "Calculadoras Populares 2026",
+    notFoundPopularTitle: "Calculadoras Populares 2027",
 
     hubSeoTitle:
-      "TallyPayout — Calculadoras de Comisiones y Ganancias 2026 (Español)",
+      "TallyPayout — Calculadoras de Comisiones y Ganancias 2027 (Español)",
     hubSeoDescription:
-      "Calcula comisiones exactas de 2026 para TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari y Shopify. Precio inverso, historial de tarifas y comparador de ganancias.",
+      "Calcula comisiones exactas de 2027 para TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari y Shopify. Precio inverso, historial de tarifas y comparador de ganancias.",
   },
 
   de: {
-    brandSubtitle: "Verkäufer-Gebührenmatrix 2026",
+    brandSubtitle: "Verkäufer-Gebührenmatrix 2027",
     navUsCalc: "US-Rechner ($)",
     navUkCalc: "UK (£)",
     navCompare: "Vergleich",
@@ -1779,14 +1779,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Abbrechen",
 
     heroBadge:
-      "GEWINN-STUDIO 2026 • 15 US- & UK-MARKTPLÄTZE • 100% LOKAL",
+      "GEWINN-STUDIO 2027 • 15 US- & UK-MARKTPLÄTZE • 100% LOKAL",
     heroTitleStart: "Jede Marktplatz-Gebühr,",
     heroTitleHighlight: "auf den Cent entschlüsselt.",
     heroSubtitle:
-      "Berechne 2026 US- ($) & UK- (£) Gebühren, Sankey-Cashflows, 500-SKU-CSV-Tabellen, Rabatt-Szenarien und 8-Jahres-Verläufe — ohne Anmeldung.",
+      "Berechne 2027 US- ($) & UK- (£) Gebühren, Sankey-Cashflows, 500-SKU-CSV-Tabellen, Rabatt-Szenarien und 8-Jahres-Verläufe — ohne Anmeldung.",
     heroBtnPrimary: "Plattform-Rechner wählen",
     heroBtnSecondary: "Alle Plattformen vergleichen",
-    heroIndexTitle: "Gebühren-Index 2026 (US)",
+    heroIndexTitle: "Gebühren-Index 2027 (US)",
     indexHikeLabel: "Anstieg",
     indexCutLabel: "Senkung",
     indexSteadyLabel: "Stabil",
@@ -1795,13 +1795,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Gib Einkaufspreis und Zielgewinn oder Zielmarge ein — wir berechnen den exakten Verkaufspreis inklusive Gebührenschwellen.",
     pillar2Title: "Versteckte Kosten & Historie",
     pillar2Desc:
-      "Berücksichtigt Steuer-Effekte, Etsy UK 0,48% Regulierungsgebühr, Offsite Ads (12%/15%), Depop 12% Boost & Gebühren-Historie 2022–2026.",
+      "Berücksichtigt Steuer-Effekte, Etsy UK 0,48% Regulierungsgebühr, Offsite Ads (12%/15%), Depop 12% Boost & Gebühren-Historie 2022–2027.",
     pillar3Title: "100% Privat im Browser",
     pillar3Desc:
       "Alle Berechnungen laufen lokal in deinem Browser. Kein Konto, keine Paywall, keine Datenübertragung an Server.",
     usSectionTitle: "US-Marktplatz Gebührenrechner ($)",
     usSectionDesc:
-      "8 große US-Plattformen mit Werbe-Optionen, Zielpreis-Rechner, Gebühren-Historie und 2026 Gebührentabellen.",
+      "8 große US-Plattformen mit Werbe-Optionen, Zielpreis-Rechner, Gebühren-Historie und 2027 Gebührentabellen.",
     ukSectionTitle: "UK-Marktplatz Gebührenrechner (£)",
     ukSectionDesc:
       "Spezielle UK-Tarife: TikTok Shop UK 9%, Etsy UK (0,48% Regulierungsgebühr), Depop UK 2,9%+£0,30 & eBay UK 0% Privatverkäufer.",
@@ -1816,9 +1816,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Vorkonfiguriert für Printful, Printify, digitale Downloads, Trading Cards und TikTok-Affiliate-Kampagnen.",
     comparisonsTitle: "Direkte Plattform-Gebührenvergleiche",
     comparisonsDesc:
-      "2026 Gebührentabellen und interaktive Rechner für die wichtigsten Marktplatz-Paare.",
-    historyBannerBadge: "2018 – 2026 Interaktive Gebühren-Kurven",
-    historyBannerTitle: "Marktplatz-Gebührenhistorie (2022–2026)",
+      "2027 Gebührentabellen und interaktive Rechner für die wichtigsten Marktplatz-Paare.",
+    historyBannerBadge: "2018 – 2027 Interaktive Gebühren-Kurven",
+    historyBannerTitle: "Marktplatz-Gebührenhistorie (2022–2027)",
     historyBannerDesc:
       "Verfolge nach, wie TikTok Shop, Etsy, eBay, Depop, Mercari und Poshmark ihre Verkäufergebühren angepasst haben.",
     historyBannerCta: "Komplette Gebühren-Historie ansehen",
@@ -1867,8 +1867,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breakEvenRoasLabel: "Break-Even ROAS",
     perMonthUnit: "/Mon.",
     impactComparedTo: "Im Vergleich zu",
-    impactFeesVerbExtra: "kosten 2026-Gebühren extra",
-    impactFeesVerbSave: "sparen 2026-Gebühren",
+    impactFeesVerbExtra: "kosten 2027-Gebühren extra",
+    impactFeesVerbSave: "sparen 2027-Gebühren",
     impactPerOrder: "/Bestellung",
     impactOrAnnual: "— bzw.",
     impactPerYearAt100: "/Jahr bei 100 Verkäufen/Monat.",
@@ -1897,7 +1897,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0,6%)",
     addonShopifyIntl: "Internationale Karte (+1,0%)",
     addonShopifyThirdParty: "Drittanbieter-Zahlungsdienst",
-    addonAmazonFbaTier: "2026 FBA-Größenstufe",
+    addonAmazonFbaTier: "2027 FBA-Größenstufe",
     addonAmazonPeak: "Kraftstoff- & Peak-Zuschlag (+3,5% + $0,35)",
     addonAmazonPpc: "Amazon PPC Werbekosten (TACoS)",
     addonStockxShip: "US-Versand an StockX ($5,00)",
@@ -1920,8 +1920,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusRisky: "Knappe Marge — erst Preis oder Bundle optimieren",
     doctorStatusLoss: "Negativer Gewinn — Preis erhöhen oder Kosten senken",
     exportReportPng: "PNG-Karte exportieren",
-    reportCardSubtitle: "2026 Gewinn-Snapshot",
-    reportCardWatermark: "100% lokal berechnet · Geprüfte 2026 Tarife",
+    reportCardSubtitle: "2027 Gewinn-Snapshot",
+    reportCardWatermark: "100% lokal berechnet · Geprüfte 2027 Tarife",
     doctorCliffStockx: "Unter $55,56 greift die $5-Mindestgebühr bei StockX — eBay oder Depop prüfen.",
     doctorCliffPrefix: "Gebührenschwelle erkannt! Preis auf",
     doctorApplyBtn: "Übernehmen",
@@ -1968,7 +1968,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     labVsSinglePack: "Gewinn vs. Einzelkauf",
 
     aiSpotlightTitle: "Ein-Satz-Profit-Copilot",
-    aiSpotlightBadge: "Klartext → Exakte 2026 Berechnung",
+    aiSpotlightBadge: "Klartext → Exakte 2027 Berechnung",
     aiSpotlightPlaceholder:
       "z. B. Tasse Einkauf $9, Verkauf $34.99 Gratisversand $5.50, Etsy vs TikTok 15% Affiliate",
     aiSpotlightBtn: "Vergleichen",
@@ -1986,7 +1986,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     embedTogglePrefix: "Diesen",
     embedToggleSuffix: "Rechner kostenlos im Blog einbetten",
     embedDescription:
-      "Schreibst du einen Leitfaden auf WordPress, Substack, Ghost oder Notion? Kopiere den responsiven Einbettungscode unten für einen stets aktuellen 2026-Rechner.",
+      "Schreibst du einen Leitfaden auf WordPress, Substack, Ghost oder Notion? Kopiere den responsiven Einbettungscode unten für einen stets aktuellen 2027-Rechner.",
     embedCopyCode: "Embed-Code kopieren",
     embedCodeCopied: "Code kopiert!",
     embedPreviewWidget: "Widget ansehen",
@@ -1994,7 +1994,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkPageBadge: "CSV-Import & Excel-Export • Lokal automatisch gespeichert",
     bulkPageTitle: "Bulk-SKU Gewinn- & Preiskalkulation (CSV)",
     bulkPageSubtitle:
-      "Ziehe deine Produkt-CSV hierher oder bearbeite Zeilen direkt, um für bis zu 500 SKUs gleichzeitig 2026-Gebühren, Zielmargen-Preise, Break-Even ROAS und Monatsgewinn zu berechnen.",
+      "Ziehe deine Produkt-CSV hierher oder bearbeite Zeilen direkt, um für bis zu 500 SKUs gleichzeitig 2027-Gebühren, Zielmargen-Preise, Break-Even ROAS und Monatsgewinn zu berechnen.",
     bulkTargetMarketplace: "Ziel-Marktplatz",
     bulkUsGroup: "Vereinigte Staaten (USD $)",
     bulkUkGroup: "Vereinigtes Königreich (GBP £)",
@@ -2038,7 +2038,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Auf 5 Beispiel-SKUs zurückgesetzt.",
     bulkNewProductPrefix: "Neues Produkt",
 
-    comparePageBadge: "15-Plattformen US & UK Gewinnmatrix • 2026 Tarife",
+    comparePageBadge: "15-Plattformen US & UK Gewinnmatrix • 2027 Tarife",
     comparePageTitle: "Multi-Plattform Gebühren- & Gewinnvergleich",
     comparePageSubtitle:
       "Wo erzielt dein Produkt die höchste Nettomarge? Gib deine Kosten einmal ein und vergleiche US- ($) oder UK-Marktplätze (£) direkt nebeneinander.",
@@ -2048,7 +2048,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareSideBySideCta: "Direkt vergleichen",
     compareInputTitle: "Produktdaten einmal eingeben",
     compareInputSubtitle:
-      "Vergleiche organische 2026 Basisgebühren und Nettogewinne sofort.",
+      "Vergleiche organische 2027 Basisgebühren und Nettogewinne sofort.",
     salePriceShort: "Verkaufspreis",
     itemCostShort: "Einkauf",
     buyerShipShort: "Käufer-Vers.",
@@ -2068,7 +2068,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareFooterBaseline: "Organische Standardtarife werden angezeigt.",
     compareFooterEngine: "Lokale Engine",
 
-    pairVerdictPrefix: "2026 Gebühren-Fazit:",
+    pairVerdictPrefix: "2027 Gebühren-Fazit:",
     pairFeesSuffix: "Gebühren",
     pairFullCalculator: "Zum Rechner",
     pairFeeOnTax: "Gebühr auf Steuer:",
@@ -2080,11 +2080,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairBottomCtaBtn: "Zur kompletten Matrix",
 
     calcScheduleSuffix: "Tarif",
-    calcOfficialTitleSuffix: "Offizielle Gebührenübersicht 2026",
+    calcOfficialTitleSuffix: "Offizielle Gebührenübersicht 2027",
     calcReferenceLabel: "Quelle:",
     calcCompareOtherBtn: "Mit anderen Plattformen vergleichen",
     calcTableFeeType: "Gebührenart",
-    calcTableRate: "2026 Satz",
+    calcTableRate: "2027 Satz",
     calcTableAppliesTo: "Gilt für",
     calcTableDetails: "Details",
     calcFormulaHeadingPrefix: "Schritt-für-Schritt",
@@ -2096,16 +2096,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcExamplePrice: "Preis",
     calcExampleShip: "Käufer-Vers.",
     calcExampleCogs: "Einkauf",
-    calcFaqHeadingSuffix: "Häufige Fragen (2026)",
+    calcFaqHeadingSuffix: "Häufige Fragen (2027)",
     calcRelatedComparePrefix: "",
     calcRelatedCompareSuffix: "im direkten Plattform-Vergleich",
-    calcExploreOthersTitle: "Weitere 2026 Gebührenrechner",
+    calcExploreOthersTitle: "Weitere 2027 Gebührenrechner",
 
-    historyPageBadge: "2018 – 2026 Geprüfter Gebühren-Index",
+    historyPageBadge: "2018 – 2027 Geprüfter Gebühren-Index",
     historyPageTitle: "Marktplatz-Gebührenänderungen im Zeitverlauf",
     historyPageSubtitle:
-      "Entdecke interaktive Trendkurven und offizielle Gebührenänderungen von 2018 bis 2026 — TikTok Shop (6% US / 9% UK), Mercari (0% → 10%), Depop (0%) und eBay (13,6%).",
-    historySectionTitle: "Historische Gebührenänderungen (2018–2026)",
+      "Entdecke interaktive Trendkurven und offizielle Gebührenänderungen von 2018 bis 2027 — TikTok Shop (6% US / 9% UK), Mercari (0% → 10%), Depop (0%) und eBay (13,6%).",
+    historySectionTitle: "Historische Gebührenänderungen (2018–2027)",
     historySectionSubtitle:
       "Verifizierte Chronik offizieller Gebührenerhöhungen, Senkungen und Modellwechsel.",
     historyViewAll: "Alle Plattform-Änderungen",
@@ -2126,7 +2126,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     chartVsLabel: "vs",
     chartPeriodLow: "Zeitraum-Tief",
     chartPeriodHigh: "Zeitraum-Hoch",
-    chartCurrentRate: "Aktuell 2026",
+    chartCurrentRate: "Aktuell 2027",
     chartOpenCalcPrefix: "",
     chartOpenCalcSuffix: "Rechner öffnen",
 
@@ -2137,7 +2137,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkMatrix: "15-Plattformen Gewinnmatrix",
     footerLinkBulk: "Bulk-SKU CSV-Rechner",
     footerLinkProfitLab: "Rabatt- & Bundle-Lab",
-    footerLinkHistory: "2022–2026 Gebühren-Tracker",
+    footerLinkHistory: "2022–2027 Gebühren-Tracker",
     footerColCompliance: "Rechtliches & Info",
     footerLinkAbout: "Über uns & Methodik",
     footerLinkDisclaimer: "Haftungsausschluss",
@@ -2146,7 +2146,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkContact: "Kontakt & Gebühren-Update",
     footerDisclaimerHeading: "Unabhängiger Drittanbieter-Hinweis",
     footerAuditedPrefix: "Tarife geprüft:",
-    footerAuditedDate: "Dezember 2026",
+    footerAuditedDate: "Januar 2027",
     footerTrademarksNote:
       "Alle Marken gehören ihren jeweiligen Eigentümern und dienen ausschließlich der Beschreibung.",
 
@@ -2194,16 +2194,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundDesc:
       "Der Link wurde möglicherweise verschoben. Kehre zur Startseite oder zur 12-Plattformen-Matrix zurück.",
     notFoundBackHome: "Zur Startseite",
-    notFoundPopularTitle: "Beliebte 2026 Rechner",
+    notFoundPopularTitle: "Beliebte 2027 Rechner",
 
     hubSeoTitle:
-      "TallyPayout — 2026 E-Commerce Gebühren- & Gewinnrechner (Deutsch)",
+      "TallyPayout — 2027 E-Commerce Gebühren- & Gewinnrechner (Deutsch)",
     hubSeoDescription:
-      "Berechne 2026 Verkäufergebühren, Zielpreise, historische Gebührenänderungen und Nettogewinne für TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari und Shopify.",
+      "Berechne 2027 Verkäufergebühren, Zielpreise, historische Gebührenänderungen und Nettogewinne für TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari und Shopify.",
   },
 
   fr: {
-    brandSubtitle: "Matrice de Frais Vendeur 2026",
+    brandSubtitle: "Matrice de Frais Vendeur 2027",
     navUsCalc: "US ($)",
     navUkCalc: "Royaume-Uni (£)",
     navCompare: "Comparer",
@@ -2224,14 +2224,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Annuler",
 
     heroBadge:
-      "STUDIO DE MARGE 2026 • 15 PLATEFORMES US & UK • 100% LOCAL",
+      "STUDIO DE MARGE 2027 • 15 PLATEFORMES US & UK • 100% LOCAL",
     heroTitleStart: "Chaque frais de marketplace,",
     heroTitleHighlight: "décodé au centime près.",
     heroSubtitle:
-      "Modélisez les commissions 2026 (USD $ & GBP £), flux Sankey, catalogues CSV de 500 SKUs, labo promos et 8 ans d'historique — sans inscription.",
+      "Modélisez les commissions 2027 (USD $ & GBP £), flux Sankey, catalogues CSV de 500 SKUs, labo promos et 8 ans d'historique — sans inscription.",
     heroBtnPrimary: "Choisir un Calculateur",
     heroBtnSecondary: "Comparer les Plateformes",
-    heroIndexTitle: "Indice de Frais 2026 (US)",
+    heroIndexTitle: "Indice de Frais 2027 (US)",
     indexHikeLabel: "hausse",
     indexCutLabel: "baisse",
     indexSteadyLabel: "Stable",
@@ -2240,13 +2240,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Indiquez votre coût et votre bénéfice ou marge cible : nous calculons le prix de vente exact même avec des paliers.",
     pillar2Title: "Frais Cachés & Historique",
     pillar2Desc:
-      "Intègre taxes, frais réglementaires Etsy UK (0,48%), Offsite Ads (12%/15%), Depop Boost 12% et l'historique 2022–2026.",
+      "Intègre taxes, frais réglementaires Etsy UK (0,48%), Offsite Ads (12%/15%), Depop Boost 12% et l'historique 2022–2027.",
     pillar3Title: "100% Privé dans le Navigateur",
     pillar3Desc:
       "Tous les calculs s'exécutent localement. Aucun compte requis et aucune donnée envoyée vers un serveur.",
     usSectionTitle: "Calculateurs de Frais US ($)",
     usSectionDesc:
-      "8 grandes plateformes américaines avec options publicitaires, prix inversé, historique et barèmes 2026.",
+      "8 grandes plateformes américaines avec options publicitaires, prix inversé, historique et barèmes 2027.",
     ukSectionTitle: "Calculateurs de Frais Royaume-Uni (£)",
     ukSectionDesc:
       "Barèmes britanniques dédiés : TikTok Shop UK 9%, Etsy UK (0,48% réglementaire), Depop UK et eBay UK 0% particuliers.",
@@ -2261,9 +2261,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       "Préconfigurés pour Printful, Printify, fichiers numériques, cartes à collectionner et affiliés TikTok Shop.",
     comparisonsTitle: "Comparatifs Directs de Frais",
     comparisonsDesc:
-      "Tableaux 2026 et calculateurs côte à côte pour les duos de plateformes les plus utilisés.",
-    historyBannerBadge: "Courbes Interactives 2018 – 2026",
-    historyBannerTitle: "Historique des Changements de Tarifs (2022–2026)",
+      "Tableaux 2027 et calculateurs côte à côte pour les duos de plateformes les plus utilisés.",
+    historyBannerBadge: "Courbes Interactives 2018 – 2027",
+    historyBannerTitle: "Historique des Changements de Tarifs (2022–2027)",
     historyBannerDesc:
       "Découvrez comment TikTok Shop, Etsy, eBay, Depop, Mercari et Poshmark ont modifié leurs commissions vendeurs.",
     historyBannerCta: "Voir l'Historique Complet",
@@ -2312,8 +2312,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     breakEvenRoasLabel: "ROAS Seuil",
     perMonthUnit: "/mois",
     impactComparedTo: "Par rapport à",
-    impactFeesVerbExtra: "les frais 2026 coûtent en plus",
-    impactFeesVerbSave: "les frais 2026 économisent",
+    impactFeesVerbExtra: "les frais 2027 coûtent en plus",
+    impactFeesVerbSave: "les frais 2027 économisent",
     impactPerOrder: "/commande",
     impactOrAnnual: "— soit",
     impactPerYearAt100: "/an à 100 ventes/mois.",
@@ -2342,7 +2342,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     addonShopifyPremium: "Premium / Amex (+0,6%)",
     addonShopifyIntl: "Carte Internationale (+1,0%)",
     addonShopifyThirdParty: "Passerelle de Paiement Tierce",
-    addonAmazonFbaTier: "Palier Expédition FBA 2026",
+    addonAmazonFbaTier: "Palier Expédition FBA 2027",
     addonAmazonPeak: "Surcharge Carburant & Haute Saison (+3,5% + $0,35)",
     addonAmazonPpc: "Budget Pub Amazon PPC (TACoS)",
     addonStockxShip: "Envoi Vendeur vers StockX ($5,00)",
@@ -2365,8 +2365,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusRisky: "Marge serrée — ajustez le prix ou créez un lot",
     doctorStatusLoss: "Rentabilité négative — augmentez le prix",
     exportReportPng: "Exporter Carte PNG",
-    reportCardSubtitle: "Bilan Rentabilité 2026",
-    reportCardWatermark: "Calculé 100% localement · Barèmes 2026 vérifiés",
+    reportCardSubtitle: "Bilan Rentabilité 2027",
+    reportCardWatermark: "Calculé 100% localement · Barèmes 2027 vérifiés",
     doctorCliffStockx: "Sous $55,56, le minimum de $5 StockX s'applique — comparez eBay ou Depop.",
     doctorCliffPrefix: "Seuil de frais détecté ! Vendre à",
     doctorApplyBtn: "Appliquer",
@@ -2381,7 +2381,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     aiTipBundle: "Lot de 2 Articles",
     aiTipChannel: "Stratégie Canal",
 
-    heatmapBadge: "Atlas des Frais 2026",
+    heatmapBadge: "Atlas des Frais 2027",
     heatmapTitle: "Matrice Gagnante par Tranche de Prix ($12 → $2 000)",
     heatmapSubtitle:
       "Identifiez instantanément la plateforme la moins chère pour chaque palier de prix.",
@@ -2413,7 +2413,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     labVsSinglePack: "profit vs. 1 unité",
 
     aiSpotlightTitle: "Copilote Marge en Une Phrase",
-    aiSpotlightBadge: "Langage naturel → Calcul exact 2026",
+    aiSpotlightBadge: "Langage naturel → Calcul exact 2027",
     aiSpotlightPlaceholder:
       "ex. Mug coût $9 vendu $34.99 livraison gratuite $5.50, Etsy vs TikTok 15% affilié",
     aiSpotlightBtn: "Comparer",
@@ -2431,7 +2431,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     embedTogglePrefix: "Intégrer ce calculateur",
     embedToggleSuffix: "sur votre blog ou newsletter (Gratuit)",
     embedDescription:
-      "Vous rédigez un guide sur WordPress, Substack, Ghost ou Notion ? Copiez ce code responsive pour intégrer un calculateur 2026 toujours à jour.",
+      "Vous rédigez un guide sur WordPress, Substack, Ghost ou Notion ? Copiez ce code responsive pour intégrer un calculateur 2027 toujours à jour.",
     embedCopyCode: "Copier le Code",
     embedCodeCopied: "Code Copié !",
     embedPreviewWidget: "Aperçu du Widget",
@@ -2439,7 +2439,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkPageBadge: "Import CSV & Export Excel • Sauvegarde Locale Auto",
     bulkPageTitle: "Calculateur de Marges & Prix en Lot (CSV)",
     bulkPageSubtitle:
-      "Glissez votre catalogue CSV ou éditez en ligne pour calculer en un coup jusqu'à 500 SKUs : frais 2026, prix cible par marge, ROAS seuil et bénéfice mensuel.",
+      "Glissez votre catalogue CSV ou éditez en ligne pour calculer en un coup jusqu'à 500 SKUs : frais 2027, prix cible par marge, ROAS seuil et bénéfice mensuel.",
     bulkTargetMarketplace: "Plateforme Cible",
     bulkUsGroup: "États-Unis (USD $)",
     bulkUkGroup: "Royaume-Uni (GBP £)",
@@ -2483,7 +2483,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     bulkNoticeReset: "Réinitialisé aux 5 SKUs d'exemple.",
     bulkNewProductPrefix: "Nouveau Produit",
 
-    comparePageBadge: "Matrice 15 Plateformes US & UK • Tarifs 2026",
+    comparePageBadge: "Matrice 15 Plateformes US & UK • Tarifs 2027",
     comparePageTitle: "Comparateur Multi-Plateformes de Frais & Bénéfices",
     comparePageSubtitle:
       "Où votre produit génère-t-il le plus de marge nette ? Saisissez vos coûts une fois pour classer les marchés US ($) ou UK (£).",
@@ -2493,7 +2493,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareSideBySideCta: "Comparer Face-à-Face",
     compareInputTitle: "Saisissez Vos Coûts Une Seule Fois",
     compareInputSubtitle:
-      "Comparez instantanément les frais organiques 2026 et votre bénéfice net.",
+      "Comparez instantanément les frais organiques 2027 et votre bénéfice net.",
     salePriceShort: "Prix Vente",
     itemCostShort: "Coût",
     buyerShipShort: "Port Achet.",
@@ -2513,7 +2513,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     compareFooterBaseline: "Frais organiques standards affichés.",
     compareFooterEngine: "Moteur Local",
 
-    pairVerdictPrefix: "Verdict Frais 2026 :",
+    pairVerdictPrefix: "Verdict Frais 2027 :",
     pairFeesSuffix: "Frais",
     pairFullCalculator: "Calculateur Complet",
     pairFeeOnTax: "Frais sur taxe acheteur :",
@@ -2525,11 +2525,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairBottomCtaBtn: "Ouvrir la Matrice Complète",
 
     calcScheduleSuffix: "Barème",
-    calcOfficialTitleSuffix: "Barème Officiel des Frais 2026",
+    calcOfficialTitleSuffix: "Barème Officiel des Frais 2027",
     calcReferenceLabel: "Référence :",
     calcCompareOtherBtn: "Comparer avec d'Autres Plateformes",
     calcTableFeeType: "Type de Frais",
-    calcTableRate: "Tarif 2026",
+    calcTableRate: "Tarif 2027",
     calcTableAppliesTo: "S'applique à",
     calcTableDetails: "Détails Clés",
     calcFormulaHeadingPrefix: "Formule Étape par Étape :",
@@ -2541,16 +2541,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     calcExamplePrice: "Prix",
     calcExampleShip: "Port Achet.",
     calcExampleCogs: "Coût",
-    calcFaqHeadingSuffix: "Questions Fréquentes (2026)",
+    calcFaqHeadingSuffix: "Questions Fréquentes (2027)",
     calcRelatedComparePrefix: "Comparer",
     calcRelatedCompareSuffix: "avec d'Autres Plateformes",
-    calcExploreOthersTitle: "Explorer d'Autres Calculateurs 2026",
+    calcExploreOthersTitle: "Explorer d'Autres Calculateurs 2027",
 
-    historyPageBadge: "Indice Audité des Frais 2018 – 2026",
+    historyPageBadge: "Indice Audité des Frais 2018 – 2027",
     historyPageTitle: "Suivi Historique des Commissions Vendeur",
     historyPageSubtitle:
-      "Explorez les courbes interactives et jalons officiels de 2018 à 2026 — TikTok Shop à 6% (US) et 9% (UK), Mercari (0% → 10%), Depop (0%) et eBay (13,6%).",
-    historySectionTitle: "Historique des Changements de Frais (2018–2026)",
+      "Explorez les courbes interactives et jalons officiels de 2018 à 2027 — TikTok Shop à 6% (US) et 9% (UK), Mercari (0% → 10%), Depop (0%) et eBay (13,6%).",
+    historySectionTitle: "Historique des Changements de Frais (2018–2027)",
     historySectionSubtitle:
       "Chronologie vérifiée des hausses, baisses et refontes officielles des commissions.",
     historyViewAll: "Voir Tout l'Historique",
@@ -2571,7 +2571,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     chartVsLabel: "vs",
     chartPeriodLow: "Plus Bas",
     chartPeriodHigh: "Plus Haut",
-    chartCurrentRate: "Actuel 2026",
+    chartCurrentRate: "Actuel 2027",
     chartOpenCalcPrefix: "Ouvrir le Calculateur",
     chartOpenCalcSuffix: "",
 
@@ -2582,7 +2582,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkMatrix: "Matrice 15 Plateformes",
     footerLinkBulk: "Calculateur CSV en Lot",
     footerLinkProfitLab: "Labo Promos & Lots",
-    footerLinkHistory: "Suivi des Frais 2022–2026",
+    footerLinkHistory: "Suivi des Frais 2022–2027",
     footerColCompliance: "Conformité & Infos",
     footerLinkAbout: "À Propos & Méthodologie",
     footerLinkDisclaimer: "Avertissement",
@@ -2591,7 +2591,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerLinkContact: "Contact & Mises à Jour",
     footerDisclaimerHeading: "Avertissement Indépendant",
     footerAuditedPrefix: "Barèmes vérifiés :",
-    footerAuditedDate: "Décembre 2026",
+    footerAuditedDate: "janvier 2027",
     footerTrademarksNote:
       "Toutes les marques tierces appartiennent à leurs propriétaires respectifs et sont citées à titre descriptif.",
 
@@ -2639,12 +2639,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundDesc:
       "Le lien a peut-être été déplacé. Revenez à l'accueil ou ouvrez la matrice des 12 plateformes.",
     notFoundBackHome: "Retour à l'Accueil",
-    notFoundPopularTitle: "Calculateurs Populaires 2026",
+    notFoundPopularTitle: "Calculateurs Populaires 2027",
 
     hubSeoTitle:
-      "TallyPayout — Calculateurs de Frais & Bénéfices E-Commerce 2026 (Français)",
+      "TallyPayout — Calculateurs de Frais & Bénéfices E-Commerce 2027 (Français)",
     hubSeoDescription:
-      "Calculez vos frais vendeur 2026 exacts, prix inversés, historique des tarifs et marges nettes sur TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari et Shopify.",
+      "Calculez vos frais vendeur 2027 exacts, prix inversés, historique des tarifs et marges nettes sur TikTok Shop, Etsy, eBay, Whatnot, Depop, Poshmark, Mercari et Shopify.",
   },
 };
 

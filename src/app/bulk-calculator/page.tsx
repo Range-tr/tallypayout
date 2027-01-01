@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/config/site";
 export const metadata = buildMetadata({
   title: "Bulk SKU Profit & CSV Pricing Calculator (12 US & UK Marketplaces)",
   description:
-    "Upload or edit up to 500 SKUs locally in your browser. Batch-calculate 2026 marketplace fees, net profit, reverse target-margin prices, Max Ad CPA, and Break-Even ROAS, then export to Excel/CSV.",
+    "Upload or edit up to 500 SKUs locally in your browser. Batch-calculate 2027 marketplace fees, net profit, reverse target-margin prices, Max Ad CPA, and Break-Even ROAS, then export to Excel/CSV.",
   path: "/bulk-calculator/",
 });
 

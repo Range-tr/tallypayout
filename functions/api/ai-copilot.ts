@@ -241,7 +241,7 @@ ${langInstruction}`;
         env.AI,
         [
           { role: "system", content: sys },
-          { role: "user", content: `Exact 2026 seller economics: ${metricsStr}` },
+          { role: "user", content: `Exact 2027 seller economics: ${metricsStr}` },
         ],
         340,
         0.35

@@ -115,7 +115,7 @@ export function ProfitHealthDoctor({
   };
 
   const handleCopyChatGptPrompt = async () => {
-    const prompt = `Act as an expert e-commerce pricing strategist for ${platform.name}. My 2026 unit economics: Sale Price ${fmt(result.salePrice, sym)}, COGS ${fmt(itemCost, sym)}, Seller Shipping ${fmt(sellerShipping, sym)}, Platform Fees ${fmt(result.totalFees, sym)} (${result.effectiveFeeRatePct.toFixed(1)}%), Net Profit ${fmt(result.netProfit, sym)} (${result.profitMarginPct.toFixed(1)}% margin, Break-Even ROAS ${report.breakEvenRoas ? report.breakEvenRoas.toFixed(2) + "x" : "N/A"}). Suggest 3 concrete pricing, bundle, and ad-spend tactics to lift monthly net profit.`;
+    const prompt = `Act as an expert e-commerce pricing strategist for ${platform.name}. My 2027 unit economics: Sale Price ${fmt(result.salePrice, sym)}, COGS ${fmt(itemCost, sym)}, Seller Shipping ${fmt(sellerShipping, sym)}, Platform Fees ${fmt(result.totalFees, sym)} (${result.effectiveFeeRatePct.toFixed(1)}%), Net Profit ${fmt(result.netProfit, sym)} (${result.profitMarginPct.toFixed(1)}% margin, Break-Even ROAS ${report.breakEvenRoas ? report.breakEvenRoas.toFixed(2) + "x" : "N/A"}). Suggest 3 concrete pricing, bundle, and ad-spend tactics to lift monthly net profit.`;
     try {
       await navigator.clipboard.writeText(prompt);
       setCopiedPrompt(true);

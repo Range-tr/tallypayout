@@ -46,7 +46,7 @@ export default async function EmbedCalculatorPage({
         style={{ color: "var(--label-2)" }}
       >
         <span>
-          2026 {platform.name} · {platform.shortRateSummary}
+          2027 {platform.name} · {platform.shortRateSummary}
         </span>
         <a
           href={`${SITE_CONFIG.url}/calculators/${platform.slug}/`}

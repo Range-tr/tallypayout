@@ -1,9 +1,9 @@
-/* TallyPayout MV3 Extension — Exact 2026 Fee Engine (15 US & UK Platforms) */
+/* TallyPayout MV3 Extension — Exact 2027 Fee Engine (15 US & UK Platforms) */
 
 const PLATFORMS = [
   { id: "tiktok-shop", name: "TikTok Shop (US) — 6%", slug: "tiktok-shop-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Affiliate (%)", zh: "达人佣金 (%)" } },
   { id: "etsy", name: "Etsy (US) — $0.20 + 6.5% + 3%+$0.25", slug: "etsy-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Offsite Ads (%)", zh: "站外广告 (%)" } },
-  { id: "amazon-fba", name: "Amazon FBA (US) — 15% + $4.65 FBA", slug: "amazon-fba-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Amazon PPC (%)", zh: "PPC 广告 (%)" } },
+  { id: "amazon-fba", name: "Amazon FBA (US) — 15% + $4.77 FBA", slug: "amazon-fba-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Amazon PPC (%)", zh: "PPC 广告 (%)" } },
   { id: "ebay", name: "eBay (US) — 13.6% + $0.40", slug: "ebay-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Promoted (%)", zh: "推广广告 (%)" } },
   { id: "whatnot", name: "Whatnot (US) — 8% + 2.9%+$0.30", slug: "whatnot-fee-calculator", sym: "$", tax: 7 },
   { id: "depop", name: "Depop (US) — 0% + 3.3%+$0.45", slug: "depop-fee-calculator", sym: "$", tax: 7, extraLabel: { en: "Boosted (%)", zh: "推广位 (%)" } },
@@ -20,7 +20,7 @@ const PLATFORMS = [
 
 const I18N = {
   en: {
-    subtitle: "2026 · 15 US & UK Platforms",
+    subtitle: "2027 · 15 US & UK Platforms",
     platform: "Marketplace",
     modeProfit: "Profit Check",
     modeReverse: "Target Margin %",
@@ -44,7 +44,7 @@ const I18N = {
     langBtn: "中文",
   },
   zh: {
-    subtitle: "2026 · 覆盖 15 个美/英平台",
+    subtitle: "2027 · 覆盖 15 个美/英平台",
     platform: "目标销售平台",
     modeProfit: "算净利润",
     modeReverse: "反推目标售价",
@@ -107,7 +107,7 @@ function calculate(platformId, inp) {
         break;
       case "amazon-fba":
         items.push(["Referral Fee (15%)", Math.max(0.3, subtotal * 0.15)]);
-        items.push(["FBA Standard ≤1 lb", 4.65]);
+        items.push(["FBA Standard ≤1 lb (2027)", 4.77]);
         if (extraRate > 0) items.push([`Amazon PPC (${extraRate}%)`, sale * (extraRate / 100)]);
         break;
       case "ebay": {

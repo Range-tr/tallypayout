@@ -44,13 +44,13 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     id: "tiktok-us-2024-07",
     platformId: "tiktok-shop",
     date: "2024-07-01",
-    displayDate: "Mid 2024 – 2026",
+    displayDate: "Mid 2024 – 2027",
     changeType: "restructure",
     previousRate: "Planned 8.0% hike",
     newRate: "Stabilized at 6.0% baseline",
     headline: "Planned 8% Universal Hike Shelved; Stabilized at 6%",
     summary:
-      "After initially telegraphing an 8% US referral rate, TikTok Shop kept the core baseline at 6% through 2026 while adding select high-value tiered incentives.",
+      "After initially telegraphing an 8% US referral rate, TikTok Shop kept the core baseline at 6% into 2027 while adding select high-value tiered incentives.",
   },
 
   // TikTok Shop UK
@@ -114,7 +114,7 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     newRate: "6.5% transaction fee",
     headline: "Transaction Fee Increased by 30% (5.0% → 6.5%)",
     summary:
-      "Etsy raised its global transaction fee from 5.0% to 6.5% on item price plus shipping, while keeping the $0.20 listing fee and 3% + $0.25 US Etsy Payments rate unchanged through 2026.",
+      "Etsy raised its global transaction fee from 5.0% to 6.5% on item price plus shipping, while keeping the $0.20 listing fee and 3% + $0.25 US Etsy Payments rate unchanged into 2027.",
   },
 
   // Etsy UK
@@ -378,7 +378,7 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     id: "shopify-us-2024-grow",
     platformId: "shopify",
     date: "2024-04-01",
-    displayDate: "2024 – 2026",
+    displayDate: "2024 – 2027",
     changeType: "restructure",
     previousRate: "Basic 2.9% / Shopify 2.6% / Adv 2.4%",
     newRate: "Basic 2.9% / Grow 2.7% / Adv 2.5% (+0.6% Amex/Prem)",
@@ -412,6 +412,30 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     summary:
       "Following a 2025 rate freeze, Amazon introduced price-banded Standard-Size FBA fulfillment adjustments ($10–$50 vs $50+) alongside a 3.5% fuel and logistics surcharge.",
   },
+  {
+    id: "amazon-fba-2027-01",
+    platformId: "amazon-fba",
+    date: "2027-01-15",
+    displayDate: "Jan 15, 2027",
+    changeType: "increase",
+    previousRate: "2026 Standard-Size FBA Tiers",
+    newRate: "+$0.19/unit avg (+$0.40 Small / +$0.12 Large $10–$50)",
+    headline: "2027 US FBA Fulfillment Fee Update & Low-Price Category Exclusions",
+    summary:
+      "Effective January 15, 2027, Amazon raised US FBA fulfillment fees by an average of $0.19/unit (+$0.40 Small Standard / +$0.12 Large Standard for $10–$50 items; +$0.70 / +$0.47 above $50), kept the 3.5% fuel & logistics surcharge active, and removed Low-Price FBA eligibility from 5 categories (Media, Computers, Automotive, Compact Appliances, Musical Instruments).",
+  },
+  {
+    id: "amazon-fba-2027-02",
+    platformId: "amazon-fba",
+    date: "2027-02-01",
+    displayDate: "Feb 1, 2027",
+    changeType: "restructure",
+    previousRate: "Separate Storage Utilization + Aged Inventory Surcharges",
+    newRate: "Unified Age-Based Monthly Storage Rate ($0 Utilization Penalty)",
+    headline: "Storage Utilization Surcharge Eliminated; Unified Age-Based Storage",
+    summary:
+      "Effective February 1, 2027, Amazon eliminated the separate Storage Utilization Surcharge and folded aged inventory penalties into a single unified age-based monthly storage schedule, rewarding fast-turning (<6 month) inventory.",
+  },
 
   // StockX US
   {
@@ -426,13 +450,25 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     summary:
       "StockX reduced its entry-level Level 1 transaction fee by 1% (from 10% to 9%) while enforcing a $5.00 US minimum fee floor on lower-priced items.",
   },
+  {
+    id: "stockx-2027-live",
+    platformId: "stockx",
+    date: "2027-01-01",
+    displayDate: "2027",
+    changeType: "restructure",
+    previousRate: "Promotional StockX Live fees",
+    newRate: "5%–7% Live fee (2% below Seller Level) + 3% processing",
+    headline: "StockX Live Tiered Commission Structure Active (2% Below Standard Tier)",
+    summary:
+      "StockX set ongoing StockX Live livestream selling commissions at 2 percentage points below each seller's Verified Marketplace level (5%–7% depending on tier) plus standard 3% payment processing.",
+  },
 
   // Vinted UK
   {
     id: "vinted-uk-2024",
     platformId: "vinted-uk",
     date: "2024-06-01",
-    displayDate: "2024 – 2026",
+    displayDate: "2024 – 2027",
     changeType: "restructure",
     previousRate: "£0 seller fee",
     newRate: "£0 seller fee + dynamic Bump / HMRC reporting",

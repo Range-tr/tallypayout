@@ -424,7 +424,7 @@ export function FeeCalculator({
 
   const handleCopyImpactStat = async () => {
     const verb = adImpact.perOrderDelta > 0 ? "costs an extra" : "saves";
-    const statText = `On ${platform.name}, 2026 fees (${adImpact.currentRate.toFixed(2)}%) vs ${adImpact.historicalFirstLabel} (${adImpact.historicalFirstRate.toFixed(2)}%) ${verb} ${fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}/order — or ${fmtMoney(Math.abs(adImpact.annualDeltaAt100Mo), sym)}/year at 100 sales/mo. Calculated on ${SITE_CONFIG.url}/calculators/${platform.slug}/`;
+    const statText = `On ${platform.name}, 2027 fees (${adImpact.currentRate.toFixed(2)}%) vs ${adImpact.historicalFirstLabel} (${adImpact.historicalFirstRate.toFixed(2)}%) ${verb} ${fmtMoney(Math.abs(adImpact.perOrderDelta), sym)}/order — or ${fmtMoney(Math.abs(adImpact.annualDeltaAt100Mo), sym)}/year at 100 sales/mo. Calculated on ${SITE_CONFIG.url}/calculators/${platform.slug}/`;
     try {
       await navigator.clipboard.writeText(statText);
       setCopiedImpact(true);
@@ -1055,16 +1055,16 @@ export function FeeCalculator({
                       className="apple-field !bg-[var(--bg-cell)] cursor-pointer"
                     >
                       <option value="small-std">
-                        Small Standard ≤ 1 lb ($3.30)
+                        Small Standard ≤ 1 lb ($3.70 · 2027)
                       </option>
                       <option value="large-std-1lb">
-                        Large Standard ≤ 1 lb ($4.65)
+                        Large Standard ≤ 1 lb ($4.77 · 2027)
                       </option>
                       <option value="large-std-2lb">
-                        Large Standard 1–2 lb ($6.10)
+                        Large Standard 1–2 lb ($6.22 · 2027)
                       </option>
                       <option value="large-std-3lb">
-                        Large Standard 2–3 lb ($6.75)
+                        Large Standard 2–3 lb ($6.87 · 2027)
                       </option>
                       <option value="fbm">FBM Self-Fulfilled ($0 FBA)</option>
                     </select>

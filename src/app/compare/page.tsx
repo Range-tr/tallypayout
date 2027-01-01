@@ -14,9 +14,9 @@ import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = buildMetadata({
   title:
-    "Compare Marketplace Seller Fees Across 15 US & UK Platforms + Price-Band Heatmap (2026)",
+    "Compare Marketplace Seller Fees Across 15 US & UK Platforms + Price-Band Heatmap (2027)",
   description:
-    "Enter your item cost, sale price, and shipping once to compare 2026 seller fees and net profit across 10 US ($) and 5 UK (£) marketplaces side-by-side, plus an interactive $12–$2,000 winner heatmap.",
+    "Enter your item cost, sale price, and shipping once to compare 2027 seller fees and net profit across 10 US ($) and 5 UK (£) marketplaces side-by-side, plus an interactive $12–$2,000 winner heatmap.",
   path: "/compare/",
 });
 
@@ -24,7 +24,7 @@ export default function CompareHubPage() {
   const webAppSchema = buildWebApplicationSchema({
     name: `${SITE_CONFIG.name} Multi-Platform Profit Comparison Matrix`,
     description:
-      "Compare 2026 e-commerce seller fees and take-home profit across 12 US and UK marketplaces side-by-side.",
+      "Compare 2027 e-commerce seller fees and take-home profit across 12 US and UK marketplaces side-by-side.",
     path: "/compare/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([

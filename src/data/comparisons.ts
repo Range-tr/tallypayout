@@ -21,10 +21,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "etsy-vs-shopify-fees",
     platformA: "etsy",
     platformB: "shopify",
-    seoTitle: "Etsy vs. Shopify Fees (2026 Comparison & Profit Calculator)",
+    seoTitle: "Etsy vs. Shopify Fees (2027 Comparison & Profit Calculator)",
     seoDescription:
-      "Compare 2026 Etsy US fees (~10%+ per organic order) against Shopify Payments (2.9% + $0.30 on Basic) side-by-side. Enter your item cost and price once to see real net profit.",
-    headline: "Etsy vs. Shopify Fees (2026)",
+      "Compare 2027 Etsy US fees (~10%+ per organic order) against Shopify Payments (2.9% + $0.30 on Basic) side-by-side. Enter your item cost and price once to see real net profit.",
+    headline: "Etsy vs. Shopify Fees (2027)",
     intro:
       "Should you sell on Etsy's built-in marketplace or run your own Shopify storefront? Compare exact per-order fees, payment processing, and take-home profit side-by-side.",
     verdictSummary:
@@ -35,7 +35,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 12,
     faqs: [
       {
-        question: "Which has lower per-order fees in 2026: Etsy or Shopify?",
+        question: "Which has lower per-order fees in 2027: Etsy or Shopify?",
         answer:
           "Shopify has significantly lower per-order fees (2.5%–2.9% + $0.30 via Shopify Payments) compared to Etsy ($0.20 listing + 6.5% transaction + 3.0% + $0.25 processing, plus potential 12%–15% Offsite Ads).",
       },
@@ -50,10 +50,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "ebay-vs-poshmark-fees",
     platformA: "ebay",
     platformB: "poshmark",
-    seoTitle: "eBay vs. Poshmark Fees (2026 Reseller Profit Comparison)",
+    seoTitle: "eBay vs. Poshmark Fees (2027 Reseller Profit Comparison)",
     seoDescription:
-      "Compare 2026 eBay US fees (13.6% + $0.40 on taxed total) against Poshmark US fees ($2.95 under $15 / 20% at $15+). See which resale platform pays you more.",
-    headline: "eBay vs. Poshmark Fees (2026)",
+      "Compare 2027 eBay US fees (13.6% + $0.40 on taxed total) against Poshmark US fees ($2.95 under $15 / 20% at $15+). See which resale platform pays you more.",
+    headline: "eBay vs. Poshmark Fees (2027)",
     intro:
       "Clothing and sneaker resellers constantly debate eBay vs. Poshmark. Plug in your item price, COGS, and shipping once to see the exact net payout difference.",
     verdictSummary:
@@ -64,7 +64,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 15,
     faqs: [
       {
-        question: "Does eBay or Poshmark take a bigger cut in 2026?",
+        question: "Does eBay or Poshmark take a bigger cut in 2027?",
         answer:
           "Poshmark takes 20% of the item price on sales $15 and over ($2.95 flat under $15). eBay takes 13.6% + $0.40 on most categories (including shipping and sales tax), which usually works out to 15%–17% of item price — still lower than Poshmark's 20%.",
       },
@@ -79,10 +79,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "depop-vs-mercari-fees",
     platformA: "depop",
     platformB: "mercari",
-    seoTitle: "Depop vs. Mercari Fees (2026 US Reseller Comparison)",
+    seoTitle: "Depop vs. Mercari Fees (2027 US Reseller Comparison)",
     seoDescription:
-      "Compare 2026 Depop US (0% selling fee + 3.3% + $0.45 processing) vs. Mercari US (flat 10% selling fee, $0 processing). Side-by-side profit calculator.",
-    headline: "Depop vs. Mercari Fees (2026)",
+      "Compare 2027 Depop US (0% selling fee + 3.3% + $0.45 processing) vs. Mercari US (flat 10% selling fee, $0 processing). Side-by-side profit calculator.",
+    headline: "Depop vs. Mercari Fees (2027)",
     intro:
       "Both Depop and Mercari overhauled their US seller fee structures. Compare Depop's 0% selling commission (3.3% + $0.45 processing) against Mercari's flat 10% fee side-by-side.",
     verdictSummary:
@@ -93,12 +93,12 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 10,
     faqs: [
       {
-        question: "Which platform has lower US seller fees in 2026: Depop or Mercari?",
+        question: "Which platform has lower US seller fees in 2027: Depop or Mercari?",
         answer:
           "On organic (non-boosted) US sales, Depop is lower because it charges 0% selling commission and only 3.3% + $0.45 processing, whereas Mercari charges a flat 10% selling fee on item price plus buyer-paid shipping.",
       },
       {
-        question: "Does Mercari charge a payment processing fee in 2026?",
+        question: "Does Mercari charge a payment processing fee in 2027?",
         answer:
           "No. Mercari US eliminated its separate seller payment processing fee; sellers pay only the flat 10% commission (plus $3.00 only if choosing Instant Pay instead of free ACH).",
       },
@@ -108,10 +108,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "ebay-vs-mercari-fees",
     platformA: "ebay",
     platformB: "mercari",
-    seoTitle: "eBay vs. Mercari Fees (2026 Seller Profit Calculator)",
+    seoTitle: "eBay vs. Mercari Fees (2027 Seller Profit Calculator)",
     seoDescription:
-      "Side-by-side 2026 fee comparison between eBay US (13.6% + $0.40 on taxed total) and Mercari US (flat 10% on item + shipping). Calculate your exact take-home profit.",
-    headline: "eBay vs. Mercari Fees (2026)",
+      "Side-by-side 2027 fee comparison between eBay US (13.6% + $0.40 on taxed total) and Mercari US (flat 10% on item + shipping). Calculate your exact take-home profit.",
+    headline: "eBay vs. Mercari Fees (2027)",
     intro:
       "Cross-listing between eBay and Mercari? Compare eBay's 13.6% + $0.40 tax-inclusive FVF against Mercari's streamlined 10% flat fee.",
     verdictSummary:
@@ -132,10 +132,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "tiktok-shop-vs-etsy-fees",
     platformA: "tiktok-shop",
     platformB: "etsy",
-    seoTitle: "TikTok Shop vs. Etsy Fees (2026 US Seller Comparison)",
+    seoTitle: "TikTok Shop vs. Etsy Fees (2027 US Seller Comparison)",
     seoDescription:
-      "Compare 2026 TikTok Shop US (6% referral fee) vs. Etsy US ($0.20 + 6.5% + 3% + $0.25) fees side-by-side. Factor in affiliate commissions and Offsite Ads.",
-    headline: "TikTok Shop vs. Etsy Fees (2026)",
+      "Compare 2027 TikTok Shop US (6% referral fee) vs. Etsy US ($0.20 + 6.5% + 3% + $0.25) fees side-by-side. Factor in affiliate commissions and Offsite Ads.",
+    headline: "TikTok Shop vs. Etsy Fees (2027)",
     intro:
       "Expanding your handmade, beauty, or gift brand from Etsy to TikTok Shop? Compare baseline organic fees as well as creator affiliate vs. Offsite Ads economics.",
     verdictSummary:
@@ -146,7 +146,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 9,
     faqs: [
       {
-        question: "Is TikTok Shop cheaper than Etsy for US sellers in 2026?",
+        question: "Is TikTok Shop cheaper than Etsy for US sellers in 2027?",
         answer:
           "Yes on organic sales: TikTok Shop's 6% referral fee includes payment processing and excludes sales tax, whereas Etsy combines $0.20 listing + 6.5% transaction + 3.0% + $0.25 payment processing.",
       },
@@ -156,10 +156,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "whatnot-vs-ebay-fees",
     platformA: "whatnot",
     platformB: "ebay",
-    seoTitle: "Whatnot vs. eBay Fees (2026 Trading Cards & Collectibles)",
+    seoTitle: "Whatnot vs. eBay Fees (2027 Trading Cards & Collectibles)",
     seoDescription:
-      "Compare 2026 Whatnot US fees (8% commission + 2.9% + $0.30 processing) vs. eBay US (13.6% / 13.25% + $0.40) for trading cards, sneakers, and collectibles.",
-    headline: "Whatnot vs. eBay Fees (2026)",
+      "Compare 2027 Whatnot US fees (8% commission + 2.9% + $0.30 processing) vs. eBay US (13.6% / 13.25% + $0.40) for trading cards, sneakers, and collectibles.",
+    headline: "Whatnot vs. eBay Fees (2027)",
     intro:
       "Selling trading cards, comics, coins, or vintage apparel? Compare Whatnot's livestream fee structure against eBay's marketplace final value fees.",
     verdictSummary:
@@ -180,10 +180,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "poshmark-vs-mercari-fees",
     platformA: "poshmark",
     platformB: "mercari",
-    seoTitle: "Poshmark vs. Mercari Fees (2026 US Seller Profit Calculator)",
+    seoTitle: "Poshmark vs. Mercari Fees (2027 US Seller Profit Calculator)",
     seoDescription:
-      "Compare 2026 Poshmark US (20% / $2.95 flat) vs. Mercari US (flat 10%, $0 payment processing) side-by-side. See exact net payout on clothing & home items.",
-    headline: "Poshmark vs. Mercari Fees (2026)",
+      "Compare 2027 Poshmark US (20% / $2.95 flat) vs. Mercari US (flat 10%, $0 payment processing) side-by-side. See exact net payout on clothing & home items.",
+    headline: "Poshmark vs. Mercari Fees (2027)",
     intro:
       "Both apps are staples for clothing and household resellers. Compare Mercari's flat 10% seller fee against Poshmark's 20% commission ($2.95 under $15).",
     verdictSummary:
@@ -204,10 +204,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "poshmark-vs-depop-fees",
     platformA: "poshmark",
     platformB: "depop",
-    seoTitle: "Poshmark vs. Depop Fees (2026 US Clothing Reseller Comparison)",
+    seoTitle: "Poshmark vs. Depop Fees (2027 US Clothing Reseller Comparison)",
     seoDescription:
-      "Compare 2026 Poshmark US (20% fee) against Depop US (0% selling fee + 3.3% + $0.45 processing). Calculate exact profit for vintage and streetwear.",
-    headline: "Poshmark vs. Depop Fees (2026)",
+      "Compare 2027 Poshmark US (20% fee) against Depop US (0% selling fee + 3.3% + $0.45 processing). Calculate exact profit for vintage and streetwear.",
+    headline: "Poshmark vs. Depop Fees (2027)",
     intro:
       "Selling vintage, Y2K, or streetwear? Compare Depop US's 0% selling commission against Poshmark's 20% commission side-by-side.",
     verdictSummary:
@@ -218,7 +218,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 15,
     faqs: [
       {
-        question: "Why is Depop so much cheaper for sellers than Poshmark in 2026?",
+        question: "Why is Depop so much cheaper for sellers than Poshmark in 2027?",
         answer:
           "Depop removed its 10% US selling fee and shifted a marketplace fee onto buyers, leaving sellers with only 3.3% + $0.45 payment processing, whereas Poshmark still deducts 20% from the seller's sale price.",
       },
@@ -228,10 +228,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "ebay-vs-depop-fees",
     platformA: "ebay",
     platformB: "depop",
-    seoTitle: "eBay vs. Depop Fees (2026 US Seller Profit Calculator)",
+    seoTitle: "eBay vs. Depop Fees (2027 US Seller Profit Calculator)",
     seoDescription:
-      "Compare 2026 eBay US (13.6% + $0.40) vs. Depop US (0% selling fee + 3.3% + $0.45) side-by-side to see where your vintage and fashion inventory makes more profit.",
-    headline: "eBay vs. Depop Fees (2026)",
+      "Compare 2027 eBay US (13.6% + $0.40) vs. Depop US (0% selling fee + 3.3% + $0.45) side-by-side to see where your vintage and fashion inventory makes more profit.",
+    headline: "eBay vs. Depop Fees (2027)",
     intro:
       "Deciding whether to list vintage apparel on eBay or Depop? Compare eBay's 13.6% + $0.40 tax-inclusive fee against Depop's 0% selling commission.",
     verdictSummary:
@@ -252,10 +252,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "tiktok-shop-vs-shopify-fees",
     platformA: "tiktok-shop",
     platformB: "shopify",
-    seoTitle: "TikTok Shop vs. Shopify Fees (2026 US Brand Comparison)",
+    seoTitle: "TikTok Shop vs. Shopify Fees (2027 US Brand Comparison)",
     seoDescription:
-      "Compare 2026 TikTok Shop US (6% referral fee) against Shopify Payments (2.9% + $0.30 Basic). Understand per-order fees vs. paid ad acquisition costs.",
-    headline: "TikTok Shop vs. Shopify Fees (2026)",
+      "Compare 2027 TikTok Shop US (6% referral fee) against Shopify Payments (2.9% + $0.30 Basic). Understand per-order fees vs. paid ad acquisition costs.",
+    headline: "TikTok Shop vs. Shopify Fees (2027)",
     intro:
       "DTC brands often run both Shopify and TikTok Shop. Compare TikTok Shop's 6% referral commission against Shopify Payments' ~2.9% + $0.30 processing.",
     verdictSummary:
@@ -276,10 +276,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "etsy-vs-ebay-fees",
     platformA: "etsy",
     platformB: "ebay",
-    seoTitle: "Etsy vs. eBay Fees (2026 US Vintage & Handmade Comparison)",
+    seoTitle: "Etsy vs. eBay Fees (2027 US Vintage & Handmade Comparison)",
     seoDescription:
-      "Compare 2026 Etsy US ($0.20 + 6.5% + 3% + $0.25) against eBay US (13.6% + $0.40) side-by-side for vintage goods, crafts, and collectibles.",
-    headline: "Etsy vs. eBay Fees (2026)",
+      "Compare 2027 Etsy US ($0.20 + 6.5% + 3% + $0.25) against eBay US (13.6% + $0.40) side-by-side for vintage goods, crafts, and collectibles.",
+    headline: "Etsy vs. eBay Fees (2027)",
     intro:
       "Vintage sellers and crafters frequently cross-list on both Etsy and eBay. Compare organic Etsy fees (~10.6%) against eBay's 13.6% + $0.40 FVF.",
     verdictSummary:
@@ -290,7 +290,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 15,
     faqs: [
       {
-        question: "Is Etsy or eBay cheaper for vintage sellers in 2026?",
+        question: "Is Etsy or eBay cheaper for vintage sellers in 2027?",
         answer:
           "Etsy is cheaper on organic sales (~10.6% vs. eBay's ~15%–16% effective rate on item price including tax/shipping impact), unless Etsy Offsite Ads (12%–15%) apply to the order.",
       },
@@ -300,10 +300,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "etsy-uk-vs-tiktok-shop-uk-fees",
     platformA: "etsy-uk",
     platformB: "tiktok-shop-uk",
-    seoTitle: "Etsy UK vs. TikTok Shop UK Fees (2026 GBP Comparison)",
+    seoTitle: "Etsy UK vs. TikTok Shop UK Fees (2027 GBP Comparison)",
     seoDescription:
-      "Compare 2026 Etsy UK fees (£0.16 + 6.5% + 4% + £0.20 + 0.48% regulatory fee) against TikTok Shop UK (9% VAT-incl. commission) side-by-side in GBP (£).",
-    headline: "Etsy UK vs. TikTok Shop UK Fees (2026)",
+      "Compare 2027 Etsy UK fees (£0.16 + 6.5% + 4% + £0.20 + 0.48% regulatory fee) against TikTok Shop UK (9% VAT-incl. commission) side-by-side in GBP (£).",
+    headline: "Etsy UK vs. TikTok Shop UK Fees (2027)",
     intro:
       "Selling handmade, beauty, or gifts in the United Kingdom? Compare Etsy UK's multi-layered fee stack (~12%–14%) against TikTok Shop UK's 9% commission in GBP (£).",
     verdictSummary:
@@ -314,7 +314,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 8,
     faqs: [
       {
-        question: "Which UK platform has lower organic fees in 2026: Etsy UK or TikTok Shop UK?",
+        question: "Which UK platform has lower organic fees in 2027: Etsy UK or TikTok Shop UK?",
         answer:
           "TikTok Shop UK's 9% commission is lower than Etsy UK's combined organic stack (6.5% transaction + 4.0% + £0.20 payments + 0.48% UK Regulatory Operating Fee + ~£0.16 listing fee).",
       },
@@ -324,12 +324,12 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "amazon-fba-vs-shopify-fees",
     platformA: "amazon-fba",
     platformB: "shopify",
-    seoTitle: "Amazon FBA vs. Shopify Fees (2026 US Brand Profit Comparison)",
+    seoTitle: "Amazon FBA vs. Shopify Fees (2027 US Brand Profit Comparison)",
     seoDescription:
-      "Compare 2026 Amazon FBA US (15% referral + $3.30–$6.75 FBA pick-and-pack) against Shopify Payments (2.9% + $0.30 Basic + self-shipping) side-by-side.",
-    headline: "Amazon FBA vs. Shopify Fees (2026)",
+      "Compare 2027 Amazon FBA US (15% referral + $3.30–$6.75 FBA pick-and-pack) against Shopify Payments (2.9% + $0.30 Basic + self-shipping) side-by-side.",
+    headline: "Amazon FBA vs. Shopify Fees (2027)",
     intro:
-      "Private-label brands frequently weigh Amazon FBA's built-in Prime demand against Shopify's low 2.9% + $0.30 checkout fees. Compare exact 2026 unit economics below.",
+      "Private-label brands frequently weigh Amazon FBA's built-in Prime demand against Shopify's low 2.9% + $0.30 checkout fees. Compare exact 2027 unit economics below.",
     verdictSummary:
       "Shopify keeps ~$4–$9 more net profit per order on organic or repeat customers because you avoid Amazon's 15% referral fee. However, Amazon FBA's $3.30–$4.65 standard fulfillment often beats retail USPS shipping labels and converts cold traffic without Meta/Google ad spend.",
     defaultSalePrice: 34.99,
@@ -338,7 +338,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 8.5,
     faqs: [
       {
-        question: "Is Amazon FBA or Shopify more profitable per unit in 2026?",
+        question: "Is Amazon FBA or Shopify more profitable per unit in 2027?",
         answer:
           "On a $35 product, Shopify nets more per organic sale (~2.9% + $0.30 vs. Amazon's 15% + ~$4.65 FBA). Once you factor in paid customer acquisition (Meta/TikTok ads vs. Amazon PPC), compare Break-Even ROAS on both calculators.",
       },
@@ -348,12 +348,12 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "stockx-vs-ebay-fees",
     platformA: "stockx",
     platformB: "ebay",
-    seoTitle: "StockX vs. eBay Fees (2026 Sneakers & Collectibles Comparison)",
+    seoTitle: "StockX vs. eBay Fees (2027 Sneakers & Collectibles Comparison)",
     seoDescription:
-      "Compare 2026 StockX Level 1 fees (9% + 3% processing + $5 shipping, $5 min) against eBay US fees side-by-side for sneakers, streetwear, and collectibles.",
-    headline: "StockX vs. eBay Fees (2026)",
+      "Compare 2027 StockX Level 1 fees (9% + 3% processing + $5 shipping, $5 min) against eBay US fees side-by-side for sneakers, streetwear, and collectibles.",
+    headline: "StockX vs. eBay Fees (2027)",
     intro:
-      "Sneaker and streetwear resellers regularly decide between StockX's instant bid liquidity and eBay's authenticity guarantee. Compare exact 2026 take-home payouts.",
+      "Sneaker and streetwear resellers regularly decide between StockX's instant bid liquidity and eBay's authenticity guarantee. Compare exact 2027 take-home payouts.",
     verdictSummary:
       "For sneakers over $150, eBay's 8% sneaker category rate beats StockX Level 1 (12% + $5 shipping) significantly. On non-sneaker collectibles over $100, StockX (12% + $5) often edges out eBay's standard 13.6% FVF on taxed totals, while eBay wins on items under $60 where StockX's $5 minimum fee hurts.",
     defaultSalePrice: 220,
@@ -362,7 +362,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 160,
     faqs: [
       {
-        question: "Is StockX or eBay cheaper for selling $200 sneakers in 2026?",
+        question: "Is StockX or eBay cheaper for selling $200 sneakers in 2027?",
         answer:
           "eBay's Authenticity Guarantee sneaker tier charges 8% on pairs $150+, compared to StockX Level 1's 12% combined (9% transaction + 3% processing) plus $5 inbound shipping.",
       },
@@ -372,10 +372,10 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     slug: "vinted-uk-vs-depop-uk-fees",
     platformA: "vinted-uk",
     platformB: "depop-uk",
-    seoTitle: "Vinted UK vs. Depop UK Fees (2026 GBP Reseller Comparison)",
+    seoTitle: "Vinted UK vs. Depop UK Fees (2027 GBP Reseller Comparison)",
     seoDescription:
-      "Compare 2026 Vinted UK (£0 seller fee) against Depop UK (0% selling + 2.9% + £0.30 processing) side-by-side in GBP (£).",
-    headline: "Vinted UK vs. Depop UK Fees (2026)",
+      "Compare 2027 Vinted UK (£0 seller fee) against Depop UK (0% selling + 2.9% + £0.30 processing) side-by-side in GBP (£).",
+    headline: "Vinted UK vs. Depop UK Fees (2027)",
     intro:
       "Both Vinted UK and Depop UK dropped 10% selling fees, making them the top UK fashion resale apps. Compare Vinted's pure £0 payout against Depop's 2.9% + £0.30 processing.",
     verdictSummary:
@@ -386,7 +386,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
     defaultItemCost: 7,
     faqs: [
       {
-        question: "Which pays more in the UK in 2026: Vinted or Depop?",
+        question: "Which pays more in the UK in 2027: Vinted or Depop?",
         answer:
           "At the exact same listing price, Vinted UK pays slightly more because sellers pay £0 while Depop UK deducts 2.9% + £0.30 payment processing.",
       },

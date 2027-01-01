@@ -11,11 +11,12 @@ export type AmazonFbaTier =
   | "large-std-3lb"
   | "fbm";
 
+// 2027 US FBA Standard-Size baseline ($10–$50 price band, eff. Jan 15, 2027: +$0.40 Small Std, +$0.12 Large Std)
 export const AMAZON_FBA_TIER_FEES: Record<AmazonFbaTier, number> = {
-  "small-std": 3.3,
-  "large-std-1lb": 4.65,
-  "large-std-2lb": 6.1,
-  "large-std-3lb": 6.75,
+  "small-std": 3.7,
+  "large-std-1lb": 4.77,
+  "large-std-2lb": 6.22,
+  "large-std-3lb": 6.87,
   fbm: 0,
 };
 
@@ -528,12 +529,12 @@ export function calculateFees(
         });
 
         const tier: AmazonFbaTier = addons.amazonFbaTier ?? "large-std-1lb";
-        const baseFba = AMAZON_FBA_TIER_FEES[tier] ?? 4.65;
+        const baseFba = AMAZON_FBA_TIER_FEES[tier] ?? 4.77;
         if (baseFba > 0) {
           feeItems.push({
             label: "FBA Fulfillment Fee",
             amount: baseFba,
-            detail: `2026 Standard-Size tier (${tier})`,
+            detail: `2027 Standard-Size tier (${tier}, eff. Jan 15, 2027)`,
           });
           if (addons.amazonPeakSurcharge) {
             const surcharge = baseFba * 0.035 + 0.35;

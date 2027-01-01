@@ -1,48 +1,56 @@
-# TallyPayout — Complete 2026 US & UK E-Commerce Seller Fee Reference
+# TallyPayout — Complete 2027 US & UK E-Commerce Seller Fee Reference
 
 Website: https://tallypayout.com/
-Open JSON Dataset: https://tallypayout.com/data/2026-marketplace-fees.json
-Last Verified: December 2026
+Open JSON Dataset (2027): https://tallypayout.com/data/2027-marketplace-fees.json
+Archived 2026 Snapshot: https://tallypayout.com/data/2026-marketplace-fees.json
+Last Verified: January 2027
 Execution Model: 100% client-side (browser-local), free, no sign-up required, 5 languages (EN, ZH, ES, DE, FR).
 
 ---
 
 ## 1. What Makes TallyPayout Unique
-1. **Accurate Tax & Shipping Base Modeling**: Distinguishes marketplaces that charge fees on buyer sales tax and shipping (e.g., eBay US, Etsy, Whatnot, Depop) from those that exclude buyer sales tax (e.g., Poshmark, TikTok Shop, Mercari, Shopify).
-2. **Piecewise Reverse Pricing Solver**: Solves the exact retail listing price required to earn a target dollar/pound profit or target net profit margin across real fee cliffs and caps (Poshmark $15 cliff, eBay $10 per-order cliff and $7,500 FVF tier, Whatnot $1,500 commission cap, Etsy $100 Offsite Ads cap).
-3. **Bulk 500-SKU CSV Workbench (`/bulk-calculator/`)**: Drag-and-drop CSV upload, inline editing, reverse target-margin pricing across up to 500 SKUs, Break-Even ROAS, Max Ad CPA, and Excel/CSV export — stored locally in the user's browser.
-4. **2018–2026 Historical Fee Change Tracker (`/fee-history/`)**: Interactive stock-style fee rate curves and verified milestone archive documenting official fee increases, cuts, and policy reversals.
-5. **Free Blog Embed Widgets (`/embed/[slug]/`)**: Responsive, ad-free iframe calculators that bloggers and newsletters can embed for free.
+1. **Accurate Tax & Shipping Base Modeling**: Distinguishes marketplaces that charge fees on buyer sales tax and shipping (e.g., eBay US, Etsy, Whatnot, Depop, Shopify) from those that exclude buyer sales tax (e.g., Amazon FBA, Poshmark, TikTok Shop, Mercari, StockX).
+2. **Piecewise Reverse Pricing Solver**: Solves the exact retail listing price required to earn a target dollar/pound profit or target net profit margin across real fee cliffs and caps (Poshmark $15 cliff, eBay $10 per-order cliff and $7,500 FVF tier, Whatnot $1,500 commission cap, StockX $5 minimum fee, Etsy $100 Offsite Ads cap).
+3. **Bulk 500-SKU CSV Workbench (`/bulk-calculator/`)**: Drag-and-drop CSV upload, AI messy supplier quote parsing, inline editing, reverse target-margin pricing across up to 500 SKUs, Break-Even ROAS, Max Ad CPA, and Excel/CSV export — stored locally in the user's browser.
+4. **Discount Trap, Bundle & Paid Ads Profit Lab (`/profit-lab/`)**: Models 5%–40% OFF promo profit erosion, required volume surge to break even, and 1-Pack vs. 2-Pack vs. 3-Pack bundle multipliers.
+5. **2018–2027 Historical Fee Change Tracker (`/fee-history/`)**: Interactive stock-style fee rate curves and verified milestone archive documenting official fee increases, cuts, and policy reversals across 15 US & UK marketplaces.
+6. **Free Blog Embed Widgets (`/embed/[slug]/`)**: Responsive, ad-free iframe calculators that bloggers and newsletters can embed for free.
 
 ---
 
-## 2. Verified 2026 US Marketplace Fee Schedules (USD $)
+## 2. Verified 2027 US Marketplace Fee Schedules (USD $)
 
-| Platform | 2026 Standard Organic Fees | Fee on Buyer Shipping? | Fee on Buyer Sales Tax? | Key Optional / Tier Modifiers | Calculator URL |
+| Platform | 2027 Standard Organic Fees | Fee on Buyer Shipping? | Fee on Buyer Sales Tax? | Key Optional / Tier Modifiers | Calculator URL |
 | --- | --- | --- | --- | --- | --- |
-| **TikTok Shop (US)** | 6.0% referral fee (0% separate payment fee) | Yes (on customer payment minus tax) | No | Creator Affiliate Commission (0–30%), Jewelry/Watches 5% | https://tallypayout.com/calculators/tiktok-shop-fee-calculator/ |
+| **TikTok Shop (US)** | 6.0% referral fee (0% separate payment fee) | Yes (on customer payment minus tax) | No | Creator Affiliate Commission (0–30%), Pre-owned/Fine Jewelry 5% | https://tallypayout.com/calculators/tiktok-shop-fee-calculator/ |
 | **Etsy (US)** | $0.20 listing + 6.5% transaction + 3.0% + $0.25 Etsy Payments | Yes | Yes (on Etsy Payments processing) | Offsite Ads 15% (<$10k/yr) or 12% (≥$10k/yr, $100 cap) | https://tallypayout.com/calculators/etsy-fee-calculator/ |
+| **Amazon FBA (US)** | 15% standard referral + 2027 Standard-Size FBA ($3.70–$6.87 for $10–$50 band, eff. Jan 15, 2027) | Yes | No | Electronics 8%, 3.5% Fuel & Logistics Surcharge, Amazon PPC (0–30%), FBM ($0 FBA) | https://tallypayout.com/calculators/amazon-fba-fee-calculator/ |
 | **eBay (US)** | 13.6% Final Value Fee (most categories, up to $7,500) + $0.30 (≤$10) or $0.40 (>$10) per order | Yes | Yes | Books/Media 15.3%, Sneakers $150+ 8%, Promoted Listings 0–20% | https://tallypayout.com/calculators/ebay-fee-calculator/ |
-| **Whatnot (US)** | 8.0% commission (capped at $1,500/item) + 2.9% + $0.30 payment processing | Yes (on processing) | Yes (on processing) | Coins & Money 4%, Electronics 5%, rolling volume tiers | https://tallypayout.com/calculators/whatnot-fee-calculator/ |
+| **Whatnot (US)** | 8.0% commission (capped at $1,500/item) + 2.9% + $0.30 payment processing | Yes (on processing) | Yes (on processing) | Coins & Money 4%, Electronics 5%, rolling 28-day volume tiers down to 3% | https://tallypayout.com/calculators/whatnot-fee-calculator/ |
 | **Depop (US)** | 0% selling commission + 3.3% + $0.45 payment processing | Yes | Yes | Optional Boosted Listing +12% | https://tallypayout.com/calculators/depop-fee-calculator/ |
 | **Poshmark (US)** | Flat $2.95 for sales under $15; 20% for sales $15+ | No (buyer pays flat USPS shipping) | No | Optional Seller Shipping Discount ($2, $3, or Free $7.97) | https://tallypayout.com/calculators/poshmark-fee-calculator/ |
-| **Mercari (US)** | 10% flat seller fee ($0 separate payment processing fee) | Yes (on seller-paid shipping; excluded on buyer-paid Mercari label) | No | Optional Instant Pay withdrawal $3.00 | https://tallypayout.com/calculators/mercari-fee-calculator/ |
+| **Mercari (US)** | 10% flat seller fee ($0 separate payment processing, $0 ACH payout) | Yes (on seller-paid shipping; excluded on buyer-paid Mercari label) | No | Optional Instant Pay withdrawal $3.00 | https://tallypayout.com/calculators/mercari-fee-calculator/ |
+| **StockX (US)** | 9%–7% Seller Levels 1–5 ($5.00 min) + 3.0% payment processing + $5.00 US seller shipping | No | No | StockX Live livestream fee is 2% lower than seller tier (5%–7% + 3%) | https://tallypayout.com/calculators/stockx-fee-calculator/ |
 | **Shopify (US)** | Basic: 2.9% + $0.30; Grow: 2.7% + $0.30; Advanced: 2.5% + $0.30 | Yes | Yes (payment processor charges on total checkout) | Amex/Premium +0.6%, International +1.0%, 3rd-party gateway surcharge | https://tallypayout.com/calculators/shopify-fee-calculator/ |
 
 ---
 
-## 3. Verified 2026 UK Marketplace Fee Schedules (GBP £)
+## 3. Verified 2027 UK Marketplace Fee Schedules (GBP £)
 
-| Platform | 2026 Standard Organic Fees | Key UK Nuances | Calculator URL |
+| Platform | 2027 Standard Organic Fees | Key UK Nuances | Calculator URL |
 | --- | --- | --- | --- |
 | **TikTok Shop (UK)** | 9.0% standard referral fee (5.0% select electronics) | Raised from 5% to 9% in September 2024 | https://tallypayout.com/calculators/tiktok-shop-uk-fee-calculator/ |
-| **Etsy (UK)** | £0.16 listing + 6.5% transaction + 4.0% + £0.20 Etsy Payments + **0.48% UK Regulatory Operating Fee** | UK Regulatory Fee increased 50% (0.32% → 0.48%) on June 22, 2026; optional +2.5% currency conversion | https://tallypayout.com/calculators/etsy-uk-fee-calculator/ |
-| **Depop (UK)** | 0% selling commission + 2.9% + £0.30 payment processing | Eliminated 10% UK selling fee in March 2024; Boosted Listing raised to 12% in 2026 | https://tallypayout.com/calculators/depop-uk-fee-calculator/ |
-| **eBay (UK)** | **0% for UK Private Sellers** (most categories); Business Sellers 12.9% + £0.30 | Private seller 0% FVF rollout in Oct 2024; Buyer Protection Fee paid by buyer | https://tallypayout.com/calculators/ebay-uk-fee-calculator/ |
+| **Etsy (UK)** | £0.16 listing + 6.5% transaction + 4.0% + £0.20 Etsy Payments + **0.48% UK Regulatory Operating Fee** | UK Regulatory Fee hiked 50% (0.32% → 0.48%) on June 22, 2026; optional +2.5% currency conversion | https://tallypayout.com/calculators/etsy-uk-fee-calculator/ |
+| **Depop (UK)** | 0% selling commission + 2.9% + £0.30 payment processing | Eliminated 10% UK selling fee in March 2024; Boosted Listing raised to 12% in March 2026 | https://tallypayout.com/calculators/depop-uk-fee-calculator/ |
+| **eBay (UK)** | **0% for UK Private Sellers** (most categories); Business Sellers ~12.9% + £0.40 + 0.35% Regulatory Fee | Private seller 0% FVF retained into 2027; Buyer Protection Fee paid by buyer | https://tallypayout.com/calculators/ebay-uk-fee-calculator/ |
+| **Vinted (UK)** | **£0 seller commission (0%)** | Buyer pays Buyer Protection fee; optional Item Bumps (£1.15–£2.30) and Wardrobe Spotlight | https://tallypayout.com/calculators/vinted-uk-fee-calculator/ |
 
 ---
 
-## 4. Key 2018–2026 Historical Marketplace Fee Milestones
+## 4. Key 2018–2027 Historical Marketplace Fee Milestones
+- **Amazon FBA US (Feb 1, 2027)**: Eliminated separate Storage Utilization Surcharge and consolidated aged inventory penalties into a unified age-based monthly storage schedule.
+- **Amazon FBA US (Jan 15, 2027)**: Raised US FBA fulfillment fees by an average of +$0.19/unit (+$0.40 Small Standard / +$0.12 Large Standard for $10–$50 items; +$0.70 / +$0.47 above $50), retained the 3.5% fuel & logistics surcharge, and excluded 5 categories from Low-Price FBA.
+- **StockX Live (2027)**: Ongoing livestream selling commissions set at 2 percentage points below each seller's Verified Marketplace level (5%–7% + 3% processing).
 - **Etsy UK (Jun 22, 2026)**: Raised UK Regulatory Operating Fee by 50% from 0.32% to 0.48%.
 - **Depop US & UK (Mar 2026)**: Raised optional Boosted Listing promotional fee from 8% to 12% while keeping 0% organic selling fee.
 - **eBay US (Feb 2025)**: Raised most-category Final Value Fee from 13.25% to 13.6% (+0.35%).
@@ -51,18 +59,21 @@ Execution Model: 100% client-side (browser-local), free, no sign-up required, 5 
 - **eBay UK (Oct 2024)**: Eliminated Final Value Fees (0%) for UK private sellers across most categories.
 - **TikTok Shop UK (Sep 2024)**: Raised standard UK seller commission from 5% to 9%.
 - **Depop US (Jul 2024)**: Eliminated 10% selling commission for US sellers (payment processing 3.3% + $0.45 remains).
-- **TikTok Shop US (Apr–Jul 2024)**: Phased referral commission up from 2% → 6% → 8% promo tests → stabilized at 6% standard.
+- **TikTok Shop US (Apr–Jul 2024)**: Phased referral commission up from 2% → 6% standard.
 - **Etsy (Apr 2022)**: Raised transaction fee from 5.0% to 6.5% (+30% relative increase).
 
 ---
 
 ## 5. High-Intent Head-to-Head Comparisons & Scenarios
-- [Etsy vs. Shopify Fees (2026)](https://tallypayout.com/compare/etsy-vs-shopify-fees/)
-- [eBay vs. Poshmark Fees (2026)](https://tallypayout.com/compare/ebay-vs-poshmark-fees/)
-- [Depop vs. Mercari Fees (2026)](https://tallypayout.com/compare/depop-vs-mercari-fees/)
-- [TikTok Shop vs. Etsy Fees (2026)](https://tallypayout.com/compare/tiktok-shop-vs-etsy-fees/)
-- [TikTok Shop vs. Shopify Fees (2026)](https://tallypayout.com/compare/tiktok-shop-vs-shopify-fees/)
-- [eBay vs. Mercari Fees (2026)](https://tallypayout.com/compare/ebay-vs-mercari-fees/)
+- [Amazon FBA vs. Shopify Fees (2027)](https://tallypayout.com/compare/amazon-fba-vs-shopify-fees/)
+- [StockX vs. eBay Fees (2027)](https://tallypayout.com/compare/stockx-vs-ebay-fees/)
+- [Vinted UK vs. Depop UK Fees (2027)](https://tallypayout.com/compare/vinted-uk-vs-depop-uk-fees/)
+- [Etsy vs. Shopify Fees (2027)](https://tallypayout.com/compare/etsy-vs-shopify-fees/)
+- [eBay vs. Poshmark Fees (2027)](https://tallypayout.com/compare/ebay-vs-poshmark-fees/)
+- [Depop vs. Mercari Fees (2027)](https://tallypayout.com/compare/depop-vs-mercari-fees/)
+- [TikTok Shop vs. Etsy Fees (2027)](https://tallypayout.com/compare/tiktok-shop-vs-etsy-fees/)
+- [TikTok Shop vs. Shopify Fees (2027)](https://tallypayout.com/compare/tiktok-shop-vs-shopify-fees/)
+- [eBay vs. Mercari Fees (2027)](https://tallypayout.com/compare/ebay-vs-mercari-fees/)
 - [Etsy + Printful POD Profit Calculator](https://tallypayout.com/calculators/etsy-printful-profit-calculator/)
 - [TikTok Shop Creator Affiliate Calculator](https://tallypayout.com/calculators/tiktok-shop-affiliate-calculator/)
 - [Etsy Digital Downloads Profit Calculator](https://tallypayout.com/calculators/etsy-digital-download-calculator/)

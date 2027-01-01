@@ -268,7 +268,7 @@ export function MultiPlatformCompare({
           }}
         >
           <span>
-            2026 {region} ({sym})
+            2027 {region} ({sym})
           </span>
           <div className="apple-segmented">
             <button

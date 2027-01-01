@@ -338,7 +338,7 @@ export function CalculatorPageHeader({
             {displayTitle}
           </h1>
           <p className="text-[0.9375rem]" style={{ color: "var(--label-2)" }}>
-            {platform.shortRateSummary} · 2026 {platform.country}{" "}
+            {platform.shortRateSummary} · 2027 {platform.country}{" "}
             {t.calcScheduleSuffix}
           </p>
         </div>
@@ -360,7 +360,7 @@ export function CalculatorReferenceSections({
 
   return (
     <>
-      {/* Official 2026 Fee Schedule Table */}
+      {/* Official 2027 Fee Schedule Table */}
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-4">
           <div>

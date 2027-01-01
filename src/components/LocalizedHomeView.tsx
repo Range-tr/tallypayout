@@ -49,7 +49,7 @@ const TICKER_ITEMS: {
   { id: "etsy-uk", rate: "10.98%", delta: "+0.48% Reg", tone: "up" },
   { id: "depop", rate: "3.3%", delta: "-10.0%", tone: "down" },
   { id: "ebay", rate: "13.6%", delta: "+1.0%", tone: "up" },
-  { id: "amazon-fba", rate: "15% + FBA", delta: "2026 Tier", tone: "flat" },
+  { id: "amazon-fba", rate: "15% + FBA", delta: "2027 Tier", tone: "flat" },
   { id: "vinted-uk", rate: "£0", delta: "0% Seller", tone: "down" },
 ];
 
@@ -58,7 +58,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
 
   return (
     <div className="min-w-0 w-full overflow-x-clip">
-      {/* Signature Obsidian 2026 Live Fee Ticker Tape */}
+      {/* Signature Obsidian 2027 Live Fee Ticker Tape */}
       <div
         className="w-full max-w-full overflow-x-auto"
         style={{
@@ -73,7 +73,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
             style={{ color: "#34d399" }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-            2026 FEE TAPE
+            2027 FEE TAPE
           </Link>
           <div className="flex items-center gap-5">
             {TICKER_ITEMS.map((item) => {
@@ -167,7 +167,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
 
           {/* Asymmetric Financial Bento Command Deck */}
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Left 7 Cols: 2026 Marketplace Fee Index (2-Col Financial Ticker Grid) */}
+            {/* Left 7 Cols: 2027 Marketplace Fee Index (2-Col Financial Ticker Grid) */}
             <div className="lg:col-span-7 apple-card overflow-hidden flex flex-col">
               <div
                 className="flex items-center justify-between px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.06em]"
@@ -185,7 +185,7 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
                   />
                   {t.heroIndexTitle}
                 </span>
-                <span className="font-mono-num">2022 → 2026</span>
+                <span className="font-mono-num">2022 → 2027</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 flex-1">

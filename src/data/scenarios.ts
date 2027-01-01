@@ -29,11 +29,11 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "etsy",
     title: "Etsy + Printful Print-on-Demand Profit Calculator",
     shortTitle: "Etsy Printful POD",
-    seoTitle: "Etsy Printful Profit Calculator (2026 POD Margins & Fees)",
+    seoTitle: "Etsy Printful Profit Calculator (2027 POD Margins & Fees)",
     seoDescription:
-      "Calculate real 2026 Etsy + Printful POD net margins. Pre-configured for t-shirt & mug fulfillment costs, Etsy's 6.5% transaction fee, payment processing, and Offsite Ads.",
+      "Calculate real 2027 Etsy + Printful POD net margins. Pre-configured for t-shirt & mug fulfillment costs, Etsy's 6.5% transaction fee, payment processing, and Offsite Ads.",
     heroSubtitle:
-      "Model your exact Print-on-Demand margins on Etsy by combining Printful base production costs, fulfillment shipping, and 2026 Etsy US seller fees.",
+      "Model your exact Print-on-Demand margins on Etsy by combining Printful base production costs, fulfillment shipping, and 2027 Etsy US seller fees.",
     defaults: {
       salePrice: 28.99,
       buyerShipping: 4.99,
@@ -72,9 +72,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "etsy",
     title: "Etsy + Printify Print-on-Demand Profit Calculator",
     shortTitle: "Etsy Printify POD",
-    seoTitle: "Etsy Printify Profit Calculator (2026 POD Margin & Pricing)",
+    seoTitle: "Etsy Printify Profit Calculator (2027 POD Margin & Pricing)",
     seoDescription:
-      "Calculate 2026 Etsy + Printify profit margins in seconds. Pre-loaded with Printify Premium blank + shipping economics, 6.5% Etsy transaction fee, payment processing, and Offsite Ads.",
+      "Calculate 2027 Etsy + Printify profit margins in seconds. Pre-loaded with Printify Premium blank + shipping economics, 6.5% Etsy transaction fee, payment processing, and Offsite Ads.",
     heroSubtitle:
       "Pre-configured for Printify sellers on Etsy (such as Monster Digital or SwiftPOD apparel & mugs) so you can protect margins against Etsy fees and Offsite Ads.",
     defaults: {
@@ -110,9 +110,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "etsy",
     title: "Etsy Digital Products & Downloads Profit Calculator",
     shortTitle: "Etsy Digital Products",
-    seoTitle: "Etsy Digital Downloads Fee & Profit Calculator (2026 US)",
+    seoTitle: "Etsy Digital Downloads Fee & Profit Calculator (2027 US)",
     seoDescription:
-      "Calculate real 2026 Etsy fees on digital downloads, SVG files, Notion templates, and printables. See how $0.20 listing + $0.25 processing fees impact low-ticket $3–$12 digital products.",
+      "Calculate real 2027 Etsy fees on digital downloads, SVG files, Notion templates, and printables. See how $0.20 listing + $0.25 processing fees impact low-ticket $3–$12 digital products.",
     heroSubtitle:
       "Built for digital download sellers (printables, Canva templates, SVGs, planners) with $0 shipping and $0 unit COGS — showing the true impact of Etsy's fixed $0.45 fee floor.",
     defaults: {
@@ -148,11 +148,11 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "tiktok-shop",
     title: "TikTok Shop Creator Affiliate Profit Calculator",
     shortTitle: "TikTok Shop Affiliate",
-    seoTitle: "TikTok Shop Affiliate Commission & Profit Calculator (2026)",
+    seoTitle: "TikTok Shop Affiliate Commission & Profit Calculator (2027)",
     seoDescription:
-      "Calculate your 2026 TikTok Shop US net profit when paying creator affiliate commissions (10%–25%) alongside the 6% platform referral fee. Includes Reverse Pricing.",
+      "Calculate your 2027 TikTok Shop US net profit when paying creator affiliate commissions (10%–25%) alongside the 6% platform referral fee. Includes Reverse Pricing.",
     heroSubtitle:
-      "Pre-configured for TikTok Shop US sellers running Open or Target Creator Affiliate collaborations alongside the 2026 6% platform referral fee.",
+      "Pre-configured for TikTok Shop US sellers running Open or Target Creator Affiliate collaborations alongside the 2027 6% platform referral fee.",
     defaults: {
       salePrice: 34.99,
       buyerShipping: 0,
@@ -190,9 +190,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "shopify",
     title: "Shopify + Printful Print-on-Demand Profit Calculator",
     shortTitle: "Shopify Printful POD",
-    seoTitle: "Shopify Printful Profit Calculator (2026 DTC POD Margins)",
+    seoTitle: "Shopify Printful Profit Calculator (2027 DTC POD Margins)",
     seoDescription:
-      "Calculate 2026 Shopify + Printful / Printify DTC margins. Factor Shopify Payments (2.9% + $0.30), POD production costs, fulfillment shipping, and reverse-pricing targets.",
+      "Calculate 2027 Shopify + Printful / Printify DTC margins. Factor Shopify Payments (2.9% + $0.30), POD production costs, fulfillment shipping, and reverse-pricing targets.",
     heroSubtitle:
       "Compare how much more per-order profit you keep running Print-on-Demand on your own Shopify storefront (~2.9% + $0.30) versus marketplaces.",
     defaults: {
@@ -227,9 +227,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     platformId: "whatnot",
     title: "Whatnot Trading Cards & Sports Cards Fee Calculator",
     shortTitle: "Whatnot Cards",
-    seoTitle: "Whatnot Trading Cards Fee Calculator (2026 TCG & Sports Cards)",
+    seoTitle: "Whatnot Trading Cards Fee Calculator (2027 TCG & Sports Cards)",
     seoDescription:
-      "Calculate 2026 Whatnot fees for Pokémon, TCG, and Sports Card live breaks and singles. Includes 8% commission, $1,500 slab cap, and 2.9% + $0.30 processing.",
+      "Calculate 2027 Whatnot fees for Pokémon, TCG, and Sports Card live breaks and singles. Includes 8% commission, $1,500 slab cap, and 2.9% + $0.30 processing.",
     heroSubtitle:
       "Pre-configured for Pokémon, TCG, and Sports Card livestream sellers — accurately modeling the 8% commission, $1,500 grail cap, and why $1 sudden-death starts hurt margins.",
     defaults: {
@@ -245,7 +245,7 @@ export const SCENARIOS: ScenarioConfig[] = [
       "Don't forget to include penny sleeves, top loaders, team bags, and bubble mailers (~$0.25–$0.50/order) inside 'Seller Label & Packaging Cost'. On high-value graded slabs over $1,500, Whatnot's 0% commission cap above $1,500 saves you $80 for every extra $1,000.",
     faqs: [
       {
-        question: "What is the Whatnot fee on Pokémon and Sports Cards in 2026?",
+        question: "What is the Whatnot fee on Pokémon and Sports Cards in 2027?",
         answer:
           "Standard Whatnot commission for Trading Cards is 8% of the item sale price (capped at $1,500 — 0% on the excess), plus 2.9% + $0.30 payment processing on the total taxed and shipped order.",
       },

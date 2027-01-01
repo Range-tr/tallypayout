@@ -155,7 +155,7 @@ export function Footer() {
                     className="hover:underline"
                     style={{ color: "var(--label)" }}
                   >
-                    {pair.headline.replace(" (2026)", "")}
+                    {pair.headline.replace(" (2027)", "")}
                   </Link>
                 </li>
               ))}

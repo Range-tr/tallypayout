@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "TallyPayout — 2026 Seller Fee Calculator",
+  "name": "TallyPayout — 2027 Seller Fee Calculator",
   "short_name": "TallyPayout",
-  "version": "1.0.1",
-  "description": "Free offline 2026 seller fee & profit calculator for 15 US & UK marketplaces: Amazon FBA, eBay, Etsy, TikTok Shop & more.",
+  "version": "1.1.0",
+  "description": "Free offline 2027 seller fee & profit calculator for 15 US & UK marketplaces: Amazon FBA, eBay, Etsy, TikTok Shop & more.",
   "homepage_url": "https://tallypayout.com/",
   "browser_specific_settings": {
     "gecko": {
@@ -22,7 +22,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "TallyPayout — 2026 Seller Profit Calculator",
+    "default_title": "TallyPayout — 2027 Seller Profit Calculator",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -93,11 +93,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-slate-900",
     shortRateSummary: "6% referral · $0 processing",
     tagline:
-      "Calculate 2026 TikTok Shop US 6% referral fees, creator affiliate commissions, shipping, and true net margin.",
-    seoTitle: "TikTok Shop Fee & Profit Calculator (2026 US Rates)",
+      "Calculate 2027 TikTok Shop US 6% referral fees, creator affiliate commissions, shipping, and true net margin.",
+    seoTitle: "TikTok Shop Fee & Profit Calculator (2027 US Rates)",
     seoDescription:
-      "Free 2026 TikTok Shop US seller fee calculator. Estimate 6% referral fees, creator affiliate commissions, shipping costs, net profit, and reverse-pricing targets locally in your browser.",
-    lastVerified: "2026-12",
+      "Free 2027 TikTok Shop US seller fee calculator. Estimate 6% referral fees, creator affiliate commissions, shipping costs, net profit, and reverse-pricing targets locally in your browser.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "TikTok Shop US Seller Center Fee Schedule",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
@@ -176,7 +176,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What is the TikTok Shop US seller referral fee in 2026?",
+        question: "What is the TikTok Shop US seller referral fee in 2027?",
         answer:
           "For most US categories including Beauty, Apparel, Home & Kitchen, and Electronics, the standard TikTok Shop referral fee is 6% of the item price plus buyer-paid shipping (excluding sales tax). Select fine jewelry and pre-owned categories carry a 5% rate.",
       },
@@ -218,11 +218,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-orange-600",
     shortRateSummary: "$0.20 + 6.5% + 3% + $0.25",
     tagline:
-      "Calculate 2026 Etsy US listing, 6.5% transaction, 3% + $0.25 Etsy Payments, and 12%/15% Offsite Ads fees.",
-    seoTitle: "Etsy Fee & Profit Calculator (2026 US Rates + Offsite Ads)",
+      "Calculate 2027 Etsy US listing, 6.5% transaction, 3% + $0.25 Etsy Payments, and 12%/15% Offsite Ads fees.",
+    seoTitle: "Etsy Fee & Profit Calculator (2027 US Rates + Offsite Ads)",
     seoDescription:
-      "Accurate 2026 Etsy US seller fee calculator. Break down $0.20 listing fees, 6.5% transaction fees, 3% + $0.25 Etsy Payments, Offsite Ads (12%/15%), and reverse pricing.",
-    lastVerified: "2026-12",
+      "Accurate 2027 Etsy US seller fee calculator. Break down $0.20 listing fees, 6.5% transaction fees, 3% + $0.25 Etsy Payments, Offsite Ads (12%/15%), and reverse pricing.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Etsy US Fees & Payments Policy",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -290,7 +290,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What percentage does Etsy take per US sale in 2026?",
+        question: "What percentage does Etsy take per US sale in 2027?",
         answer:
           "On an organic US sale, Etsy charges $0.20 listing fee + 6.5% transaction fee (on item + shipping) + 3.0% + $0.25 payment processing (on item + shipping + sales tax). That works out to roughly 10% to 13% depending on order size.",
       },
@@ -332,11 +332,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-amber-500",
     shortRateSummary: "8% commission + 2.9% + $0.30",
     tagline:
-      "Calculate 2026 Whatnot live-selling commission (8% standard / 4% coins), $1,500 cap, and 2.9% + $0.30 processing.",
-    seoTitle: "Whatnot Seller Fee & Profit Calculator (2026 US Rates)",
+      "Calculate 2027 Whatnot live-selling commission (8% standard / 4% coins), $1,500 cap, and 2.9% + $0.30 processing.",
+    seoTitle: "Whatnot Seller Fee & Profit Calculator (2027 US Rates)",
     seoDescription:
-      "Free 2026 Whatnot US seller fee calculator. Estimate 8% standard or 4% Coins commission, $1,500 high-value cap, 2.9% + $0.30 processing on total order, and net payout.",
-    lastVerified: "2026-12",
+      "Free 2027 Whatnot US seller fee calculator. Estimate 8% standard or 4% Coins commission, $1,500 high-value cap, 2.9% + $0.30 processing on total order, and net payout.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Whatnot US Seller Fee & Commission Schedule",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -457,11 +457,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-red-600",
     shortRateSummary: "0% selling · 3.3% + $0.45",
     tagline:
-      "Calculate 2026 Depop US 0% selling fee, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listing fee.",
-    seoTitle: "Depop Fee & Profit Calculator (2026 US 0% Selling Fee)",
+      "Calculate 2027 Depop US 0% selling fee, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listing fee.",
+    seoTitle: "Depop Fee & Profit Calculator (2027 US 0% Selling Fee)",
     seoDescription:
-      "Updated 2026 Depop US fee calculator. Reflects 0% selling commission, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listings fee.",
-    lastVerified: "2026-12",
+      "Updated 2027 Depop US fee calculator. Reflects 0% selling commission, 3.3% + $0.45 Depop Payments processing, and optional 12% Boosted Listings fee.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Depop US Selling & Boosting Fee Policy",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -522,12 +522,12 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "Is Depop really 0% selling fees in the US in 2026?",
+        question: "Is Depop really 0% selling fees in the US in 2027?",
         answer:
           "Yes. Depop removed its 10% selling commission for US sellers. However, sellers still pay the standard Depop Payments processing fee of 3.3% + $0.45 per transaction (calculated on item price + shipping + sales tax).",
       },
       {
-        question: "How much is the Depop Boosted Listing fee in 2026?",
+        question: "How much is the Depop Boosted Listing fee in 2027?",
         answer:
           "Depop charges a 12% Boosted Listing fee only when an item sells as a direct result of a buyer interacting with a boosted placement within 28 days. Organic sales remain at 0% boosting fee.",
       },
@@ -559,11 +559,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-blue-600",
     shortRateSummary: "13.6% FVF + $0.30 / $0.40",
     tagline:
-      "Calculate 2026 eBay US 13.6% final value fees, $0.30/$0.40 per-order fees, category rates, and Promoted Listings.",
-    seoTitle: "eBay Fee & Profit Calculator (2026 US 13.6% FVF Rates)",
+      "Calculate 2027 eBay US 13.6% final value fees, $0.30/$0.40 per-order fees, category rates, and Promoted Listings.",
+    seoTitle: "eBay Fee & Profit Calculator (2027 US 13.6% FVF Rates)",
     seoDescription:
-      "Accurate 2026 eBay US final value fee calculator. Includes 13.6% standard FVF, category rates, $0.30/$0.40 per-order fee, sales tax impact, and Promoted Listings ad rates.",
-    lastVerified: "2026-12",
+      "Accurate 2027 eBay US final value fee calculator. Includes 13.6% standard FVF, category rates, $0.30/$0.40 per-order fee, sales tax impact, and Promoted Listings ad rates.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "eBay US Selling Fees for Most Categories",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -642,7 +642,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What is eBay's final value fee for most categories in 2026?",
+        question: "What is eBay's final value fee for most categories in 2027?",
         answer:
           "For most US categories without a Basic or higher eBay Store, eBay charges 13.6% on the total sale amount up to $7,500 (and 2.35% on the portion above $7,500), plus a per-order fee of $0.30 for orders $10 or less or $0.40 for orders over $10.",
       },
@@ -684,11 +684,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-rose-800",
     shortRateSummary: "$2.95 (<$15) · 20% ($15+)",
     tagline:
-      "Calculate 2026 Poshmark US flat $2.95 (<$15) or 20% (≥$15) commission, shipping discounts, and net payout.",
-    seoTitle: "Poshmark Fee & Profit Calculator (2026 US 20% / $2.95 Rates)",
+      "Calculate 2027 Poshmark US flat $2.95 (<$15) or 20% (≥$15) commission, shipping discounts, and net payout.",
+    seoTitle: "Poshmark Fee & Profit Calculator (2027 US 20% / $2.95 Rates)",
     seoDescription:
-      "Simple, accurate 2026 Poshmark US fee calculator. Handles the $2.95 flat fee under $15, 20% commission at $15+, seller shipping discounts, and reverse pricing.",
-    lastVerified: "2026-12",
+      "Simple, accurate 2027 Poshmark US fee calculator. Handles the $2.95 flat fee under $15, 20% commission at $15+, seller shipping discounts, and reverse pricing.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Poshmark US Selling Fee Policy",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: false,
@@ -749,7 +749,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What are Poshmark's seller fees in 2026?",
+        question: "What are Poshmark's seller fees in 2027?",
         answer:
           "Poshmark US charges a flat $2.95 fee for sales under $15, and a 20% commission for sales of $15 or more. There are no listing fees or separate payment processing fees.",
       },
@@ -786,11 +786,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-indigo-600",
     shortRateSummary: "Flat 10% · $0 processing",
     tagline:
-      "Calculate 2026 Mercari US flat 10% selling fee (zero separate payment processing fee) and optional Instant Pay.",
-    seoTitle: "Mercari Fee & Profit Calculator (2026 US Flat 10% Fee)",
+      "Calculate 2027 Mercari US flat 10% selling fee (zero separate payment processing fee) and optional Instant Pay.",
+    seoTitle: "Mercari Fee & Profit Calculator (2027 US Flat 10% Fee)",
     seoDescription:
-      "Updated 2026 Mercari US seller fee calculator. Computes the flat 10% selling fee on item + buyer shipping, $0 payment processing fee, and optional $3 Instant Pay.",
-    lastVerified: "2026-12",
+      "Updated 2027 Mercari US seller fee calculator. Computes the flat 10% selling fee on item + buyer shipping, $0 payment processing fee, and optional $3 Instant Pay.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Mercari US Seller Fee Structure",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
@@ -851,7 +851,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What is Mercari's US seller fee in 2026?",
+        question: "What is Mercari's US seller fee in 2027?",
         answer:
           "Mercari US charges sellers a flat 10% selling fee calculated on the item price plus buyer-paid shipping. There is no separate payment processing fee for sellers.",
       },
@@ -893,11 +893,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-emerald-600",
     shortRateSummary: "2.5% – 2.9% + $0.30",
     tagline:
-      "Calculate 2026 Shopify Payments US rates (Basic 2.9%, Grow 2.7%, Advanced 2.5% + $0.30), Premium cards, and 3rd-party fees.",
-    seoTitle: "Shopify Fee & Profit Calculator (2026 US Basic, Grow & Advanced)",
+      "Calculate 2027 Shopify Payments US rates (Basic 2.9%, Grow 2.7%, Advanced 2.5% + $0.30), Premium cards, and 3rd-party fees.",
+    seoTitle: "Shopify Fee & Profit Calculator (2027 US Basic, Grow & Advanced)",
     seoDescription:
-      "Accurate 2026 Shopify US processing fee calculator. Compare Basic (2.9%), Grow (2.7%), and Advanced (2.5%) + $0.30 rates, premium/Amex cards, international cards, and 3rd-party gateway fees.",
-    lastVerified: "2026-12",
+      "Accurate 2027 Shopify US processing fee calculator. Compare Basic (2.9%), Grow (2.7%), and Advanced (2.5%) + $0.30 rates, premium/Amex cards, international cards, and 3rd-party gateway fees.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Shopify US Pricing & Payments Rates",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -982,7 +982,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What are Shopify Payments online card rates in 2026?",
+        question: "What are Shopify Payments online card rates in 2027?",
         answer:
           "For US stores using Shopify Payments, standard domestic online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow (formerly Shopify), and 2.5% + $0.30 on Advanced. Premium and American Express domestic cards add 0.6% (3.5%, 3.3%, and 3.1% + $0.30).",
       },
@@ -1021,11 +1021,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-slate-800",
     shortRateSummary: "9% UK commission (VAT incl.)",
     tagline:
-      "Calculate 2026 TikTok Shop UK 9% commission (VAT-inclusive), 5% electronics tier, creator affiliate fees, and net GBP profit.",
-    seoTitle: "TikTok Shop UK Fee & Profit Calculator (2026 GBP 9% Rates)",
+      "Calculate 2027 TikTok Shop UK 9% commission (VAT-inclusive), 5% electronics tier, creator affiliate fees, and net GBP profit.",
+    seoTitle: "TikTok Shop UK Fee & Profit Calculator (2027 GBP 9% Rates)",
     seoDescription:
-      "Free 2026 TikTok Shop UK seller fee calculator in GBP (£). Calculate the 9% standard commission, 5% select electronics tier, creator affiliate payouts, and reverse pricing.",
-    lastVerified: "2026-12",
+      "Free 2027 TikTok Shop UK seller fee calculator in GBP (£). Calculate the 9% standard commission, 5% select electronics tier, creator affiliate payouts, and reverse pricing.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "TikTok Shop UK Commission Rate Policy",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
@@ -1092,7 +1092,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What is the TikTok Shop UK seller commission in 2026?",
+        question: "What is the TikTok Shop UK seller commission in 2027?",
         answer:
           "TikTok Shop UK charges a standard 9% commission (inclusive of VAT) on most product categories, calculated on the item price plus buyer-paid postage. Select electronics sub-categories carry a reduced 5% rate.",
       },
@@ -1129,11 +1129,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-orange-700",
     shortRateSummary: "6.5% + 4% + £0.20 + 0.48% reg.",
     tagline:
-      "Calculate 2026 Etsy UK fees in GBP (£): £0.16 listing, 6.5% transaction, 4% + £0.20 Etsy Payments, 0.48% UK Regulatory Fee, and Offsite Ads.",
-    seoTitle: "Etsy UK Fee & Profit Calculator (2026 GBP + 0.48% Regulatory Fee)",
+      "Calculate 2027 Etsy UK fees in GBP (£): £0.16 listing, 6.5% transaction, 4% + £0.20 Etsy Payments, 0.48% UK Regulatory Fee, and Offsite Ads.",
+    seoTitle: "Etsy UK Fee & Profit Calculator (2027 GBP + 0.48% Regulatory Fee)",
     seoDescription:
-      "Accurate 2026 Etsy UK seller fee calculator in GBP (£). Includes £0.16 listing fee, 6.5% transaction fee, 4% + £0.20 UK Etsy Payments, 0.48% UK Regulatory Operating Fee, and Offsite Ads.",
-    lastVerified: "2026-12",
+      "Accurate 2027 Etsy UK seller fee calculator in GBP (£). Includes £0.16 listing fee, 6.5% transaction fee, 4% + £0.20 UK Etsy Payments, 0.48% UK Regulatory Operating Fee, and Offsite Ads.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Etsy UK Fees, Payments & Regulatory Operating Fee Policy",
     chargesFeeOnSalesTax: true,
     chargesFeeOnShipping: true,
@@ -1207,7 +1207,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What are the total Etsy UK seller fees in 2026?",
+        question: "What are the total Etsy UK seller fees in 2027?",
         answer:
           "On a standard organic UK sale, Etsy charges ~£0.16 listing fee ($0.20 USD) + 6.5% transaction fee + 4.0% + £0.20 UK Etsy Payments processing + 0.48% UK Regulatory Operating Fee. Combined organic fees typically sit around 12%–14%.",
       },
@@ -1244,11 +1244,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-red-700",
     shortRateSummary: "0% selling · 2.9% + £0.30",
     tagline:
-      "Calculate 2026 Depop UK 0% selling fee, 2.9% + £0.30 Depop Payments processing, and optional 12% Boosted Listing fee.",
-    seoTitle: "Depop UK Fee & Profit Calculator (2026 GBP 0% Selling Fee)",
+      "Calculate 2027 Depop UK 0% selling fee, 2.9% + £0.30 Depop Payments processing, and optional 12% Boosted Listing fee.",
+    seoTitle: "Depop UK Fee & Profit Calculator (2027 GBP 0% Selling Fee)",
     seoDescription:
-      "Updated 2026 Depop UK seller fee calculator in GBP (£). Reflects 0% selling commission, 2.9% + £0.30 UK Depop Payments fee, and optional 12% Boosted Listings.",
-    lastVerified: "2026-12",
+      "Updated 2027 Depop UK seller fee calculator in GBP (£). Reflects 0% selling commission, 2.9% + £0.30 UK Depop Payments fee, and optional 12% Boosted Listings.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Depop UK Zero Selling Fee & Payments Policy",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
@@ -1309,7 +1309,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "Does Depop UK charge selling fees in 2026?",
+        question: "Does Depop UK charge selling fees in 2027?",
         answer:
           "No. Depop UK charges 0% selling commission for UK sellers. You only pay the standard Depop Payments processing fee of 2.9% + £0.30 per order (and 12% only if the item sells via an optional Boosted Listing).",
       },
@@ -1340,11 +1340,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-blue-700",
     shortRateSummary: "0% Private · 12.9% Business",
     tagline:
-      "Calculate 2026 eBay UK Private Seller (0% FVF!) vs. Business Seller fees (category FVF + £0.30/£0.40 + 0.35% Regulatory Fee).",
-    seoTitle: "eBay UK Fee Calculator (2026 Private 0% vs. Business Seller)",
+      "Calculate 2027 eBay UK Private Seller (0% FVF!) vs. Business Seller fees (category FVF + £0.30/£0.40 + 0.35% Regulatory Fee).",
+    seoTitle: "eBay UK Fee Calculator (2027 Private 0% vs. Business Seller)",
     seoDescription:
-      "Accurate 2026 eBay UK seller fee calculator in GBP (£). Compare 0% Private Seller fees against Business Seller FVF, £0.30/£0.40 per-order fee, 0.35% UK Regulatory Fee, and Promoted Listings.",
-    lastVerified: "2026-12",
+      "Accurate 2027 eBay UK seller fee calculator in GBP (£). Compare 0% Private Seller fees against Business Seller FVF, £0.30/£0.40 per-order fee, 0.35% UK Regulatory Fee, and Promoted Listings.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "eBay UK Private & Business Seller Fee Schedules",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
@@ -1429,12 +1429,12 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "Is selling on eBay UK really free for private sellers in 2026?",
+        question: "Is selling on eBay UK really free for private sellers in 2027?",
         answer:
           "Yes. UK-based private sellers pay £0 Final Value Fees and £0 Regulatory Operating Fees across nearly all categories (excluding Motors) with 300 free listings per month. Optional upgrades or Promoted Listings still cost extra.",
       },
       {
-        question: "What fees do eBay UK business sellers pay in 2026?",
+        question: "What fees do eBay UK business sellers pay in 2027?",
         answer:
           "UK business sellers pay a category-based Final Value Fee (commonly 9.9%–12.9%), plus a fixed per-order fee (£0.30 for orders up to £10, £0.40 over £10), plus a 0.35% Regulatory Operating Fee on the total sale including postage.",
       },
@@ -1465,12 +1465,12 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-amber-600",
     shortRateSummary: "15% referral + FBA fulfillment",
     tagline:
-      "Calculate 2026 Amazon US referral fees, Standard-Size FBA fulfillment tiers, PPC ad spend, and reverse-pricing targets.",
-    seoTitle: "Amazon FBA Fee & Profit Calculator (2026 US Rates)",
+      "Calculate 2027 Amazon US referral fees, Standard-Size FBA fulfillment tiers, PPC ad spend, and reverse-pricing targets.",
+    seoTitle: "Amazon FBA Fee & Profit Calculator (2027 US Rates)",
     seoDescription:
-      "Free 2026 Amazon FBA US seller fee calculator. Estimate 15% referral fees, Standard-Size FBA pick-and-pack tiers, 3.5% fuel surcharge, PPC spend, net margin, and Break-Even ROAS.",
-    lastVerified: "2026-12",
-    officialFeeRefLabel: "Amazon US Seller Central 2026 FBA & Referral Fee Schedule",
+      "Free 2027 Amazon FBA US seller fee calculator. Estimate 15% referral fees, Standard-Size FBA pick-and-pack tiers, 3.5% fuel surcharge, PPC spend, net margin, and Break-Even ROAS.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Amazon US Seller Central 2027 FBA & Referral Fee Schedule",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: true,
     defaultCategoryId: "standard",
@@ -1509,17 +1509,17 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
       },
       {
         feeName: "FBA Fulfillment Fee (Standard Size)",
-        rateDisplay: "$3.30 – $6.75 / unit",
+        rateDisplay: "$3.70 – $6.87 / unit",
         appliesTo: "Per shipped FBA unit (size & weight tier)",
         notes:
-          "Small Standard (≤1 lb) ~$3.30; Large Standard ≤1 lb ~$4.65; 1–2 lb ~$6.10; 2–3 lb ~$6.75. Switch to FBM for $0 FBA fee.",
+          "Small Standard (≤1 lb) ~$3.70; Large Standard ≤1 lb ~$4.77; 1–2 lb ~$6.22; 2–3 lb ~$6.87. Switch to FBM for $0 FBA fee.",
       },
       {
-        feeName: "2026 Fuel / Peak Adjustment (Optional)",
+        feeName: "2027 Fuel / Peak Adjustment (Optional)",
         rateDisplay: "+3.5% fuel / Peak window",
         appliesTo: "Base FBA fulfillment fee",
         notes:
-          "Toggle on to include 2026 logistics surcharge and Oct–Jan holiday peak buffer.",
+          "Toggle on to include 2027 logistics surcharge and Oct–Jan holiday peak buffer.",
       },
       {
         feeName: "Amazon PPC Ad Spend (Optional)",
@@ -1530,7 +1530,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     formulaSteps: [
       "Referral Fee = max($0.30, (Sale Price + Buyer Shipping) × Category Referral Rate).",
-      "FBA Fulfillment Fee = Selected 2026 size-tier pick-and-pack rate (or $0 for FBM self-fulfilled).",
+      "FBA Fulfillment Fee = Selected 2027 size-tier pick-and-pack rate (or $0 for FBM self-fulfilled).",
       "Optional Peak / Fuel Surcharge adds 3.5% logistics surcharge + peak buffer when enabled.",
       "Net Profit = Gross Revenue − Total Amazon Fees − COGS − Inbound/Prep Shipping.",
     ],
@@ -1542,7 +1542,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
         sellerShippingCost: 1.2,
         itemCost: 7.5,
         summary:
-          "15% referral ($4.50) + Large Standard FBA ($4.65) = $9.15 total Amazon fees, leaving $12.14 net profit (40.5% margin).",
+          "15% referral ($4.50) + Large Standard FBA ($4.77) = $9.15 total Amazon fees, leaving $12.14 net profit (40.5% margin).",
       },
       {
         title: "$49.99 Consumer Electronics Accessory (8% Referral, 1–2 lb)",
@@ -1551,7 +1551,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
         sellerShippingCost: 1.5,
         itemCost: 16.0,
         summary:
-          "8% referral ($4.00) + 1–2 lb FBA ($6.10) = $10.10 total fees, leaving $22.39 net profit (44.8% margin).",
+          "8% referral ($4.00) + 1–2 lb FBA ($6.22) = $10.10 total fees, leaving $22.39 net profit (44.8% margin).",
       },
     ],
     faqs: [
@@ -1561,9 +1561,9 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
           "No. Amazon calculates referral fees on the item price plus any buyer-paid shipping or gift wrap, excluding marketplace-facilitator sales tax.",
       },
       {
-        question: "How much are 2026 Amazon FBA fulfillment fees for standard items?",
+        question: "How much are 2027 Amazon FBA fulfillment fees for standard items?",
         answer:
-          "In 2026, Small Standard items under 1 lb average ~$3.06–$3.65, while Large Standard items range from ~$3.86 (≤4 oz) to ~$4.65 (12–16 oz) and ~$6.10 (1.5–2 lbs), plus seasonal peak or logistics surcharges.",
+          "In 2027, Small Standard items under 1 lb average ~$3.06–$3.65, while Large Standard items range from ~$3.86 (≤4 oz) to ~$4.77 (12–16 oz) and ~$6.22 (1.5–2 lbs), plus seasonal peak or logistics surcharges.",
       },
       {
         question: "Should I model Amazon PPC inside unit economics?",
@@ -1593,11 +1593,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-emerald-700",
     shortRateSummary: "9%–7% + 3% processing ($5 min)",
     tagline:
-      "Calculate 2026 StockX Level 1–5 transaction fees (9% down to 7%), 3% payment processing, $5 minimum fee, and inbound shipping.",
-    seoTitle: "StockX Seller Fee & Payout Calculator (2026 Levels 1–5)",
+      "Calculate 2027 StockX Level 1–5 transaction fees (9% down to 7%), 3% payment processing, $5 minimum fee, and inbound shipping.",
+    seoTitle: "StockX Seller Fee & Payout Calculator (2027 Levels 1–5)",
     seoDescription:
-      "Free 2026 StockX seller fee calculator for sneakers, streetwear, and collectibles. Supports Seller Levels 1–5 (9%–7%), 3% payment processing, $5 US minimum fee, and shipping.",
-    lastVerified: "2026-12",
+      "Free 2027 StockX seller fee calculator for sneakers, streetwear, and collectibles. Supports Seller Levels 1–5 (9%–7%), 3% payment processing, $5 US minimum fee, and shipping.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "StockX Verified Marketplace Seller Program Fee Schedule",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: false,
@@ -1657,7 +1657,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "What is the StockX minimum seller fee in 2026?",
+        question: "What is the StockX minimum seller fee in 2027?",
         answer:
           "In the US, StockX applies a $5.00 minimum transaction fee whenever your calculated percentage fee is below $5.00 (typically items under ~$55.56 at Level 1).",
       },
@@ -1689,11 +1689,11 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     accentBorder: "border-teal-600",
     shortRateSummary: "£0 selling fee · Optional Bump",
     tagline:
-      "Calculate 2026 Vinted UK £0 seller fee profits, optional Item Bump or Wardrobe Spotlight promo costs, and packaging margins.",
-    seoTitle: "Vinted UK Seller Fee & Profit Calculator (2026 £0 Commission)",
+      "Calculate 2027 Vinted UK £0 seller fee profits, optional Item Bump or Wardrobe Spotlight promo costs, and packaging margins.",
+    seoTitle: "Vinted UK Seller Fee & Profit Calculator (2027 £0 Commission)",
     seoDescription:
-      "Free 2026 Vinted UK seller profit calculator. Keep 100% of your sale price with £0 commission, factor in optional Bumps or Wardrobe Spotlight costs, packaging, and COGS.",
-    lastVerified: "2026-12",
+      "Free 2027 Vinted UK seller profit calculator. Keep 100% of your sale price with £0 commission, factor in optional Bumps or Wardrobe Spotlight costs, packaging, and COGS.",
+    lastVerified: "2027-01",
     officialFeeRefLabel: "Vinted UK Seller Fees & Optional Visibility Tools",
     chargesFeeOnSalesTax: false,
     chargesFeeOnShipping: false,
@@ -1753,7 +1753,7 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
     ],
     faqs: [
       {
-        question: "Does Vinted UK take any percentage from sellers in 2026?",
+        question: "Does Vinted UK take any percentage from sellers in 2027?",
         answer:
           "No. Vinted UK charges £0 listing fees and £0 selling commission to sellers. Instead, buyers pay a Buyer Protection fee and delivery at checkout.",
       },

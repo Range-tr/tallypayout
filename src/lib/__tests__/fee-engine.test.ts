@@ -396,9 +396,9 @@ describe("2026 Marketplace Fee Calculation Engine", () => {
         amazonPpcRate: 10,
       },
     });
-    // Referral: 15% of 29.99 = 4.4985; FBA: 4.65; PPC: 10% of 29.99 = 2.999 -> 12.15
-    expect(roundCurrency(res.totalFees)).toBe(12.15);
-    expect(roundCurrency(res.netProfit)).toBe(9.14);
+    // Referral: 15% of 29.99 = 4.4985; 2027 FBA: 4.77; PPC: 10% of 29.99 = 2.999 -> 12.27
+    expect(roundCurrency(res.totalFees)).toBe(12.27);
+    expect(roundCurrency(res.netProfit)).toBe(9.02);
   });
 
   it("calculates StockX US Level 1-5 rates, $5.00 minimum fee floor, 3% processing, and $5 inbound shipping", () => {

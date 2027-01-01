@@ -8,7 +8,7 @@ import {
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Marketplace Fee Change History & Trend Charts (2018–2026 US & UK)",
+  title: "Marketplace Fee Change History & Trend Charts (2018–2027 US & UK)",
   description:
     "Interactive stock-style historical fee trend charts and verified timeline of official seller fee hikes, 0% fee cuts, and policy reversals across TikTok Shop, Etsy, eBay, Depop, Mercari, Poshmark, Whatnot, and Shopify.",
   path: "/fee-history/",
@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 
 export default function FeeHistoryPage() {
   const schema = buildWebApplicationSchema({
-    name: `${SITE_CONFIG.name} 2018–2026 Marketplace Fee History & Trend Charts`,
+    name: `${SITE_CONFIG.name} 2018–2027 Marketplace Fee History & Trend Charts`,
     description:
       "Interactive historical fee curves and verified timeline across 12 US and UK e-commerce platforms.",
     path: "/fee-history/",

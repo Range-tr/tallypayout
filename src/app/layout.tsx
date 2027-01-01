@@ -16,11 +16,11 @@ const ibmPlexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `${SITE_CONFIG.name} — 2026 US & UK E-Commerce Seller Fee & Profit Calculators`,
+    default: `${SITE_CONFIG.name} — 2027 US & UK E-Commerce Seller Fee & Profit Calculators`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Free, privacy-first 2026 US & UK marketplace fee calculators, reverse pricing solvers, stock-style historical fee trend charts, and multi-platform profit comparisons.",
+    "Free, privacy-first 2027 US & UK marketplace fee calculators, reverse pricing solvers, stock-style historical fee trend charts, and multi-platform profit comparisons.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },

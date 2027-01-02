@@ -53,7 +53,7 @@ export const SCENARIOS: ScenarioConfig[] = [
       {
         question: "How should I enter Printful costs in this calculator?",
         answer:
-          "Put Printful's blank + printing cost (for example, $12.95 for a Bella+Canvas 3001 tee) into 'Item / COGS Cost', and put Printful's shipping charge (for example, $4.69) into 'Seller Shipping Cost'.",
+          "Put Printful's blank + printing cost (for example, $12.95 for a standard unisex ringspun cotton tee) into 'Item / COGS Cost', and put Printful's shipping charge (for example, $4.69) into 'Seller Shipping Cost'.",
       },
       {
         question: "What is a healthy net profit margin for Etsy Print-on-Demand?",
@@ -76,7 +76,7 @@ export const SCENARIOS: ScenarioConfig[] = [
     seoDescription:
       "Calculate 2027 Etsy + Printify profit margins in seconds. Pre-loaded with Printify Premium blank + shipping economics, 6.5% Etsy transaction fee, payment processing, and Offsite Ads.",
     heroSubtitle:
-      "Pre-configured for Printify sellers on Etsy (such as Monster Digital or SwiftPOD apparel & mugs) so you can protect margins against Etsy fees and Offsite Ads.",
+      "Pre-configured for Printify sellers on Etsy (apparel, mugs, and wall art across US print providers) so you can protect margins against Etsy fees and Offsite Ads.",
     defaults: {
       salePrice: 26.99,
       buyerShipping: 4.75,
@@ -112,9 +112,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     shortTitle: "Etsy Digital Products",
     seoTitle: "Etsy Digital Downloads Fee & Profit Calculator (2027 US)",
     seoDescription:
-      "Calculate real 2027 Etsy fees on digital downloads, SVG files, Notion templates, and printables. See how $0.20 listing + $0.25 processing fees impact low-ticket $3–$12 digital products.",
+      "Calculate real 2027 Etsy fees on digital downloads, SVG files, spreadsheet templates, and printables. See how $0.20 listing + $0.25 processing fees impact low-ticket $3–$12 digital products.",
     heroSubtitle:
-      "Built for digital download sellers (printables, Canva templates, SVGs, planners) with $0 shipping and $0 unit COGS — showing the true impact of Etsy's fixed $0.45 fee floor.",
+      "Built for digital download sellers (printables, editable design templates, SVGs, planners) with $0 shipping and $0 unit COGS — showing the true impact of Etsy's fixed $0.45 fee floor.",
     defaults: {
       salePrice: 6.99,
       buyerShipping: 0,
@@ -229,9 +229,9 @@ export const SCENARIOS: ScenarioConfig[] = [
     shortTitle: "Whatnot Cards",
     seoTitle: "Whatnot Trading Cards Fee Calculator (2027 TCG & Sports Cards)",
     seoDescription:
-      "Calculate 2027 Whatnot fees for Pokémon, TCG, and Sports Card live breaks and singles. Includes 8% commission, $1,500 slab cap, and 2.9% + $0.30 processing.",
+      "Calculate 2027 Whatnot fees for TCG, Collectible Card, and Sports Card live breaks and singles. Includes 8% commission, $1,500 slab cap, and 2.9% + $0.30 processing.",
     heroSubtitle:
-      "Pre-configured for Pokémon, TCG, and Sports Card livestream sellers — accurately modeling the 8% commission, $1,500 grail cap, and why $1 sudden-death starts hurt margins.",
+      "Pre-configured for TCG, Collectible Card, and Sports Card livestream sellers — accurately modeling the 8% commission, $1,500 grail cap, and why $1 sudden-death starts hurt margins.",
     defaults: {
       salePrice: 20.0,
       buyerShipping: 4.5,
@@ -245,7 +245,7 @@ export const SCENARIOS: ScenarioConfig[] = [
       "Don't forget to include penny sleeves, top loaders, team bags, and bubble mailers (~$0.25–$0.50/order) inside 'Seller Label & Packaging Cost'. On high-value graded slabs over $1,500, Whatnot's 0% commission cap above $1,500 saves you $80 for every extra $1,000.",
     faqs: [
       {
-        question: "What is the Whatnot fee on Pokémon and Sports Cards in 2027?",
+        question: "What is the Whatnot fee on TCG and Sports Cards in 2027?",
         answer:
           "Standard Whatnot commission for Trading Cards is 8% of the item sale price (capped at $1,500 — 0% on the excess), plus 2.9% + $0.30 payment processing on the total taxed and shipped order.",
       },

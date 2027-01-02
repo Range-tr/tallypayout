@@ -29,7 +29,7 @@ function parseDateMs(iso: string): number {
 
 /**
  * Generates a refined step curve with subtle chamfered corners (radius r)
- * so fee jumps remain mathematically honest while looking smooth & modern like Apple Stocks.
+ * so fee jumps remain mathematically honest while looking clean & modern.
  */
 function buildSmoothStepPath(
   coords: { x: number; y: number }[],
@@ -176,7 +176,7 @@ export function MiniFeeSparkline({
 }
 
 /**
- * Core Apple Stocks-style spotlight chart canvas (shared by both single-platform
+ * Core financial step-trend spotlight chart canvas (shared by both single-platform
  * calculator pages and the /fee-history/ interactive watchlist terminal).
  */
 function StockChartCanvas({
@@ -219,7 +219,7 @@ function StockChartCanvas({
   const W = 680;
   const H = 240;
   const padL = 14;
-  const padR = 48; // Right-aligned financial price axis like Apple Stocks / TradingView
+  const padR = 48; // Right-aligned financial rate axis
   const padT = 22;
   const padB = 32;
   const plotW = W - padL - padR;
@@ -573,7 +573,7 @@ export function SinglePlatformFeeChart({
 }
 
 /**
- * Redesigned Apple Stocks / TradingView Watchlist + Spotlight Terminal
+ * Financial Watchlist + Spotlight Terminal
  * for the /fee-history/ page. Zero messy spaghetti lines!
  */
 export function MultiPlatformFeeTrendChart() {
@@ -607,7 +607,7 @@ export function MultiPlatformFeeTrendChart() {
   return (
     <section className="apple-card overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Apple Stocks Watchlist Sidebar */}
+        {/* Left: Platform Watchlist Sidebar */}
         <div
           className="lg:col-span-4 flex flex-col border-b lg:border-b-0 lg:border-r"
           style={{

@@ -76,6 +76,9 @@ const ipHits = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (ipHits.size > 2000) {
+    ipHits.clear();
+  }
   const entry = ipHits.get(ip);
   if (!entry || now > entry.resetAt) {
     ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -86,6 +89,26 @@ function checkRateLimit(ip: string): boolean {
   }
   entry.count += 1;
   return true;
+}
+
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("Origin") || "";
+  const referer = request.headers.get("Referer") || "";
+  const candidate = origin || referer;
+  if (!candidate) return true; // Same-origin fetch where browser omits Origin
+  try {
+    const host = new URL(candidate).hostname.toLowerCase();
+    return (
+      host === "tallypayout.com" ||
+      host === "www.tallypayout.com" ||
+      host.endsWith(".tallypayout.pages.dev") ||
+      host === "tallypayout.pages.dev" ||
+      host === "localhost" ||
+      host === "127.0.0.1"
+    );
+  } catch {
+    return false;
+  }
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -112,6 +135,10 @@ function extractJsonObject(raw: string): Record<string, unknown> | null {
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const { request, env } = context;
+
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: "Forbidden cross-origin request" }, 403);
+  }
 
   if (!env.AI) {
     return jsonResponse({ available: false, reason: "ai_binding_not_configured" }, 200);

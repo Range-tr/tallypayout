@@ -8,7 +8,7 @@ import {
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Bulk SKU Profit & CSV Pricing Calculator (12 US & UK Marketplaces)",
+  title: "Bulk SKU Profit & CSV Pricing Calculator (15 US & UK Marketplaces)",
   description:
     "Upload or edit up to 500 SKUs locally in your browser. Batch-calculate 2027 marketplace fees, net profit, reverse target-margin prices, Max Ad CPA, and Break-Even ROAS, then export to Excel/CSV.",
   path: "/bulk-calculator/",
@@ -18,7 +18,7 @@ export default function BulkCalculatorPage() {
   const schema = buildWebApplicationSchema({
     name: `${SITE_CONFIG.name} Bulk SKU Profit & CSV Pricing Workbench`,
     description:
-      "Browser-local CSV bulk profit calculator and target-margin reverse pricer for 12 US and UK e-commerce marketplaces.",
+      "Browser-local CSV bulk profit calculator and target-margin reverse pricer for 15 US and UK e-commerce marketplaces.",
     path: "/bulk-calculator/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([

@@ -745,13 +745,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairFeeOnTax: "Fee on buyer sales tax:",
     pairFeeOnShipping: "Fee on buyer shipping:",
     pairBottomCtaTitle:
-      "Want to compare across all 12 US & UK marketplaces at once?",
+      "Want to compare across all 15 US & UK marketplaces at once?",
     pairBottomCtaDesc:
       "Switch between US ($) and UK (£) profit matrices to see every platform ranked together.",
     pairBottomCtaBtn: "Open Full Profit Matrix",
 
     calcScheduleSuffix: "Schedule",
-    calcOfficialTitleSuffix: "Official Fee Breakdown",
+    calcOfficialTitleSuffix: "Published 2027 Fee Schedule Reference",
     calcReferenceLabel: "Reference:",
     calcCompareOtherBtn: "Compare vs. Other Platforms",
     calcTableFeeType: "Fee Type",
@@ -1035,7 +1035,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     doctorStatusLoss: "当前处于亏损 —— 请提高售价或压缩成本",
     exportReportPng: "导出利润海报 PNG",
     reportCardSubtitle: "2027 选品利润简报",
-    reportCardWatermark: "100% 本地浏览器测算 · 2027 官方费率核实",
+    reportCardWatermark: "100% 本地浏览器测算 · 基于 2027 公开费率估算",
     doctorCliffStockx: "售价低于 $55.56 会触发 StockX $5 最低收费门槛，建议改挂 eBay 或 Depop。",
     doctorCliffPrefix: "触发费率悬崖！改标价为",
     doctorApplyBtn: "一键应用",
@@ -1186,13 +1186,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairFullCalculator: "打开完整计算器",
     pairFeeOnTax: "消费税是否计入扣费基数：",
     pairFeeOnShipping: "买家运费是否计入扣费基数：",
-    pairBottomCtaTitle: "想一次性横排对比全部 12 个美/英平台？",
+    pairBottomCtaTitle: "想一次性横排对比全部 15 个美/英平台？",
     pairBottomCtaDesc:
       "切换到完整多平台利润矩阵，输入一次成本即可查看所有美区（$）与英区（£）平台净利排名。",
     pairBottomCtaBtn: "打开完整对比矩阵",
 
-    calcScheduleSuffix: "官方费率",
-    calcOfficialTitleSuffix: "2027 官方费率明细表",
+    calcScheduleSuffix: "公开费率参考",
+    calcOfficialTitleSuffix: "2027 公开费率参考明细",
     calcReferenceLabel: "数据来源：",
     calcCompareOtherBtn: "与其他平台横向对比",
     calcTableFeeType: "费用项目",
@@ -1629,13 +1629,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairFeeOnTax: "Comisión sobre impuesto:",
     pairFeeOnShipping: "Comisión sobre envío:",
     pairBottomCtaTitle:
-      "¿Quieres comparar las 12 plataformas de EE. UU. y UK a la vez?",
+      "¿Quieres comparar las 15 plataformas de EE. UU. y UK a la vez?",
     pairBottomCtaDesc:
       "Cambia entre las matrices de EE. UU. ($) y Reino Unido (£) para ver el ranking completo.",
     pairBottomCtaBtn: "Abrir Matriz Completa",
 
     calcScheduleSuffix: "Tarifas",
-    calcOfficialTitleSuffix: "Desglose Oficial de Tarifas 2027",
+    calcOfficialTitleSuffix: "Referencia de Tarifas Publicadas 2027",
     calcReferenceLabel: "Referencia:",
     calcCompareOtherBtn: "Comparar con Otras Plataformas",
     calcTableFeeType: "Tipo de Tarifa",
@@ -1747,7 +1747,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundBadge: "404 • Página No Encontrada",
     notFoundTitle: "No pudimos encontrar esa calculadora.",
     notFoundDesc:
-      "El enlace puede haber cambiado o contener un error. Vuelve al inicio o abre la matriz de 12 plataformas.",
+      "El enlace puede haber cambiado o contener un error. Vuelve al inicio o abre la matriz de 15 plataformas.",
     notFoundBackHome: "Volver al Inicio",
     notFoundPopularTitle: "Calculadoras Populares 2027",
 
@@ -2074,13 +2074,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairFeeOnTax: "Gebühr auf Steuer:",
     pairFeeOnShipping: "Gebühr auf Versand:",
     pairBottomCtaTitle:
-      "Alle 12 US- & UK-Marktplätze auf einmal vergleichen?",
+      "Alle 15 US- & UK-Marktplätze auf einmal vergleichen?",
     pairBottomCtaDesc:
       "Wechsle zwischen US ($) und UK (£), um jede Plattform im Ranking zu sehen.",
     pairBottomCtaBtn: "Zur kompletten Matrix",
 
     calcScheduleSuffix: "Tarif",
-    calcOfficialTitleSuffix: "Offizielle Gebührenübersicht 2027",
+    calcOfficialTitleSuffix: "Veröffentlichte Gebührenübersicht 2027",
     calcReferenceLabel: "Quelle:",
     calcCompareOtherBtn: "Mit anderen Plattformen vergleichen",
     calcTableFeeType: "Gebührenart",
@@ -2519,13 +2519,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pairFeeOnTax: "Frais sur taxe acheteur :",
     pairFeeOnShipping: "Frais sur livraison :",
     pairBottomCtaTitle:
-      "Comparer les 12 plateformes US & UK en une seule vue ?",
+      "Comparer les 15 plateformes US & UK en une seule vue ?",
     pairBottomCtaDesc:
       "Basculez entre les marchés US ($) et UK (£) pour voir le classement complet.",
     pairBottomCtaBtn: "Ouvrir la Matrice Complète",
 
     calcScheduleSuffix: "Barème",
-    calcOfficialTitleSuffix: "Barème Officiel des Frais 2027",
+    calcOfficialTitleSuffix: "Référence des Tarifs Publiés 2027",
     calcReferenceLabel: "Référence :",
     calcCompareOtherBtn: "Comparer avec d'Autres Plateformes",
     calcTableFeeType: "Type de Frais",
@@ -2637,7 +2637,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     notFoundBadge: "404 • Page Introuvable",
     notFoundTitle: "Nous n'avons pas trouvé cette page.",
     notFoundDesc:
-      "Le lien a peut-être été déplacé. Revenez à l'accueil ou ouvrez la matrice des 12 plateformes.",
+      "Le lien a peut-être été déplacé. Revenez à l'accueil ou ouvrez la matrice des 15 plateformes.",
     notFoundBackHome: "Retour à l'Accueil",
     notFoundPopularTitle: "Calculateurs Populaires 2027",
 

@@ -24,7 +24,7 @@ export default function CompareHubPage() {
   const webAppSchema = buildWebApplicationSchema({
     name: `${SITE_CONFIG.name} Multi-Platform Profit Comparison Matrix`,
     description:
-      "Compare 2027 e-commerce seller fees and take-home profit across 12 US and UK marketplaces side-by-side.",
+      "Compare 2027 e-commerce seller fees and take-home profit across 15 US and UK marketplaces side-by-side.",
     path: "/compare/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([

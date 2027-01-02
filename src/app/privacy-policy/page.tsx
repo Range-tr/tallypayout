@@ -79,23 +79,22 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-2 pt-4 apple-row-divider">
           <h2 className="text-[1.0625rem] font-bold" style={{ color: "var(--label)" }}>
-            4. Cookies, Advertising &amp; Consent (GDPR / CCPA)
+            4. Cookies, Future Advertising &amp; Consent (GDPR / CCPA)
           </h2>
           <p>
-            We do not require user accounts or login cookies. To keep{" "}
-            {SITE_CONFIG.name} free, we may display third-party advertisements
-            (such as Google AdSense) and use aggregated, privacy-respecting web
-            analytics. Third-party advertising partners may use cookies or
-            similar technologies to serve ads based on your prior visits or
-            interests.
+            We do not require user accounts, login cookies, or cross-site
+            tracking pixels. Currently, {SITE_CONFIG.name} does not load
+            third-party advertising networks or set advertising cookies.
           </p>
           <p>
-            Where required by law — including for visitors in the European
-            Economic Area (EEA), the United Kingdom, Switzerland (GDPR/UK GDPR),
-            and California (CCPA/CPRA) — a Consent Management Platform (CMP)
-            banner allows you to manage or withdraw your consent preferences at
-            any time. You can also opt out of personalized Google advertising
-            via{" "}
+            If we introduce third-party advertisements (such as Google AdSense)
+            in the future to keep {SITE_CONFIG.name} free, advertising partners
+            may use cookies or similar technologies to serve ads, and — where
+            required by law in the European Economic Area (EEA), the United
+            Kingdom, Switzerland (GDPR/UK GDPR), and California (CCPA/CPRA) — we
+            will deploy a certified Consent Management Platform (CMP) banner
+            prior to loading personalized advertising cookies. Visitors can also
+            manage Google ad preferences at any time via{" "}
             <a
               href="https://adssettings.google.com"
               target="_blank"

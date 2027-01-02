@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/config/site";
 export const metadata = buildMetadata({
   title: "Marketplace Fee Change History & Trend Charts (2018–2027 US & UK)",
   description:
-    "Interactive stock-style historical fee trend charts and verified timeline of official seller fee hikes, 0% fee cuts, and policy reversals across TikTok Shop, Etsy, eBay, Depop, Mercari, Poshmark, Whatnot, and Shopify.",
+    "Interactive financial historical fee trend charts and verified timeline of published seller fee hikes, 0% fee cuts, and policy reversals across 15 US and UK marketplaces including Amazon FBA, TikTok Shop, Etsy, eBay, StockX, Depop, Mercari, Poshmark, Whatnot, Vinted, and Shopify.",
   path: "/fee-history/",
 });
 
@@ -18,7 +18,7 @@ export default function FeeHistoryPage() {
   const schema = buildWebApplicationSchema({
     name: `${SITE_CONFIG.name} 2018–2027 Marketplace Fee History & Trend Charts`,
     description:
-      "Interactive historical fee curves and verified timeline across 12 US and UK e-commerce platforms.",
+      "Interactive historical fee curves and verified timeline across 15 US and UK e-commerce platforms.",
     path: "/fee-history/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([

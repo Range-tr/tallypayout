@@ -134,7 +134,7 @@ export function parseNaturalQueryLocally(
 
   const adviceByLocale: Record<Locale, string> = {
     en: "Calculated locally with verified 2027 fee schedules. Compare net payouts below or jump straight into any pre-filled calculator.",
-    zh: "已按 2027 官方费率精准核算。下方直接对比各平台真实到手净利，点击任意平台可一键带入全部参数精算。",
+    zh: "已按 2027 公开费率模型测算。下方直接对比各平台预估到手净利，点击任意平台可一键带入全部参数精算。",
     es: "Calculado localmente con tarifas oficiales 2027. Compara ganancias netas abajo o abre cualquier calculadora prellenada.",
     de: "Lokal mit geprüften 2027-Tarifen berechnet. Vergleiche deinen Nettogewinn unten oder öffne direkt den vorausgefüllten Rechner.",
     fr: "Calculé localement selon les barèmes officiels 2027. Comparez les bénéfices nets ci-dessous ou ouvrez un calculateur pré-rempli.",

@@ -318,9 +318,18 @@ if (typeof document !== "undefined") {
     document.getElementById("bar-fees").style.width = `${fPct}%`;
     document.getElementById("bar-net").style.width = `${nPct}%`;
 
-    els.breakdown.innerHTML = active.items
-      .map(([lbl, amt]) => `<div class="breakdown-row"><span>${lbl}</span><strong>-${fmt(amt, sym)}</strong></div>`)
-      .join("");
+    const rows = active.items.map(([lbl, amt]) => {
+      const row = document.createElement("div");
+      row.className = "breakdown-row";
+      const spEl = document.createElement("span");
+      spEl.textContent = lbl;
+      const stEl = document.createElement("strong");
+      stEl.textContent = `-${fmt(amt, sym)}`;
+      row.appendChild(spEl);
+      row.appendChild(stEl);
+      return row;
+    });
+    els.breakdown.replaceChildren(...rows);
 
     const sp = new URLSearchParams({
       p: String(active.sale.toFixed(2)),

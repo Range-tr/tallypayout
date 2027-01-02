@@ -96,6 +96,73 @@ export interface StudioTranslationDict {
   auditColAdFee: string;
   auditColShipping: string;
   auditColRefund: string;
+
+  // Upgraded Editorial Motion Homepage & Command Pill
+  cmdPrompt1: string;
+  cmdPrompt2: string;
+  cmdPrompt3: string;
+  cmdPrompt4: string;
+  cmdAskAiPrefix: string;
+  cmdQuickToolsLabel: string;
+  navStartBtn: string;
+
+  heroTwoTone1: string;
+  heroTwoTone2: string;
+  heroTwoTone3Muted: string;
+  heroFreeBold: string;
+  heroFreeSub: string;
+  heroJoinBtn: string;
+  heroUsedAcross: string;
+
+  showcaseTabArena: string;
+  showcaseTabAi: string;
+  showcaseTabAudit: string;
+  showcaseTabStress: string;
+  showcaseTabHistory: string;
+
+  kpiMarketplacesLabel: string;
+  kpiYearsValue: string;
+  kpiYearsLabel: string;
+  kpiBulkLabel: string;
+  kpiPrivacyLabel: string;
+
+  canvasBadge: string;
+  canvasTitle1: string;
+  canvasTitle2Muted: string;
+  canvasDragMe: string;
+  canvasResetPos: string;
+  acc1Title: string;
+  acc1Desc: string;
+  acc2Title: string;
+  acc2Desc: string;
+  acc3Title: string;
+  acc3Desc: string;
+  acc4Title: string;
+  acc4Desc: string;
+
+  cardPoshTitle: string;
+  cardPoshBadge: string;
+  cardPoshList: string;
+  cardPoshNet: string;
+  cardAmzBadge: string;
+  cardAmzSub: string;
+  cardEbayTitle: string;
+  cardEbayDesc: string;
+  cardZeroTitle: string;
+  cardZeroDesc: string;
+
+  wallBadge: string;
+  wallTitle1: string;
+  wallTitle2Muted: string;
+  wallAccUsTitle: string;
+  wallAccUsDesc: string;
+  wallAccUkTitle: string;
+  wallAccUkDesc: string;
+  wallAccZeroTitle: string;
+  wallAccZeroDesc: string;
+
+  snapTitle1: string;
+  snapTitle2Muted: string;
 }
 
 export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
@@ -198,6 +265,72 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     auditColAdFee: "Ad / Creator",
     auditColShipping: "Shipping",
     auditColRefund: "Refund",
+
+    cmdPrompt1: "Try \"$45 TikTok vs Etsy\"",
+    cmdPrompt2: "Try \"Amazon FBA 2027\"",
+    cmdPrompt3: "Try \"CSV loss audit\"",
+    cmdPrompt4: "Try \"Poshmark $15 cliff\"",
+    cmdAskAiPrefix: "Run AI Profit Copilot for",
+    cmdQuickToolsLabel: "Calculators & Studio Workbenches",
+    navStartBtn: "Open Arena",
+
+    heroTwoTone1: "Price smarter.",
+    heroTwoTone2: "Spot hidden fee bleed.",
+    heroTwoTone3Muted: "Keep your true payout.",
+    heroFreeBold: "Free & 100% browser-local.",
+    heroFreeSub: "Zero sign-up · 2027 US & UK schedules.",
+    heroJoinBtn: "Try Live Studio",
+    heroUsedAcross: "Audited across 15 US ($) & UK (£) platforms",
+
+    showcaseTabArena: "15-Platform Arena",
+    showcaseTabAi: "AI Profit Copilot",
+    showcaseTabAudit: "CSV Statement Audit",
+    showcaseTabStress: "Returns & Cross-Border",
+    showcaseTabHistory: "2018–2027 Fee Curves",
+
+    kpiMarketplacesLabel: "US ($) & UK (£) Marketplaces",
+    kpiYearsValue: "9+",
+    kpiYearsLabel: "Years of Fee Changes Tracked",
+    kpiBulkLabel: "Bulk SKUs Priced Locally",
+    kpiPrivacyLabel: "Client-Side · Zero Upload",
+
+    canvasBadge: "Interactive Profit Studio",
+    canvasTitle1: "Every hidden margin killer.",
+    canvasTitle2Muted: "Exposed before you list.",
+    canvasDragMe: "Drag canvas",
+    canvasResetPos: "Center",
+    acc1Title: "Explore 2027 fee cliffs on an interactive canvas",
+    acc1Desc: "Pan across real threshold traps — from Poshmark's $15 cliff and eBay's $150 sneaker tier to Jan 2027 Amazon FBA fulfillment shifts.",
+    acc2Title: "Catch money-losing SKUs from order CSVs",
+    acc2Desc: "Drop exported payout statements to automatically surface SKUs bleeding cash after ad spend, shipping labels, and refund penalties.",
+    acc3Title: "Reverse-price for your exact target margin",
+    acc3Desc: "Slide your desired net margin and compute the exact retail price required across Etsy, TikTok Shop, eBay, and Amazon simultaneously.",
+    acc4Title: "Track 2018–2027 commission hikes & cuts",
+    acc4Desc: "Compare multi-year fee trajectories — see which marketplaces raised take-rates and which dropped seller fees to 0%.",
+
+    cardPoshTitle: "Poshmark $15 Cliff",
+    cardPoshBadge: "+$0.04 Trick",
+    cardPoshList: "List",
+    cardPoshNet: "Net",
+    cardAmzBadge: "Jan 15 Rule",
+    cardAmzSub: "$32 Small Std ($3.70 FBA)",
+    cardEbayTitle: "eBay $150+ Sneakers",
+    cardEbayDesc: "Per-order $0.40 fee waived + FVF drops by 5.6% at $150+.",
+    cardZeroTitle: "0% Commission",
+    cardZeroDesc: "Depop US charges only 3.3% + $0.45 processing; Vinted UK is £0 seller fee.",
+
+    wallBadge: "15 Marketplace Calculators",
+    wallTitle1: "All 15 platforms.",
+    wallTitle2Muted: "Decoded to the exact cent.",
+    wallAccUsTitle: "10 US ($) Marketplace Calculators",
+    wallAccUsDesc: "Itemized checkout-tax bases, payment processing, FBA size tiers, affiliate cuts, and return admin penalties.",
+    wallAccUkTitle: "5 UK (£) Marketplace Calculators",
+    wallAccUkDesc: "Includes 20% UK output VAT extraction, Digital Services regulatory fees, and £0-fee Vinted / Depop UK rules.",
+    wallAccZeroTitle: "0%-Seller-Fee vs High-Touch Channels",
+    wallAccZeroDesc: "Compare buyer-funded models (Depop, Vinted UK) against high-traffic ad ecosystems (TikTok Shop, Amazon FBA, Etsy).",
+
+    snapTitle1: "Real seller scenarios,",
+    snapTitle2Muted: "stress-tested across every tier.",
   },
 
   zh: {
@@ -299,6 +432,72 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     auditColAdFee: "广告/达人",
     auditColShipping: "物流面单",
     auditColRefund: "退款金额",
+
+    cmdPrompt1: "试试 \"TikTok 对比 Etsy $45\"",
+    cmdPrompt2: "试试 \"Amazon FBA 2027\"",
+    cmdPrompt3: "试试 \"CSV 账单查亏损\"",
+    cmdPrompt4: "试试 \"英国 20% VAT 净利\"",
+    cmdAskAiPrefix: "用 AI 利润助手直接测算：",
+    cmdQuickToolsLabel: "直达平台计算器与专业工作台",
+    navStartBtn: "立即实测",
+
+    heroTwoTone1: "算清每一单成本。",
+    heroTwoTone2: "揪出隐形退货黑洞。",
+    heroTwoTone3Muted: "守住真实落袋净利。",
+    heroFreeBold: "永久免费 · 100% 浏览器本地运算",
+    heroFreeSub: "免注册登录 · 同步 2027 美英最新费率",
+    heroJoinBtn: "体验实时沙盘",
+    heroUsedAcross: "完整覆盖 15 大美国 ($) 与英国 (£) 主流平台",
+
+    showcaseTabArena: "15 平台实时擂台",
+    showcaseTabAi: "AI 一句话精算",
+    showcaseTabAudit: "CSV 账单照妖镜",
+    showcaseTabStress: "退货与跨境 ¥/VAT",
+    showcaseTabHistory: "2018–2027 费率曲线",
+
+    kpiMarketplacesLabel: "美英主流电商平台全覆盖",
+    kpiYearsValue: "9 年+",
+    kpiYearsLabel: "2018–2027 历年佣金变动追踪",
+    kpiBulkLabel: "本地批量选品反推 SKU 上限",
+    kpiPrivacyLabel: "纯前端计算 · 财务零上传",
+
+    canvasBadge: "交互式利润精算画布",
+    canvasTitle1: "每一处吞噬利润的暗礁，",
+    canvasTitle2Muted: "在上架前一目了然。",
+    canvasDragMe: "按住拖动画布",
+    canvasResetPos: "回正",
+    acc1Title: "在可拖拽画布上透视 2027 费率悬崖",
+    acc1Desc: "自由拖动查看真实定价盲区：从 Poshmark $15 临界点、eBay $150 球鞋降佣档，到 2027 年 1 月 Amazon FBA 履约费上调。",
+    acc2Title: "导入真实账单 CSV 自动标红亏损款",
+    acc2Desc: "拖入平台结算单，一秒揪出表面出单热闹、实则被达人佣金、广告与退货罚金掏空的倒贴 SKU。",
+    acc3Title: "滑动目标利润率，跨平台反推安全标价",
+    acc3Desc: "设定您期望的净利率，实时同屏反推在 Etsy、TikTok Shop、eBay 与 Amazon 上分别需要标多少售价。",
+    acc4Title: "纵览 2018–2027 九年平台涨佣与免佣史",
+    acc4Desc: "清晰对比哪些平台连年上调综合抽成，哪些平台彻底取消卖家成交佣金转向零佣金模式。",
+
+    cardPoshTitle: "Poshmark $15 费率悬崖",
+    cardPoshBadge: "多赚技巧",
+    cardPoshList: "标价",
+    cardPoshNet: "净利",
+    cardAmzBadge: "1月15日新规",
+    cardAmzSub: "$32 小号标准件 ($3.70 FBA)",
+    cardEbayTitle: "eBay $150+ 球鞋专档",
+    cardEbayDesc: "满 $150 免除 $0.40 固定费，成交佣金直降 5.6% 至 8%。",
+    cardZeroTitle: "0% 卖家佣金模式",
+    cardZeroDesc: "Depop 美区仅收 3.3%+$0.45 通道费；Vinted 英国站卖家 £0 佣金。",
+
+    wallBadge: "15 大美英平台精算库",
+    wallTitle1: "15 大美英电商平台，",
+    wallTitle2Muted: "精确拆解到每一分钱。",
+    wallAccUsTitle: "10 大美国站 ($) 独立计算器",
+    wallAccUsDesc: "精准覆盖含州税计费基数、支付通道费、Amazon FBA 尺寸分段、达人抽成与退货管理罚金。",
+    wallAccUkTitle: "5 大英国站 (£) 独立计算器",
+    wallAccUkDesc: "内置英区 20% 含税售价销项 VAT 剥离、数字服务监管费及 Vinted / Depop UK 免佣规则。",
+    wallAccZeroTitle: "0% 卖家佣金 vs 公域高流量平台对比",
+    wallAccZeroDesc: "直观对比买家付费模式（Depop、Vinted UK）与公域投流平台（TikTok Shop、Amazon FBA、Etsy）的真实净利。",
+
+    snapTitle1: "真实卖家高频场景，",
+    snapTitle2Muted: "跨价格带深度对决。",
   },
 
   es: {
@@ -400,6 +599,72 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     auditColAdFee: "Ads / Afiliado",
     auditColShipping: "Envío",
     auditColRefund: "Reembolso",
+
+    cmdPrompt1: "Prueba \"$45 TikTok vs Etsy\"",
+    cmdPrompt2: "Prueba \"Amazon FBA 2027\"",
+    cmdPrompt3: "Prueba \"Auditoría CSV\"",
+    cmdPrompt4: "Prueba \"Umbral Poshmark $15\"",
+    cmdAskAiPrefix: "Calcular con IA para",
+    cmdQuickToolsLabel: "Calculadoras y Herramientas",
+    navStartBtn: "Abrir Arena",
+
+    heroTwoTone1: "Fija mejores precios.",
+    heroTwoTone2: "Detecta fugas ocultas.",
+    heroTwoTone3Muted: "Protege tu ganancia neta.",
+    heroFreeBold: "Gratis y 100% local en tu navegador.",
+    heroFreeSub: "Sin registro · Tarifas EE. UU. y UK 2027.",
+    heroJoinBtn: "Probar Estudio",
+    heroUsedAcross: "15 mercados de EE. UU. ($) y Reino Unido (£)",
+
+    showcaseTabArena: "Arena 15 Plataformas",
+    showcaseTabAi: "Copiloto IA",
+    showcaseTabAudit: "Auditoría CSV",
+    showcaseTabStress: "Devoluciones y FX",
+    showcaseTabHistory: "Historial 2018–2027",
+
+    kpiMarketplacesLabel: "Mercados EE. UU. ($) y UK (£)",
+    kpiYearsValue: "9+",
+    kpiYearsLabel: "Años de Tarifas Auditadas",
+    kpiBulkLabel: "SKUs Masivos en Local",
+    kpiPrivacyLabel: "100% Privado · Sin Subidas",
+
+    canvasBadge: "Estudio Interactivo de Margen",
+    canvasTitle1: "Cada fuga oculta de margen.",
+    canvasTitle2Muted: "Revelada antes de publicar.",
+    canvasDragMe: "Arrástrame",
+    canvasResetPos: "Centrar",
+    acc1Title: "Explora umbrales de tarifas 2027 en el lienzo",
+    acc1Desc: "Arrastra las tarjetas para ver el salto de $15 en Poshmark, el nivel de $150 en eBay y las tarifas Amazon FBA 2027.",
+    acc2Title: "Detecta SKUs en pérdida desde tus CSV",
+    acc2Desc: "Analiza reportes de pedidos localmente para descubrir productos que pierden dinero tras anuncios y devoluciones.",
+    acc3Title: "Calcula precios inversos según tu margen meta",
+    acc3Desc: "Ajusta tu margen objetivo y obtén al instante el precio de venta exacto en Etsy, TikTok Shop, eBay y Amazon.",
+    acc4Title: "Compara subidas y recortes 2018–2027",
+    acc4Desc: "Visualiza la evolución histórica de comisiones en las 15 plataformas.",
+
+    cardPoshTitle: "Umbral Poshmark $15",
+    cardPoshBadge: "Truco +$0.04",
+    cardPoshList: "Precio",
+    cardPoshNet: "Neto",
+    cardAmzBadge: "Regla 15 Ene",
+    cardAmzSub: "$32 Estándar ($3.70 FBA)",
+    cardEbayTitle: "eBay Sneakers $150+",
+    cardEbayDesc: "Sin cargo fijo de $0.40 y comisión reducida al 8% desde $150.",
+    cardZeroTitle: "0% Comisión",
+    cardZeroDesc: "Depop EE. UU. solo cobra pago (3.3%+$0.45); Vinted UK es £0.",
+
+    wallBadge: "15 Calculadoras Oficiales de Tarifas",
+    wallTitle1: "Las 15 plataformas.",
+    wallTitle2Muted: "Calculadas al centavo.",
+    wallAccUsTitle: "10 Calculadoras de EE. UU. ($)",
+    wallAccUsDesc: "Incluye base con impuesto estatal, procesamiento de pagos, niveles FBA y penalizaciones por reembolso.",
+    wallAccUkTitle: "5 Calculadoras del Reino Unido (£)",
+    wallAccUkDesc: "Incluye extracción de 20% IVA UK, tarifas regulatorias y plataformas con 0% comisión.",
+    wallAccZeroTitle: "0% Comisión vs Canales de Alto Tráfico",
+    wallAccZeroDesc: "Compara Depop y Vinted UK frente a TikTok Shop, Amazon FBA y Etsy.",
+
+    snapTitle1: "Escenarios reales de venta,",
+    snapTitle2Muted: "probados en cada rango de precio.",
   },
 
   de: {
@@ -501,6 +766,72 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     auditColAdFee: "Ads / Creator",
     auditColShipping: "Versand",
     auditColRefund: "Erstattung",
+
+    cmdPrompt1: "Suche \"$45 TikTok vs Etsy\"",
+    cmdPrompt2: "Suche \"Amazon FBA 2027\"",
+    cmdPrompt3: "Suche \"CSV-Verlustprüfung\"",
+    cmdPrompt4: "Suche \"Poshmark $15\"",
+    cmdAskAiPrefix: "Mit KI-Copilot berechnen:",
+    cmdQuickToolsLabel: "Rechner & Studio-Werkzeuge",
+    navStartBtn: "Live-Arena",
+
+    heroTwoTone1: "Klüger kalkulieren.",
+    heroTwoTone2: "Gebührenfallen erkennen.",
+    heroTwoTone3Muted: "Echten Gewinn behalten.",
+    heroFreeBold: "Kostenlos & 100% lokal im Browser.",
+    heroFreeSub: "Ohne Login · US- & UK-Tarife 2027.",
+    heroJoinBtn: "Studio starten",
+    heroUsedAcross: "Abdeckung für 15 US- ($) & UK- (£) Marktplätze",
+
+    showcaseTabArena: "15-Plattform-Arena",
+    showcaseTabAi: "KI-Gewinn-Copilot",
+    showcaseTabAudit: "CSV-Abrechnung",
+    showcaseTabStress: "Retouren & FX",
+    showcaseTabHistory: "Gebühren 2018–2027",
+
+    kpiMarketplacesLabel: "US- ($) & UK- (£) Marktplätze",
+    kpiYearsValue: "9+",
+    kpiYearsLabel: "Jahre Gebührenhistorie",
+    kpiBulkLabel: "Bulk-SKUs lokal kalkulierbar",
+    kpiPrivacyLabel: "100% Lokal · Kein Upload",
+
+    canvasBadge: "Interaktives Gewinn-Studio",
+    canvasTitle1: "Jeder versteckte Margenkiller.",
+    canvasTitle2Muted: "Aufgedeckt vor dem Listing.",
+    canvasDragMe: "Zieh mich",
+    canvasResetPos: "Zentrieren",
+    acc1Title: "2027 Gebührenschwellen auf der Leinwand erkunden",
+    acc1Desc: "Verschiebe die Arbeitsfläche frei und entdecke Preisklippen bei Poshmark ($15), eBay ($150 Sneaker) und Amazon FBA 2027.",
+    acc2Title: "Verlustbringende SKUs per CSV entlarven",
+    acc2Desc: "Prüfe Bestell-CSVs lokal auf Produkte, die nach Werbung, Versand und Retouren heimlich Verlust machen.",
+    acc3Title: "Rückwärtskalkulation für deine Zielmarge",
+    acc3Desc: "Wähle deine Wunschmarge und sieh sofort den nötigen Verkaufspreis auf Etsy, TikTok Shop, eBay und Amazon.",
+    acc4Title: "Gebührentrends 2018–2027 vergleichen",
+    acc4Desc: "Erkenne auf einen Blick, welche Marktplätze Gebühren erhöht oder auf 0% gesenkt haben.",
+
+    cardPoshTitle: "Poshmark $15-Schwelle",
+    cardPoshBadge: "+$0.04 Vorteil",
+    cardPoshList: "Preis",
+    cardPoshNet: "Netto",
+    cardAmzBadge: "Ab 15. Jan.",
+    cardAmzSub: "$32 Small Std ($3.70 FBA)",
+    cardEbayTitle: "eBay $150+ Sneaker",
+    cardEbayDesc: "Ab $150 entfällt $0.40 Fixgebühr + Provision sinkt auf 8%.",
+    cardZeroTitle: "0% Verkaufsgebühr",
+    cardZeroDesc: "Depop US nur Zahlungsgebühr (3.3%+$0.45); Vinted UK £0.",
+
+    wallBadge: "15 Marktplatz-Rechner",
+    wallTitle1: "Alle 15 Plattformen.",
+    wallTitle2Muted: "Auf den Cent genau berechnet.",
+    wallAccUsTitle: "10 US-Marktplatz-Rechner ($)",
+    wallAccUsDesc: "Inklusive US-Sales-Tax-Bemessung, Zahlungsgebühren, Amazon-FBA-Größenklassen und Retourenabzügen.",
+    wallAccUkTitle: "5 UK-Marktplatz-Rechner (£)",
+    wallAccUkDesc: "Mit 20% UK-USt.-Herausrechnung, Digitalgebühren sowie 0%-Modellen bei Vinted und Depop UK.",
+    wallAccZeroTitle: "0%-Gebühr vs. Reichweiten-Plattformen",
+    wallAccZeroDesc: "Vergleiche Depop und Vinted UK direkt mit TikTok Shop, Amazon FBA und Etsy.",
+
+    snapTitle1: "Reale Verkaufsszenarien,",
+    snapTitle2Muted: "in jeder Preisstufe getestet.",
   },
 
   fr: {
@@ -602,5 +933,71 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     auditColAdFee: "Pub / Affilié",
     auditColShipping: "Livraison",
     auditColRefund: "Remboursé",
+
+    cmdPrompt1: "Essayez \"$45 TikTok vs Etsy\"",
+    cmdPrompt2: "Essayez \"Amazon FBA 2027\"",
+    cmdPrompt3: "Essayez \"Audit CSV pertes\"",
+    cmdPrompt4: "Essayez \"Seuil Poshmark $15\"",
+    cmdAskAiPrefix: "Calculer via Copilote IA :",
+    cmdQuickToolsLabel: "Calculateurs & Outils Studio",
+    navStartBtn: "Ouvrir l'Arène",
+
+    heroTwoTone1: "Tarifez plus juste.",
+    heroTwoTone2: "Repérez les frais cachés.",
+    heroTwoTone3Muted: "Gardez votre vrai profit.",
+    heroFreeBold: "Gratuit & 100% local dans le navigateur.",
+    heroFreeSub: "Sans compte · Barèmes US & UK 2027.",
+    heroJoinBtn: "Essayer le Studio",
+    heroUsedAcross: "15 marketplaces US ($) et UK (£) couvertes",
+
+    showcaseTabArena: "Arène 15 Plateformes",
+    showcaseTabAi: "Copilote IA",
+    showcaseTabAudit: "Audit CSV",
+    showcaseTabStress: "Retours & Devises",
+    showcaseTabHistory: "Courbes 2018–2027",
+
+    kpiMarketplacesLabel: "Marketplaces US ($) & UK (£)",
+    kpiYearsValue: "9+",
+    kpiYearsLabel: "Années d'Historique des Frais",
+    kpiBulkLabel: "SKUs Calculés en Lot Localement",
+    kpiPrivacyLabel: "100% Local · Zéro Envoi",
+
+    canvasBadge: "Studio Interactif de Marge",
+    canvasTitle1: "Chaque piège à marge caché.",
+    canvasTitle2Muted: "Dévoilé avant la mise en vente.",
+    canvasDragMe: "Glissez-moi",
+    canvasResetPos: "Recentrer",
+    acc1Title: "Explorez les seuils 2027 sur un canevas interactif",
+    acc1Desc: "Déplacez le canevas pour visualiser le seuil Poshmark $15, le palier sneakers eBay $150 et les barèmes Amazon FBA 2027.",
+    acc2Title: "Détectez les SKUs déficitaires via vos CSV",
+    acc2Desc: "Importez vos relevés de commandes en local pour isoler les produits qui perdent de l'argent après pubs et retours.",
+    acc3Title: "Calculez le prix inverse selon votre marge cible",
+    acc3Desc: "Glissez votre marge souhaitée et obtenez instantanément le prix de vente requis sur Etsy, TikTok Shop, eBay et Amazon.",
+    acc4Title: "Suivez les hausses et baisses 2018–2027",
+    acc4Desc: "Comparez l'évolution pluriannuelle des commissions sur les 15 plateformes.",
+
+    cardPoshTitle: "Seuil Poshmark $15",
+    cardPoshBadge: "Astuce +$0.04",
+    cardPoshList: "Prix",
+    cardPoshNet: "Net",
+    cardAmzBadge: "15 Janv.",
+    cardAmzSub: "$32 Standard ($3.70 FBA)",
+    cardEbayTitle: "eBay Sneakers $150+",
+    cardEbayDesc: "Frais fixe $0.40 offert et commission réduite à 8% dès $150.",
+    cardZeroTitle: "0% Commission",
+    cardZeroDesc: "Depop US facture uniquement le paiement (3.3%+$0.45) ; Vinted UK £0.",
+
+    wallBadge: "15 Calculateurs de Frais",
+    wallTitle1: "Les 15 plateformes.",
+    wallTitle2Muted: "Décodées au centime près.",
+    wallAccUsTitle: "10 Calculateurs Marché US ($)",
+    wallAccUsDesc: "Inclut base taxe US, frais de paiement, paliers Amazon FBA et pénalités de remboursement.",
+    wallAccUkTitle: "5 Calculateurs Marché UK (£)",
+    wallAccUkDesc: "Inclut extraction TVA UK 20%, frais réglementaires et modèles 0% Vinted / Depop UK.",
+    wallAccZeroTitle: "0% Commission vs Plateformes à Fort Trafic",
+    wallAccZeroDesc: "Comparez Depop et Vinted UK face à TikTok Shop, Amazon FBA et Etsy.",
+
+    snapTitle1: "Scénarios vendeurs réels,",
+    snapTitle2Muted: "testés sur chaque tranche de prix.",
   },
 };

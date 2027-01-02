@@ -456,7 +456,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     heroTitleStart: "Every marketplace fee,",
     heroTitleHighlight: "decoded to the cent.",
     heroSubtitle:
-      "Model 2027 US ($) & UK (£) seller commissions, Sankey cashflows, 500-SKU CSV catalogs, promo discounts, and 8-year rate shifts — zero login, 100% private.",
+      "Model 2027 US ($) & UK (£) seller commissions, return bleed, 500-SKU CSV audits, cross-border VAT/FX, and 2018–2027 rate shifts — zero login, 100% private.",
     heroBtnPrimary: "Pick a Platform Calculator",
     heroBtnSecondary: "Compare All Platforms",
     heroIndexTitle: "2027 Fee Index (US)",

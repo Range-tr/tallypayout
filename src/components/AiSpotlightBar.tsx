@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, Award, Loader2, Sparkles } from "lucide-react";
 import { PLATFORMS } from "@/data/platforms";
 import { calculateFees, CalculationResult } from "@/lib/fee-engine";
@@ -17,7 +17,7 @@ function fmt(val: number, sym: string): string {
   })}`;
 }
 
-export function AiSpotlightBar() {
+export function AiSpotlightBar({ initialQuery }: { initialQuery?: string }) {
   const { locale, t } = useI18n();
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,39 +26,48 @@ export function AiSpotlightBar() {
     { id: ParsedProfitQuery["platforms"][number]; calc: CalculationResult }[]
   >([]);
 
-  const runQuery = async (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    setQuery(trimmed);
-    setLoading(true);
-    try {
-      const p = await runAiProfitQuery(trimmed, locale);
-      const computed = p.platforms
-        .map((id) => {
-          const plat = PLATFORMS[id];
-          const calc = calculateFees(id, {
-            salePrice: p.salePrice,
-            itemCost: p.itemCost,
-            sellerShippingCost: p.sellerShippingCost,
-            buyerShipping: p.freeShipping ? 0 : p.buyerShipping,
-            salesTaxRate: plat.defaultTaxRate,
-            shippingMode: p.freeShipping ? "free_shipping" : "buyer_pays",
-            categoryId: plat.defaultCategoryId,
-            addons: {
-              tiktokAffiliateRate: p.tiktokAffiliateRate,
-              ebayPromotedRate: p.ebayPromotedRate,
-            },
-          });
-          return { id, calc };
-        })
-        .sort((a, b) => b.calc.netProfit - a.calc.netProfit);
+  const runQuery = useCallback(
+    async (text: string) => {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      setQuery(trimmed);
+      setLoading(true);
+      try {
+        const p = await runAiProfitQuery(trimmed, locale);
+        const computed = p.platforms
+          .map((id) => {
+            const plat = PLATFORMS[id];
+            const calc = calculateFees(id, {
+              salePrice: p.salePrice,
+              itemCost: p.itemCost,
+              sellerShippingCost: p.sellerShippingCost,
+              buyerShipping: p.freeShipping ? 0 : p.buyerShipping,
+              salesTaxRate: plat.defaultTaxRate,
+              shippingMode: p.freeShipping ? "free_shipping" : "buyer_pays",
+              categoryId: plat.defaultCategoryId,
+              addons: {
+                tiktokAffiliateRate: p.tiktokAffiliateRate,
+                ebayPromotedRate: p.ebayPromotedRate,
+              },
+            });
+            return { id, calc };
+          })
+          .sort((a, b) => b.calc.netProfit - a.calc.netProfit);
 
-      setParsed(p);
-      setResults(computed);
-    } finally {
-      setLoading(false);
+        setParsed(p);
+        setResults(computed);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [locale]
+  );
+
+  useEffect(() => {
+    if (initialQuery && initialQuery.trim()) {
+      runQuery(initialQuery);
     }
-  };
+  }, [initialQuery, runQuery]);
 
   const buildDeepLink = (slug: string, p: ParsedProfitQuery) => {
     const sp = new URLSearchParams();
@@ -73,10 +82,10 @@ export function AiSpotlightBar() {
   };
 
   return (
-    <div className="apple-card p-5 sm:p-6 space-y-4">
+    <div className="apple-card p-5 sm:p-7 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
-          className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold"
+          className="inline-flex items-center gap-1.5 text-[0.84375rem] font-semibold"
           style={{ color: "var(--accent-text)" }}
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -103,7 +112,7 @@ export function AiSpotlightBar() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.aiSpotlightPlaceholder}
           aria-label={t.aiSpotlightTitle}
-          className="apple-field !min-h-[46px] flex-1"
+          className="apple-field !min-h-[46px] !rounded-full !px-5 flex-1"
         />
         <button
           type="submit"
@@ -119,7 +128,7 @@ export function AiSpotlightBar() {
         </button>
       </form>
 
-      {/* 1-Click Demo Prompts for Instant Wow */}
+      {/* 1-Click Demo Prompts */}
       <div className="flex flex-wrap items-center gap-2 text-[0.75rem]">
         <span style={{ color: "var(--label-2)" }}>{t.aiTryExamples}</span>
         {[t.aiExample1, t.aiExample2, t.aiExample3].map((ex, idx) => (
@@ -127,7 +136,7 @@ export function AiSpotlightBar() {
             key={idx}
             type="button"
             onClick={() => runQuery(ex)}
-            className="max-w-full rounded-[14px] sm:rounded-full px-3 py-1.5 sm:py-1 text-left leading-snug whitespace-normal break-words transition-colors hover:bg-[var(--fill)] cursor-pointer"
+            className="max-w-full rounded-[14px] sm:rounded-full px-3.5 py-1.5 sm:py-1 text-left leading-snug whitespace-normal break-words transition-colors hover:bg-[var(--fill)] cursor-pointer"
             style={{
               background: "var(--bg-2)",
               border: "1px solid var(--border)",
@@ -141,10 +150,10 @@ export function AiSpotlightBar() {
 
       {/* Instant Deterministic Result Cards */}
       {parsed && results.length > 0 && (
-        <div className="pt-4 apple-row-divider space-y-4">
+        <div className="tp-panel-animate pt-4 apple-row-divider space-y-4">
           {parsed.advice && (
             <div
-              className="rounded-[12px] px-4 py-3 text-[0.875rem] leading-relaxed flex flex-wrap items-center justify-between gap-2"
+              className="rounded-[16px] px-4 py-3 text-[0.875rem] leading-relaxed flex flex-wrap items-center justify-between gap-2"
               style={{
                 background: "var(--bg-2)",
                 color: "var(--label)",
@@ -174,7 +183,7 @@ export function AiSpotlightBar() {
                 <Link
                   key={id}
                   href={buildDeepLink(plat.slug, parsed)}
-                  className="rounded-[14px] p-4 flex flex-col justify-between transition-transform duration-150 hover:scale-[1.01]"
+                  className="rounded-[18px] p-4 flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5"
                   style={{
                     background: isBest ? "var(--green-tint)" : "var(--bg-2)",
                     border: isBest

@@ -8,11 +8,13 @@ import { SITE_CONFIG } from "@/config/site";
 import { LOCALES, Locale } from "@/i18n/translations";
 import { useI18n } from "@/components/LanguageProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import { STUDIO_TRANSLATIONS } from "@/i18n/studio-translations";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const { locale, setLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
+  const st = STUDIO_TRANSLATIONS[locale];
 
   const homeHref = locale === "en" ? "/" : `/${locale}/`;
 
@@ -21,6 +23,7 @@ export function Header() {
     { href: `${homeHref}#uk-calculators`, label: t.navUkCalc },
     { href: "/compare/", label: t.navCompare },
     { href: "/bulk-calculator/", label: t.navBulk },
+    { href: "/statement-audit/", label: st.navAudit },
     { href: "/profit-lab/", label: t.navProfitLab },
     { href: "/fee-history/", label: t.navHistory },
   ];

@@ -26,6 +26,7 @@ import { computeAdAndImpactMetrics } from "@/lib/bulk-csv";
 import { evaluateProfitHealth } from "@/lib/profit-intelligence";
 import { MoneyFlowSankey } from "@/components/MoneyFlowSankey";
 import { ProfitHealthDoctor } from "@/components/ProfitHealthDoctor";
+import { RealWorldStressPanel } from "@/components/RealWorldStressPanel";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/components/LanguageProvider";
 
@@ -1631,31 +1632,39 @@ export function FeeCalculator({
       </div>
     </div>
 
-    {/* Visual Intelligence Strip: Live Cashflow Sankey + Profit Health Doctor */}
+    {/* Visual Intelligence Strip: Live Cashflow Sankey + Profit Health Doctor + Real-World Return/Cross-Border Stress Lab */}
     {!embedded && (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <MoneyFlowSankey
-          currencySymbol={sym}
-          buyerTotal={activeResult.grossOrderWithTax}
-          salesTax={activeResult.estimatedSalesTax}
-          platformFees={activeResult.totalFees}
-          sellerShipping={parseNum(sellerShippingStr)}
-          itemCost={parseNum(itemCostStr)}
-          netProfit={activeResult.netProfit}
-        />
-        <ProfitHealthDoctor
+      <div className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <MoneyFlowSankey
+            currencySymbol={sym}
+            buyerTotal={activeResult.grossOrderWithTax}
+            salesTax={activeResult.estimatedSalesTax}
+            platformFees={activeResult.totalFees}
+            sellerShipping={parseNum(sellerShippingStr)}
+            itemCost={parseNum(itemCostStr)}
+            netProfit={activeResult.netProfit}
+          />
+          <ProfitHealthDoctor
+            platform={platform}
+            result={activeResult}
+            report={healthReport}
+            itemCost={parseNum(itemCostStr)}
+            sellerShipping={parseNum(sellerShippingStr)}
+            breakEvenPrice={
+              breakEvenResult.feasible ? breakEvenResult.requiredSalePrice : null
+            }
+            onApplyPrice={(nextPrice) => {
+              setMode("forward");
+              setSalePriceStr(nextPrice.toFixed(2));
+            }}
+          />
+        </div>
+        <RealWorldStressPanel
           platform={platform}
           result={activeResult}
-          report={healthReport}
           itemCost={parseNum(itemCostStr)}
           sellerShipping={parseNum(sellerShippingStr)}
-          breakEvenPrice={
-            breakEvenResult.feasible ? breakEvenResult.requiredSalePrice : null
-          }
-          onApplyPrice={(nextPrice) => {
-            setMode("forward");
-            setSalePriceStr(nextPrice.toFixed(2));
-          }}
         />
       </div>
     )}

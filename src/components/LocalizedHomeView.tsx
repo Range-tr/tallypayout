@@ -6,6 +6,7 @@ import {
   Calculator,
   ChevronRight,
   Clock,
+  FileCheck2,
   FileSpreadsheet,
   FlaskConical,
   Flame,
@@ -28,7 +29,9 @@ import { PlatformBadge } from "@/components/PlatformBadge";
 import { MultiPlatformCompare } from "@/components/MultiPlatformCompare";
 import { MiniFeeSparkline } from "@/components/FeeTrendChart";
 import { AiSpotlightBar } from "@/components/AiSpotlightBar";
+import { HeroLiveArena } from "@/components/HeroLiveArena";
 import { Locale, TRANSLATIONS } from "@/i18n/translations";
+import { STUDIO_TRANSLATIONS } from "@/i18n/studio-translations";
 
 const HERO_INDEX_IDS: PlatformId[] = [
   "tiktok-shop",
@@ -55,6 +58,7 @@ const TICKER_ITEMS: {
 
 export function LocalizedHomeView({ locale }: { locale: Locale }) {
   const t = TRANSLATIONS[locale];
+  const st = STUDIO_TRANSLATIONS[locale];
 
   return (
     <div className="min-w-0 w-full overflow-x-clip">
@@ -160,8 +164,13 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* Centerpiece Interactive One-Sentence AI Profit Console */}
+          {/* First-3-Second Interactive 15-Platform Live Profit & Return Stress Arena */}
           <div className="mt-9">
+            <HeroLiveArena />
+          </div>
+
+          {/* One-Sentence AI Profit Copilot Console */}
+          <div className="mt-5">
             <AiSpotlightBar />
           </div>
 
@@ -260,8 +269,44 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
               </Link>
             </div>
 
-            {/* Right 5 Cols: 3 Pro Seller Studio Workbench Launchers */}
+            {/* Right 5 Cols: 4 Pro Seller Studio Workbench Launchers */}
             <div className="lg:col-span-5 flex flex-col gap-3">
+              <Link
+                href="/statement-audit/"
+                className="apple-card group p-4 flex items-center justify-between gap-3 flex-1"
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"
+                    style={{
+                      background: "var(--red-tint)",
+                      color: "var(--red-text)",
+                    }}
+                  >
+                    <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div
+                      className="text-[0.9375rem] font-bold truncate"
+                      style={{ color: "var(--label)" }}
+                    >
+                      {st.navAudit} · CSV
+                    </div>
+                    <p
+                      className="mt-0.5 text-[0.8125rem] leading-snug"
+                      style={{ color: "var(--label-2)" }}
+                    >
+                      {st.navAuditDesc}
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  style={{ color: "var(--accent-text)" }}
+                  aria-hidden="true"
+                />
+              </Link>
+
               <Link
                 href="/bulk-calculator/"
                 className="apple-card group p-4 flex items-center justify-between gap-3 flex-1"

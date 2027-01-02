@@ -7,13 +7,16 @@ import {
   ArrowUpRight,
   Globe2,
   RotateCcw,
+  Star,
   Trophy,
 } from "lucide-react";
 import {
-  MarketRegion,
+  FLAGSHIP_US_PLATFORMS,
+  PAYMENT_PLATFORMS,
+  PLATFORM_LIST,
   PlatformConfig,
+  RESALE_US_PLATFORMS,
   UK_PLATFORMS,
-  US_PLATFORMS,
 } from "@/data/platforms";
 import { calculateFees } from "@/lib/fee-engine";
 import {
@@ -22,6 +25,7 @@ import {
 } from "@/lib/real-world-profit";
 import { PlatformBadge } from "@/components/PlatformBadge";
 import { useI18n } from "@/components/LanguageProvider";
+import { useSellerWorkspace } from "@/components/SellerWorkspaceProvider";
 import { STUDIO_TRANSLATIONS } from "@/i18n/studio-translations";
 
 interface ArchetypePreset {
@@ -96,11 +100,14 @@ function fmtMoney(val: number, sym: string): string {
   })}`;
 }
 
+type ArenaGroup = "flagship" | "resale" | "uk" | "payments" | "pinned";
+
 export function HeroLiveArena() {
   const { locale } = useI18n();
   const st = STUDIO_TRANSLATIONS[locale];
+  const { defaults } = useSellerWorkspace();
 
-  const [region, setRegion] = useState<MarketRegion>("US");
+  const [arenaGroup, setArenaGroup] = useState<ArenaGroup>("flagship");
   const [activePreset, setActivePreset] = useState<string>("apparel");
   const [salePrice, setSalePrice] = useState<number>(42);
   const [unitCost, setUnitCost] = useState<number>(11);
@@ -108,14 +115,27 @@ export function HeroLiveArena() {
   const [returnRate, setReturnRate] = useState<number>(14);
   const [crossBorder, setCrossBorder] = useState<boolean>(false);
 
-  const sym = region === "US" ? "$" : "£";
-  const fx = region === "US" ? 7.2 : 9.15;
-  const platforms: PlatformConfig[] =
-    region === "US" ? US_PLATFORMS : UK_PLATFORMS;
+  const isUkMode = arenaGroup === "uk";
+  const sym = isUkMode ? "£" : "$";
+  const fx = isUkMode ? defaults.fxGbpToCny : defaults.fxUsdToCny;
 
-  const applyPreset = (p: ArchetypePreset, nextRegion: MarketRegion = region) => {
+  const platforms: PlatformConfig[] = useMemo(() => {
+    if (arenaGroup === "uk") return UK_PLATFORMS;
+    if (arenaGroup === "resale") return RESALE_US_PLATFORMS;
+    if (arenaGroup === "payments") return PAYMENT_PLATFORMS;
+    if (arenaGroup === "pinned") {
+      const pinnedList = PLATFORM_LIST.filter(
+        (p) =>
+          defaults.pinnedPlatforms.includes(p.id) && p.country === "US"
+      );
+      return pinnedList.length > 0 ? pinnedList : FLAGSHIP_US_PLATFORMS;
+    }
+    return FLAGSHIP_US_PLATFORMS;
+  }, [arenaGroup, defaults.pinnedPlatforms]);
+
+  const applyPreset = (p: ArchetypePreset, uk = isUkMode) => {
     setActivePreset(p.id);
-    if (nextRegion === "US") {
+    if (!uk) {
       setSalePrice(p.usPrice);
       setUnitCost(p.usCost);
       setShipCost(p.usShip);
@@ -127,11 +147,17 @@ export function HeroLiveArena() {
     setReturnRate(p.retPct);
   };
 
-  const switchRegion = (next: MarketRegion) => {
-    setRegion(next);
-    const found = PRESETS.find((p) => p.id === activePreset) ?? PRESETS[0];
-    applyPreset(found, next);
+  const switchArenaGroup = (next: ArenaGroup) => {
+    const wasUk = arenaGroup === "uk";
+    const nextUk = next === "uk";
+    setArenaGroup(next);
+    if (wasUk !== nextUk) {
+      const found = PRESETS.find((p) => p.id === activePreset) ?? PRESETS[0];
+      applyPreset(found, nextUk);
+    }
   };
+
+  const region = isUkMode ? "UK" : "US";
 
   const ranked = useMemo(() => {
     const taxRate = region === "US" ? 7 : 0;
@@ -144,12 +170,12 @@ export function HeroLiveArena() {
             ? "sneakers-150"
             : plat.defaultCategoryId;
 
-        // On Amazon FBA, outbound FBA covers last-mile shipping, so seller only pays ~$1.20 inbound prep
+        // On FBA/WFS, outbound fulfillment covers last-mile shipping; StockX & GOAT bundle $5 label
         const effectiveSellerShip =
-          plat.id === "amazon-fba"
+          plat.id === "amazon-fba" || plat.id === "amazon-uk"
             ? Math.min(1.5, shipCost * 0.25)
-            : plat.id === "stockx"
-            ? 0 // StockX $5 inbound shipping already modeled in fee engine
+            : plat.id === "stockx" || plat.id === "goat"
+            ? 0
             : shipCost;
 
         const base = calculateFees(plat.id, {
@@ -290,38 +316,43 @@ export function HeroLiveArena() {
           </div>
         </div>
 
-        {/* US / UK Market Segmented Switch */}
+        {/* 26-Channel Category Group Switcher */}
         <div
-          className="inline-flex rounded-full p-0.5 text-[0.75rem] font-semibold"
+          className="flex flex-wrap rounded-full p-0.5 text-[0.73rem] font-semibold gap-0.5"
           style={{
             background: "var(--segment-track)",
             border: "1px solid var(--border)",
           }}
         >
-          <button
-            type="button"
-            onClick={() => switchRegion("US")}
-            className="rounded-full px-3 py-1 transition-colors cursor-pointer"
-            style={{
-              background:
-                region === "US" ? "var(--segment-selected)" : "transparent",
-              color: region === "US" ? "var(--label)" : "var(--label-2)",
-            }}
-          >
-            {st.arenaUsMarket}
-          </button>
-          <button
-            type="button"
-            onClick={() => switchRegion("UK")}
-            className="rounded-full px-3 py-1 transition-colors cursor-pointer"
-            style={{
-              background:
-                region === "UK" ? "var(--segment-selected)" : "transparent",
-              color: region === "UK" ? "var(--label)" : "var(--label-2)",
-            }}
-          >
-            {st.arenaUkMarket}
-          </button>
+          {(
+            [
+              { id: "flagship", label: st.groupFlagship },
+              { id: "resale", label: st.groupResale },
+              { id: "uk", label: st.groupUk },
+              { id: "payments", label: st.groupPayments },
+              { id: "pinned", label: st.groupPinned, star: true },
+            ] as const
+          ).map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => switchArenaGroup(g.id)}
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors cursor-pointer"
+              style={{
+                background:
+                  arenaGroup === g.id
+                    ? "var(--segment-selected)"
+                    : "transparent",
+                color:
+                  arenaGroup === g.id ? "var(--label)" : "var(--label-2)",
+              }}
+            >
+              {"star" in g && g.star && (
+                <Star className="h-3 w-3 fill-current" style={{ color: "var(--accent-text)" }} />
+              )}
+              <span>{g.label}</span>
+            </button>
+          ))}
         </div>
       </div>
 

@@ -11,11 +11,14 @@ import {
   Globe2,
   RotateCcw,
   Sparkles,
+  Star,
   TrendingUp,
   Zap,
 } from "lucide-react";
 import {
   getPlatformById,
+  getPlatformGroup,
+  PlatformGroup,
   PlatformId,
   UK_PLATFORMS,
   US_PLATFORMS,
@@ -33,6 +36,7 @@ import { MultiPlatformCompare } from "@/components/MultiPlatformCompare";
 import { MiniFeeSparkline } from "@/components/FeeTrendChart";
 import { AiSpotlightBar } from "@/components/AiSpotlightBar";
 import { HeroLiveArena } from "@/components/HeroLiveArena";
+import { useSellerWorkspace } from "@/components/SellerWorkspaceProvider";
 import {
   AnimatedKpiStrip,
   DraggableStudioSection,
@@ -66,8 +70,12 @@ const HISTORY_SHOWCASE_IDS: PlatformId[] = [
 export function LocalizedHomeView({ locale }: { locale: Locale }) {
   const t = TRANSLATIONS[locale];
   const st = STUDIO_TRANSLATIONS[locale];
+  const { defaults, togglePinPlatform } = useSellerWorkspace();
 
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("arena");
+  const [usGroupFilter, setUsGroupFilter] = useState<
+    "all" | "pinned" | PlatformGroup
+  >("all");
   const [externalAiQuery, setExternalAiQuery] = useState<string>("");
 
   // Mini Return & Cross-Border Stress preview controls inside Studio Tab 4
@@ -634,10 +642,10 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
           <FloatingMarketplaceWall locale={locale} />
         </ScrollReveal>
 
-        {/* Direct Accessible US ($) Calculator Grid (#calculators) */}
+        {/* Direct Accessible US ($) Calculator Grid (#calculators) with Category & Pinned Filter Pills */}
         <ScrollReveal>
           <section id="calculators" className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
                 <h2
                   className="text-[1.625rem] sm:text-[1.875rem] font-bold tracking-[-0.025em]"
@@ -652,53 +660,120 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
                   {t.usSectionDesc}
                 </p>
               </div>
-              <Link
-                href="/bulk-calculator/"
-                className="inline-flex items-center gap-1.5 text-[0.84375rem] font-semibold hover:underline shrink-0"
-                style={{ color: "var(--accent-text)" }}
-              >
-                {t.navBulk} · 500 SKUs
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+
+              {/* Warm Category Filter Pills */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: "all", label: st.groupAll },
+                    { id: "pinned", label: st.groupPinned, star: true },
+                    { id: "flagship", label: st.groupFlagship },
+                    { id: "resale", label: st.groupResale },
+                    { id: "payments", label: st.groupPayments },
+                  ] as const
+                ).map((pill) => {
+                  const active = usGroupFilter === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setUsGroupFilter(pill.id)}
+                      className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.78125rem] font-semibold transition-all cursor-pointer active:scale-95"
+                      style={{
+                        background: active
+                          ? "var(--btn-primary-bg)"
+                          : "var(--bg-cell)",
+                        color: active
+                          ? "var(--btn-primary-fg)"
+                          : "var(--label-2)",
+                        border: "1px solid var(--border)",
+                      }}
+                    >
+                      {"star" in pill && pill.star && (
+                        <Star className="h-3 w-3 fill-current" />
+                      )}
+                      <span>{pill.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {US_PLATFORMS.map((platform) => (
-                <Link
-                  key={platform.id}
-                  href={`/calculators/${platform.slug}/`}
-                  className="apple-card group p-5 flex flex-col justify-between active:scale-[0.98]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <PlatformBadge platform={platform} size="md" />
-                      <MiniFeeSparkline platformId={platform.id} />
+              {[...US_PLATFORMS]
+                .filter((p) => {
+                  if (usGroupFilter === "all") return true;
+                  if (usGroupFilter === "pinned")
+                    return defaults.pinnedPlatforms.includes(p.id);
+                  return getPlatformGroup(p.id) === usGroupFilter;
+                })
+                .sort((a, b) => {
+                  const ap = defaults.pinnedPlatforms.includes(a.id) ? 0 : 1;
+                  const bp = defaults.pinnedPlatforms.includes(b.id) ? 0 : 1;
+                  return ap - bp;
+                })
+                .map((platform) => {
+                  const pinned = defaults.pinnedPlatforms.includes(platform.id);
+                  return (
+                    <div
+                      key={platform.id}
+                      className="apple-card group relative p-5 flex flex-col justify-between transition-transform hover:-translate-y-0.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => togglePinPlatform(platform.id)}
+                        aria-label={`Pin ${platform.shortName}`}
+                        title={st.calcPinPlatform}
+                        className="absolute top-3.5 right-3.5 inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-[var(--fill)] cursor-pointer z-10"
+                        style={{
+                          color: pinned
+                            ? "var(--accent-text)"
+                            : "var(--label-3)",
+                        }}
+                      >
+                        <Star
+                          className={`h-3.5 w-3.5 ${
+                            pinned ? "fill-current" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <Link
+                        href={`/calculators/${platform.slug}/`}
+                        className="flex-1 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 pr-7">
+                            <PlatformBadge platform={platform} size="md" />
+                            <MiniFeeSparkline platformId={platform.id} />
+                          </div>
+                          <h3
+                            className="mt-4 text-[1rem] font-bold"
+                            style={{ color: "var(--label)" }}
+                          >
+                            {platform.shortName}
+                          </h3>
+                          <p
+                            className="mt-1 text-[0.8125rem] tabular-nums leading-snug"
+                            style={{ color: "var(--label-2)" }}
+                          >
+                            {platform.shortRateSummary}
+                          </p>
+                        </div>
+                        <div
+                          className="mt-4 pt-3 apple-row-divider flex items-center justify-between text-[0.8125rem] font-semibold"
+                          style={{ color: "var(--accent-text)" }}
+                        >
+                          <span>{t.openCalculator}</span>
+                          <ChevronRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </Link>
                     </div>
-                    <h3
-                      className="mt-4 text-[1rem] font-bold"
-                      style={{ color: "var(--label)" }}
-                    >
-                      {platform.shortName}
-                    </h3>
-                    <p
-                      className="mt-1 text-[0.8125rem] tabular-nums leading-snug"
-                      style={{ color: "var(--label-2)" }}
-                    >
-                      {platform.shortRateSummary}
-                    </p>
-                  </div>
-                  <div
-                    className="mt-4 pt-3 apple-row-divider flex items-center justify-between text-[0.8125rem] font-semibold"
-                    style={{ color: "var(--accent-text)" }}
-                  >
-                    <span>{t.openCalculator}</span>
-                    <ChevronRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              ))}
+                  );
+                })}
             </div>
           </section>
         </ScrollReveal>
@@ -721,43 +796,75 @@ export function LocalizedHomeView({ locale }: { locale: Locale }) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {UK_PLATFORMS.map((platform) => (
-                <Link
-                  key={platform.id}
-                  href={`/calculators/${platform.slug}/`}
-                  className="apple-card group p-5 flex flex-col justify-between active:scale-[0.98]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <PlatformBadge platform={platform} size="md" />
-                      <MiniFeeSparkline platformId={platform.id} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[...UK_PLATFORMS]
+                .sort((a, b) => {
+                  const ap = defaults.pinnedPlatforms.includes(a.id) ? 0 : 1;
+                  const bp = defaults.pinnedPlatforms.includes(b.id) ? 0 : 1;
+                  return ap - bp;
+                })
+                .map((platform) => {
+                  const pinned = defaults.pinnedPlatforms.includes(platform.id);
+                  return (
+                    <div
+                      key={platform.id}
+                      className="apple-card group relative p-5 flex flex-col justify-between transition-transform hover:-translate-y-0.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => togglePinPlatform(platform.id)}
+                        aria-label={`Pin ${platform.shortName}`}
+                        title={st.calcPinPlatform}
+                        className="absolute top-3.5 right-3.5 inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-[var(--fill)] cursor-pointer z-10"
+                        style={{
+                          color: pinned
+                            ? "var(--accent-text)"
+                            : "var(--label-3)",
+                        }}
+                      >
+                        <Star
+                          className={`h-3.5 w-3.5 ${
+                            pinned ? "fill-current" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <Link
+                        href={`/calculators/${platform.slug}/`}
+                        className="flex-1 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 pr-7">
+                            <PlatformBadge platform={platform} size="md" />
+                            <MiniFeeSparkline platformId={platform.id} />
+                          </div>
+                          <h3
+                            className="mt-4 text-[1rem] font-bold"
+                            style={{ color: "var(--label)" }}
+                          >
+                            {platform.shortName}
+                          </h3>
+                          <p
+                            className="mt-1 text-[0.8125rem] tabular-nums leading-snug"
+                            style={{ color: "var(--label-2)" }}
+                          >
+                            {platform.shortRateSummary}
+                          </p>
+                        </div>
+                        <div
+                          className="mt-4 pt-3 apple-row-divider flex items-center justify-between text-[0.8125rem] font-semibold"
+                          style={{ color: "var(--accent-text)" }}
+                        >
+                          <span>{t.openUkCalculator}</span>
+                          <ChevronRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </Link>
                     </div>
-                    <h3
-                      className="mt-4 text-[1rem] font-bold"
-                      style={{ color: "var(--label)" }}
-                    >
-                      {platform.shortName}
-                    </h3>
-                    <p
-                      className="mt-1 text-[0.8125rem] tabular-nums leading-snug"
-                      style={{ color: "var(--label-2)" }}
-                    >
-                      {platform.shortRateSummary}
-                    </p>
-                  </div>
-                  <div
-                    className="mt-4 pt-3 apple-row-divider flex items-center justify-between text-[0.8125rem] font-semibold"
-                    style={{ color: "var(--accent-text)" }}
-                  >
-                    <span>{t.openUkCalculator}</span>
-                    <ChevronRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              ))}
+                  );
+                })}
             </div>
           </section>
         </ScrollReveal>

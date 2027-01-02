@@ -186,7 +186,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       if (!text) return jsonResponse({ error: "Missing text" }, 400);
 
       const sys = `You extract e-commerce product pricing parameters from a user query into STRICT JSON only (no markdown fences).
-Allowed platform IDs: "tiktok-shop","etsy","amazon-fba","whatnot","depop","ebay","poshmark","mercari","stockx","shopify","tiktok-shop-uk","etsy-uk","depop-uk","ebay-uk","vinted-uk".
+Allowed platform IDs: "tiktok-shop","etsy","amazon-fba","walmart","temu-us","whatnot","depop","ebay","poshmark","mercari","stockx","goat","grailed","reverb","tcgplayer","faire","shopify","paypal","stripe","gumroad","tiktok-shop-uk","etsy-uk","amazon-uk","depop-uk","ebay-uk","vinted-uk".
 Return JSON with keys:
 {
   "salePrice": number,

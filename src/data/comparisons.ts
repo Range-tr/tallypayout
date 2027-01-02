@@ -392,6 +392,102 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       },
     ],
   },
+  {
+    slug: "amazon-fba-vs-walmart-fees",
+    platformA: "amazon-fba",
+    platformB: "walmart",
+    seoTitle: "Amazon FBA vs. Walmart WFS Fees (2027 Seller Profit Comparison)",
+    seoDescription:
+      "Compare 2027 Amazon FBA US (15% + $3.70–$6.87 FBA + $39.99/mo) against Walmart Marketplace & WFS (6%–15% + $3.45 WFS + $0/mo) side-by-side.",
+    headline: "Amazon FBA vs. Walmart WFS Fees (2027)",
+    intro:
+      "Compare the top two US retail marketplaces head-to-head: Amazon's Jan 15, 2027 FBA fulfillment tiers vs. Walmart Marketplace's $0-subscription referral & WFS schedule.",
+    verdictSummary:
+      "On standard 1 lb items, Walmart WFS ($3.45 fulfillment + 15% referral, $0/mo) nets roughly $0.30 to $1.30 more per unit than Amazon FBA ($3.70–$4.77 FBA + 15% referral), while Amazon commands larger prime search volume.",
+    defaultSalePrice: 39.99,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 0.9,
+    defaultItemCost: 11.5,
+    faqs: [
+      {
+        question: "Is Walmart WFS cheaper than Amazon FBA in 2027?",
+        answer:
+          "Yes, for most standard-size items under 3 lbs, Walmart WFS base fulfillment fees ($3.45 for ≤1 lb) are lower than Amazon's 2027 Standard-Size FBA fees ($3.70–$4.77), and Walmart charges $0 monthly account fees.",
+      },
+    ],
+  },
+  {
+    slug: "stockx-vs-goat-fees",
+    platformA: "stockx",
+    platformB: "goat",
+    seoTitle: "StockX vs. GOAT Seller Fees (2027 Sneaker Payout Comparison)",
+    seoDescription:
+      "Compare 2027 StockX (9% Level 1 + 3% processing + $5 shipping) vs. GOAT (9.5% + $5 US seller fee + 2.9% cash-out fee) side-by-side on any sneaker price.",
+    headline: "StockX vs. GOAT Sneaker Fees (2027)",
+    intro:
+      "Which sneaker marketplace actually deposits more cash into your bank account? Compare StockX Level 1–5 fees against GOAT's 9.5% + $5 + 2.9% cash-out withdrawal structure.",
+    verdictSummary:
+      "At identical ask prices for Level 1 sellers, StockX (12% + $5) and GOAT (~12.1% effective after the 2.9% cash-out fee + $5) pay within pennies of each other — though GOAT allows listing higher regional asks and used pairs, while high-volume StockX Level 4–5 sellers drop down to 7% + 3%.",
+    defaultSalePrice: 220,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 0,
+    defaultItemCost: 150,
+    faqs: [
+      {
+        question: "Why do sellers underestimate GOAT's total fee?",
+        answer:
+          "GOAT quotes 9.5% + $5 up front, but charges an additional 2.9% cash-out fee when withdrawing your GOAT balance to a bank or PayPal account — bringing total effective deduction close to 12.1% + $5.",
+      },
+    ],
+  },
+  {
+    slug: "stripe-vs-paypal-fees",
+    platformA: "stripe",
+    platformB: "paypal",
+    seoTitle: "Stripe vs. PayPal Commercial Fees (2027 US & Cross-Border)",
+    seoDescription:
+      "Compare 2027 Stripe (2.9% + $0.30, +1.5% intl) vs. PayPal Checkout/Invoicing (3.49% + $0.49, +1.5% intl) side-by-side and calculate exact payouts.",
+    headline: "Stripe vs. PayPal Fees (2027)",
+    intro:
+      "Compare direct payment processing costs between Stripe (2.9% + $0.30) and PayPal Commercial Checkout (3.49% + $0.49) across domestic and international orders.",
+    verdictSummary:
+      "Stripe saves 0.59% + $0.19 on every domestic online order compared to PayPal Checkout ($0.78 saved per $100 transaction, or $780 per $100k GMV), and Stripe's +1% FX fee beats PayPal's ~3%–4% currency conversion spread.",
+    defaultSalePrice: 100,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 0,
+    defaultItemCost: 25,
+    faqs: [
+      {
+        question: "Do Stripe or PayPal refund processing fees on customer refunds?",
+        answer:
+          "Neither Stripe nor PayPal refunds the original card/commercial processing fee when you issue a refund to a customer.",
+      },
+    ],
+  },
+  {
+    slug: "tiktok-shop-vs-temu-us-fees",
+    platformA: "tiktok-shop",
+    platformB: "temu-us",
+    seoTitle: "TikTok Shop US vs. Temu Local Seller Fees (2027 Comparison)",
+    seoDescription:
+      "Compare 2027 TikTok Shop US (6% referral + creator affiliate) vs. Temu US Local-to-Local seller margins side-by-side.",
+    headline: "TikTok Shop vs. Temu US Local Seller (2027)",
+    intro:
+      "Compare America's two fastest-growing cross-border & local-warehouse channels: TikTok Shop US (6% referral + optional creator affiliate) vs. Temu US Local Marketplace.",
+    verdictSummary:
+      "Temu US Local charges lower direct platform fees (0%–2.9%), but requires sharper everyday retail pricing; TikTok Shop US charges 6% (plus 10%–15% when creator-driven) while supporting higher impulse-video retail prices.",
+    defaultSalePrice: 34.99,
+    defaultBuyerShipping: 0,
+    defaultSellerShipping: 5.2,
+    defaultItemCost: 10.5,
+    faqs: [
+      {
+        question: "Which has higher net margin per unit: TikTok Shop or Temu Local?",
+        answer:
+          "At the same retail price without affiliate commissions, Temu Local leaves slightly higher per-unit margin due to lower referral fees, whereas TikTok Shop often sustains a higher retail selling price through video content.",
+      },
+    ],
+  },
 ];
 
 export function getComparisonBySlug(slug: string): ComparisonPair | undefined {

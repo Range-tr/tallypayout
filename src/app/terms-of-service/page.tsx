@@ -54,10 +54,11 @@ export default function TermsOfServicePage() {
             3. Third-Party Trademarks &amp; Non-Affiliation
           </h2>
           <p>
-            Marketplace and fulfillment names referenced on this site (including
-            Amazon, eBay, Etsy, TikTok Shop, StockX, Vinted, Poshmark, Mercari,
-            Depop, Whatnot, Shopify, Printful, and Printify) are trademarks or
-            registered trademarks of their respective owners. Their mention on{" "}
+            Marketplace and payment names referenced on this site (including
+            Amazon, Walmart, Temu, eBay, Etsy, TikTok Shop, StockX, GOAT,
+            Grailed, Reverb, TCGplayer, Faire, Vinted, Poshmark, Mercari, Depop,
+            Whatnot, Shopify, PayPal, Stripe, Gumroad, Printful, and Printify)
+            are trademarks or registered trademarks of their respective owners. Their mention on{" "}
             {SITE_CONFIG.name} is strictly descriptive (nominative fair use) to
             identify the fee schedules or cost workflows being estimated and
             does not imply endorsement, partnership, or affiliation. All icons

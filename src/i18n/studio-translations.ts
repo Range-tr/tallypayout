@@ -163,6 +163,74 @@ export interface StudioTranslationDict {
 
   snapTitle1: string;
   snapTitle2Muted: string;
+
+  // 26-Platform Category Groups, Personal Store Defaults, SKU Vault, Inline Converters & Policy Pulse
+  groupAll: string;
+  groupPinned: string;
+  groupFlagship: string;
+  groupResale: string;
+  groupUk: string;
+  groupPayments: string;
+
+  wsDefaultsBtn: string;
+  wsVaultBtn: string;
+  wsPulseBtn: string;
+
+  defaultsTitle: string;
+  defaultsSub: string;
+  defaultsShopName: string;
+  defaultsShopPlaceholder: string;
+  defaultsPinnedLabel: string;
+  defaultsPackCost: string;
+  defaultsShipCost: string;
+  defaultsReturnPct: string;
+  defaultsMarginFloor: string;
+  defaultsFxUsd: string;
+  defaultsFxGbp: string;
+  defaultsAutoApply: string;
+  defaultsSaveBtn: string;
+  defaultsSavedToast: string;
+
+  vaultTitle: string;
+  vaultSub: string;
+  vaultEmpty: string;
+  vaultSaveSkuBtn: string;
+  vaultSavedToast: string;
+  vaultSkuPlaceholder: string;
+  vaultStatusReady: string;
+  vaultStatusOpt: string;
+  vaultStatusPass: string;
+  vaultExportCsv: string;
+  vaultCopyBackup: string;
+  vaultImportBackup: string;
+  vaultOpenCalc: string;
+
+  calcApplyDefaults: string;
+  calcDefaultsActive: string;
+  calcPinPlatform: string;
+  calcPinned: string;
+  calcFloorAbove: string;
+  calcFloorBelow: string;
+  convToggleBtn: string;
+  convRmbLabel: string;
+  convApplyCost: string;
+  convDimLabel: string;
+  convWeightG: string;
+  convMatchedTier: string;
+  convApplyTier: string;
+
+  wishTitle: string;
+  wishSub: string;
+  wishPulseNote: string;
+  wishVoteLabel: string;
+  wishCustomPlaceholder: string;
+  wishSubmitBtn: string;
+  wishCopiedToast: string;
+
+  vaultCountLabel: string;
+  vaultAvgMarginLabel: string;
+  vaultFilterAll: string;
+  wsLocalFooter: string;
 }
 
 export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
@@ -171,7 +239,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     navAuditDesc: "Drop exported order CSVs to spot money-losing SKUs & hidden fee bleed",
 
     arenaBadge: "INTERACTIVE SANDBOX · ZERO TYPING REQUIRED",
-    arenaTitle: "Live 15-Platform Profit & Return Stress Arena",
+    arenaTitle: "Live 26-Channel Profit & Return Stress Arena",
     arenaSubtitle:
       "Drag price or return rate — watch real 2027 take-home profit, refund penalties, and cross-border RMB payouts re-rank instantly.",
     arenaPresetApparel: "Apparel ($42)",
@@ -280,9 +348,9 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     heroFreeBold: "Free & 100% browser-local.",
     heroFreeSub: "Zero sign-up · 2027 US & UK schedules.",
     heroJoinBtn: "Try Live Studio",
-    heroUsedAcross: "Audited across 15 US ($) & UK (£) platforms",
+    heroUsedAcross: "Audited across 26 US ($) & UK (£) platforms & gateways",
 
-    showcaseTabArena: "15-Platform Arena",
+    showcaseTabArena: "26-Platform Arena",
     showcaseTabAi: "AI Profit Copilot",
     showcaseTabAudit: "CSV Statement Audit",
     showcaseTabStress: "Returns & Cross-Border",
@@ -319,18 +387,85 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     cardZeroTitle: "0% Commission",
     cardZeroDesc: "Depop US charges only 3.3% + $0.45 processing; Vinted UK is £0 seller fee.",
 
-    wallBadge: "15 Marketplace Calculators",
-    wallTitle1: "All 15 platforms.",
+    wallBadge: "26 Marketplace & Payment Calculators",
+    wallTitle1: "All 26 channels.",
     wallTitle2Muted: "Decoded to the exact cent.",
-    wallAccUsTitle: "10 US ($) Marketplace Calculators",
-    wallAccUsDesc: "Itemized checkout-tax bases, payment processing, FBA size tiers, affiliate cuts, and return admin penalties.",
-    wallAccUkTitle: "5 UK (£) Marketplace Calculators",
-    wallAccUkDesc: "Includes 20% UK output VAT extraction, Digital Services regulatory fees, and £0-fee Vinted / Depop UK rules.",
-    wallAccZeroTitle: "0%-Seller-Fee vs High-Touch Channels",
-    wallAccZeroDesc: "Compare buyer-funded models (Depop, Vinted UK) against high-traffic ad ecosystems (TikTok Shop, Amazon FBA, Etsy).",
+    wallAccUsTitle: "16 US ($) Retail & Resale Marketplaces",
+    wallAccUsDesc: "Covers Amazon FBA, Walmart WFS, Temu Local, TikTok Shop, Etsy, eBay, StockX, GOAT, Grailed, Reverb, TCGplayer & Faire.",
+    wallAccUkTitle: "6 UK (£) Marketplace Calculators",
+    wallAccUkDesc: "Includes Amazon UK (2% DST), Etsy UK, TikTok UK, eBay UK, plus £0-fee Vinted and Depop UK with 20% VAT support.",
+    wallAccZeroTitle: "Direct Storefronts & Payment Gateways",
+    wallAccZeroDesc: "Compare Shopify, Stripe, PayPal Commercial Cross-Border, and Gumroad Creator payouts against marketplace take-rates.",
 
     snapTitle1: "Real seller scenarios,",
     snapTitle2Muted: "stress-tested across every tier.",
+
+    groupAll: "All 26 Channels",
+    groupPinned: "My Pinned",
+    groupFlagship: "Major Retail (7)",
+    groupResale: "Resale & Niche (9)",
+    groupUk: "UK Market £ (6)",
+    groupPayments: "Payments & Creator (4)",
+
+    wsDefaultsBtn: "My Store",
+    wsVaultBtn: "SKU Vault",
+    wsPulseBtn: "2027 Pulse · Request Platform",
+
+    defaultsTitle: "My Store Defaults",
+    defaultsSub: "Saved 100% locally in your browser — personalize your pinned platforms, baseline costs, and target margin floor.",
+    defaultsShopName: "Workspace Nickname",
+    defaultsShopPlaceholder: "e.g. My Cross-Border Desk",
+    defaultsPinnedLabel: "Pinned Primary Platforms (shown first)",
+    defaultsPackCost: "Packaging / Mailer Cost ($)",
+    defaultsShipCost: "Default Shipping Label ($)",
+    defaultsReturnPct: "Typical Return Rate (%)",
+    defaultsMarginFloor: "Target Net Margin Red-Line (%)",
+    defaultsFxUsd: "USD → CNY Rate (¥)",
+    defaultsFxGbp: "GBP → CNY Rate (¥)",
+    defaultsAutoApply: "Auto-prefill my shipping & packaging defaults in calculators",
+    defaultsSaveBtn: "Save My Store Defaults",
+    defaultsSavedToast: "Saved locally!",
+
+    vaultTitle: "My SKU Profit Vault",
+    vaultSub: "Bookmark candidate products as you research, tag decisions, compare margins, or export a local backup.",
+    vaultEmpty: "No saved SKUs yet. Open any calculator and click 'Save to SKU Vault' to build your private shortlist.",
+    vaultSaveSkuBtn: "Save to SKU Vault",
+    vaultSavedToast: "Saved to SKU Vault!",
+    vaultSkuPlaceholder: "Product / SKU name (e.g. Canvas Tote)",
+    vaultStatusReady: "Ready to List",
+    vaultStatusOpt: "Negotiate Cost",
+    vaultStatusPass: "Too Thin",
+    vaultExportCsv: "Export CSV",
+    vaultCopyBackup: "Copy Sync Backup",
+    vaultImportBackup: "Import Backup",
+    vaultOpenCalc: "Re-open",
+
+    calcApplyDefaults: "Apply My Store Defaults",
+    calcDefaultsActive: "Store Defaults Applied",
+    calcPinPlatform: "Pin to My Store",
+    calcPinned: "Pinned",
+    calcFloorAbove: "above your margin floor",
+    calcFloorBelow: "below your margin floor",
+    convToggleBtn: "¥ RMB / cm·g → inch·lb & FBA Converter",
+    convRmbLabel: "Factory Quote (¥ RMB)",
+    convApplyCost: "Fill COGS",
+    convDimLabel: "Parcel L × W × H (cm)",
+    convWeightG: "Weight (g)",
+    convMatchedTier: "2027 FBA Tier Match:",
+    convApplyTier: "Apply FBA Tier",
+
+    wishTitle: "2027 Fee Policy Pulse & Platform Wishlist",
+    wishSub: "All 26 calculators are verified against January 2027 published schedules. Vote or request your next marketplace below.",
+    wishPulseNote: "Latest sync: Jan 15, 2027 Amazon FBA Standard-Size rates, Walmart WFS, GOAT cash-out & Gumroad direct split.",
+    wishVoteLabel: "Vote for next calculator addition (saved locally + copyable feedback):",
+    wishCustomPlaceholder: "Request a platform, country domain, or report a fee change...",
+    wishSubmitBtn: "Copy Feedback / Email Us",
+    wishCopiedToast: "Feedback copied!",
+
+    vaultCountLabel: "Saved SKUs",
+    vaultAvgMarginLabel: "Avg Margin",
+    vaultFilterAll: "All",
+    wsLocalFooter: "100% Browser-Local Workspace",
   },
 
   zh: {
@@ -338,7 +473,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     navAuditDesc: "拖入平台导出的真实订单 CSV，一秒揪出偷偷亏钱的 SKU 与退货广告黑洞",
 
     arenaBadge: "首屏零打字实时沙盘 · 拖动滑块即刻重排",
-    arenaTitle: "15 大平台实时净利 & 退货/跨境压力测试擂台",
+    arenaTitle: "26 大渠道实时净利 & 退货/跨境压力测试擂台",
     arenaSubtitle:
       "拖动售价或退货率滑块，实时同屏对比 2027 真实到手利润、平台退货罚金与跨境人民币结汇净利。",
     arenaPresetApparel: "女装服饰 ($42)",
@@ -447,9 +582,9 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     heroFreeBold: "永久免费 · 100% 浏览器本地运算",
     heroFreeSub: "免注册登录 · 同步 2027 美英最新费率",
     heroJoinBtn: "体验实时沙盘",
-    heroUsedAcross: "完整覆盖 15 大美国 ($) 与英国 (£) 主流平台",
+    heroUsedAcross: "完整覆盖 26 大美英主流电商平台与收款通道",
 
-    showcaseTabArena: "15 平台实时擂台",
+    showcaseTabArena: "26 平台实时擂台",
     showcaseTabAi: "AI 一句话精算",
     showcaseTabAudit: "CSV 账单照妖镜",
     showcaseTabStress: "退货与跨境 ¥/VAT",
@@ -486,18 +621,85 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     cardZeroTitle: "0% 卖家佣金模式",
     cardZeroDesc: "Depop 美区仅收 3.3%+$0.45 通道费；Vinted 英国站卖家 £0 佣金。",
 
-    wallBadge: "15 大美英平台精算库",
-    wallTitle1: "15 大美英电商平台，",
+    wallBadge: "26 大平台与收款通道精算库",
+    wallTitle1: "26 大电商与收款通道，",
     wallTitle2Muted: "精确拆解到每一分钱。",
-    wallAccUsTitle: "10 大美国站 ($) 独立计算器",
-    wallAccUsDesc: "精准覆盖含州税计费基数、支付通道费、Amazon FBA 尺寸分段、达人抽成与退货管理罚金。",
-    wallAccUkTitle: "5 大英国站 (£) 独立计算器",
-    wallAccUkDesc: "内置英区 20% 含税售价销项 VAT 剥离、数字服务监管费及 Vinted / Depop UK 免佣规则。",
-    wallAccZeroTitle: "0% 卖家佣金 vs 公域高流量平台对比",
-    wallAccZeroDesc: "直观对比买家付费模式（Depop、Vinted UK）与公域投流平台（TikTok Shop、Amazon FBA、Etsy）的真实净利。",
+    wallAccUsTitle: "16 大美国站 ($) 综合与垂直平台",
+    wallAccUsDesc: "完整覆盖 Amazon FBA、Walmart WFS、Temu 本土/半托管、TikTok Shop、Etsy、eBay、StockX、GOAT、Grailed、Reverb、TCGplayer 与 Faire 批发。",
+    wallAccUkTitle: "6 大英国站 (£) 独立计算器",
+    wallAccUkDesc: "内置 Amazon UK（含 2% 数字服务税）、Etsy UK、TikTok UK、eBay UK，以及 Vinted / Depop UK 免佣与 20% VAT 剥离。",
+    wallAccZeroTitle: "独立站与跨境高频收款通道",
+    wallAccZeroDesc: "一键对比 Shopify、Stripe、PayPal 商业跨境收款及 Gumroad 数字创作者抽成。",
 
     snapTitle1: "真实卖家高频场景，",
     snapTitle2Muted: "跨价格带深度对决。",
+
+    groupAll: "全部 26 渠道",
+    groupPinned: "我的主营",
+    groupFlagship: "主流综合电商 (7)",
+    groupResale: "潮牌球鞋垂直 (9)",
+    groupUk: "英国站 £ (6)",
+    groupPayments: "独立站与收款 (4)",
+
+    wsDefaultsBtn: "我的店铺底牌",
+    wsVaultBtn: "我的选品本",
+    wsPulseBtn: "2027 费率动态 · 许愿新平台",
+
+    defaultsTitle: "我的店铺默认底牌",
+    defaultsSub: "100% 保存在您的浏览器本地——设定一次主营平台、包材运费与利润红线，打开即您的专属工作台。",
+    defaultsShopName: "工作台昵称",
+    defaultsShopPlaceholder: "例如：我的美英跨境选品台",
+    defaultsPinnedLabel: "常驻置顶主营平台（点击星标收藏）",
+    defaultsPackCost: "默认单件包材费 ($)",
+    defaultsShipCost: "默认尾程面单费 ($)",
+    defaultsReturnPct: "日常预估退货率 (%)",
+    defaultsMarginFloor: "最低目标净利率红线 (%)",
+    defaultsFxUsd: "美元兑人民币汇率 (¥)",
+    defaultsFxGbp: "英镑兑人民币汇率 (¥)",
+    defaultsAutoApply: "打开计算器时自动带入我的包材与默认运费底牌",
+    defaultsSaveBtn: "保存我的店铺底牌",
+    defaultsSavedToast: "已保存在本地！",
+
+    vaultTitle: "我的选品利润本",
+    vaultSub: "选品测款时随手收藏候选 SKU，标记上架决策、横向比对人民币净利，支持一键导出备份。",
+    vaultEmpty: "选品本还是空的。在任意计算器点击「★ 存入我的选品本」，即可把测算过的潜力款沉淀在这里。",
+    vaultSaveSkuBtn: "存入我的选品本",
+    vaultSavedToast: "已存入选品本！",
+    vaultSkuPlaceholder: "输入商品/款号备注（如：重磅卫衣-03）",
+    vaultStatusReady: "准备上架",
+    vaultStatusOpt: "待压供应链成本",
+    vaultStatusPass: "利润太薄放弃",
+    vaultExportCsv: "导出 Excel/CSV",
+    vaultCopyBackup: "复制跨设备同步码",
+    vaultImportBackup: "导入同步码",
+    vaultOpenCalc: "重新精算",
+
+    calcApplyDefaults: "带入我的店铺底牌",
+    calcDefaultsActive: "已启用店铺底牌",
+    calcPinPlatform: "设为主营平台",
+    calcPinned: "已置顶主营",
+    calcFloorAbove: "高于您的净利红线",
+    calcFloorBelow: "低于您的净利红线",
+    convToggleBtn: "¥ 人民币拿货 / 厘米·克 ↔ 英寸·磅 & FBA 自动配档",
+    convRmbLabel: "1688/工厂拿货价 (¥ RMB)",
+    convApplyCost: "填入成本",
+    convDimLabel: "包裹 长 × 宽 × 高 (cm)",
+    convWeightG: "实重 (g)",
+    convMatchedTier: "自动匹配 2027 FBA 档位：",
+    convApplyTier: "应用该 FBA 档位",
+
+    wishTitle: "2027 官方费率核验动态 & 新平台许愿池",
+    wishSub: "全站 26 大渠道均已核验至 2027 年 1 月最新费率规则。欢迎为下一批想用的平台投票或提交费率纠错。",
+    wishPulseNote: "最近同步：2027.01.15 Amazon FBA 标准件新规、Walmart WFS、GOAT 提现费及 PayPal/Stripe 跨境通道。",
+    wishVoteLabel: "点选您希望优先新增的平台（本地记录投票 + 一键反馈）：",
+    wishCustomPlaceholder: "填写想增加的平台（如 Shopee 东南亚、Mercari 日本、Amazon 德国站）或纠错建议……",
+    wishSubmitBtn: "复制反馈并发送邮件",
+    wishCopiedToast: "反馈内容已复制！",
+
+    vaultCountLabel: "已存款式",
+    vaultAvgMarginLabel: "平均净利率",
+    vaultFilterAll: "全部",
+    wsLocalFooter: "100% 浏览器本地专属工作台",
   },
 
   es: {
@@ -505,7 +707,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     navAuditDesc: "Analiza archivos CSV de pedidos para detectar SKUs con pérdidas y fugas por devoluciones",
 
     arenaBadge: "ARENA INTERACTIVA · SIN ESCRIBIR",
-    arenaTitle: "Arena en Vivo de Ganancia Real en 15 Plataformas",
+    arenaTitle: "Arena en Vivo de Ganancia Real en 26 Canales",
     arenaSubtitle:
       "Arrastra el precio o la tasa de devolución y compara al instante la ganancia neta 2027 tras comisiones y reembolsos.",
     arenaPresetApparel: "Moda ($42)",
@@ -614,9 +816,9 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     heroFreeBold: "Gratis y 100% local en tu navegador.",
     heroFreeSub: "Sin registro · Tarifas EE. UU. y UK 2027.",
     heroJoinBtn: "Probar Estudio",
-    heroUsedAcross: "15 mercados de EE. UU. ($) y Reino Unido (£)",
+    heroUsedAcross: "26 plataformas y pasarelas de EE. UU. ($) y UK (£)",
 
-    showcaseTabArena: "Arena 15 Plataformas",
+    showcaseTabArena: "Arena 26 Canales",
     showcaseTabAi: "Copiloto IA",
     showcaseTabAudit: "Auditoría CSV",
     showcaseTabStress: "Devoluciones y FX",
@@ -665,6 +867,73 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
 
     snapTitle1: "Escenarios reales de venta,",
     snapTitle2Muted: "probados en cada rango de precio.",
+
+    groupAll: "26 Canales",
+    groupPinned: "Mis Favoritos",
+    groupFlagship: "Retail Principal (7)",
+    groupResale: "Reventa y Nicho (9)",
+    groupUk: "Reino Unido £ (6)",
+    groupPayments: "Pagos y Creadores (4)",
+
+    wsDefaultsBtn: "Mi Tienda",
+    wsVaultBtn: "Mis SKUs",
+    wsPulseBtn: "Pulso 2027 · Sugerir Plataforma",
+
+    defaultsTitle: "Ajustes Base de Mi Tienda",
+    defaultsSub: "Guardado 100% localmente en tu navegador — personaliza tus plataformas favoritas, costos y margen mínimo.",
+    defaultsShopName: "Nombre de tu Estudio",
+    defaultsShopPlaceholder: "Ej. Mi Estudio E-Commerce",
+    defaultsPinnedLabel: "Plataformas Fijadas",
+    defaultsPackCost: "Costo Empaque ($)",
+    defaultsShipCost: "Envío Base ($)",
+    defaultsReturnPct: "Tasa Devolución (%)",
+    defaultsMarginFloor: "Margen Neto Mínimo (%)",
+    defaultsFxUsd: "Tasa USD → CNY (¥)",
+    defaultsFxGbp: "Tasa GBP → CNY (¥)",
+    defaultsAutoApply: "Aplicar automáticamente mis costos base al abrir calculadoras",
+    defaultsSaveBtn: "Guardar Mis Ajustes",
+    defaultsSavedToast: "¡Guardado localmente!",
+
+    vaultTitle: "Mi Libreta de SKUs",
+    vaultSub: "Guarda productos candidatos, etiqueta decisiones, compara márgenes o exporta una copia local.",
+    vaultEmpty: "Aún no hay SKUs guardados. Pulsa 'Guardar en Mis SKUs' en cualquier calculadora.",
+    vaultSaveSkuBtn: "Guardar en Mis SKUs",
+    vaultSavedToast: "¡SKU guardado!",
+    vaultSkuPlaceholder: "Nombre o código SKU",
+    vaultStatusReady: "Listo",
+    vaultStatusOpt: "Optimizar",
+    vaultStatusPass: "Descartar",
+    vaultExportCsv: "Exportar CSV",
+    vaultCopyBackup: "Copiar Respaldo",
+    vaultImportBackup: "Importar",
+    vaultOpenCalc: "Abrir",
+
+    calcApplyDefaults: "Aplicar Ajustes de Mi Tienda",
+    calcDefaultsActive: "Ajustes Activos",
+    calcPinPlatform: "Fijar Plataforma",
+    calcPinned: "Fijada",
+    calcFloorAbove: "sobre tu margen meta",
+    calcFloorBelow: "bajo tu margen meta",
+    convToggleBtn: "Conversor ¥ RMB / cm·g → in·lb y Nivel FBA",
+    convRmbLabel: "Costo Fábrica (¥ RMB)",
+    convApplyCost: "Aplicar Costo",
+    convDimLabel: "Paquete L × A × A (cm)",
+    convWeightG: "Peso (g)",
+    convMatchedTier: "Nivel FBA 2027:",
+    convApplyTier: "Aplicar Nivel FBA",
+
+    wishTitle: "Actualizaciones 2027 y Buzón de Plataformas",
+    wishSub: "Las 26 calculadoras están verificadas a enero 2027. Vota o sugiere el próximo mercado.",
+    wishPulseNote: "Última verificación: Ene 2027 Amazon FBA, Walmart WFS, GOAT, Stripe y PayPal.",
+    wishVoteLabel: "Vota por la próxima plataforma:",
+    wishCustomPlaceholder: "Sugiere una plataforma o reporta un cambio de tarifa...",
+    wishSubmitBtn: "Copiar y Enviar Sugerencia",
+    wishCopiedToast: "¡Copiado!",
+
+    vaultCountLabel: "SKUs",
+    vaultAvgMarginLabel: "Margen Prom.",
+    vaultFilterAll: "Todos",
+    wsLocalFooter: "Espacio 100% Local en tu Navegador",
   },
 
   de: {
@@ -672,7 +941,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     navAuditDesc: "Bestell-CSV lokal prüfen und verlustbringende SKUs sowie Retourenkosten aufdecken",
 
     arenaBadge: "LIVE-SANDBOX · SOFORT INTERAKTIV",
-    arenaTitle: "Live-Gewinn- & Retouren-Arena über 15 Marktplätze",
+    arenaTitle: "Live-Gewinn- & Retouren-Arena über 26 Kanäle",
     arenaSubtitle:
       "Bewege Preis oder Retourenquote — sieh sofort den echten 2027 Nettogewinn nach Gebühren, Retouren und Wechselkursen.",
     arenaPresetApparel: "Mode ($42)",
@@ -781,9 +1050,9 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     heroFreeBold: "Kostenlos & 100% lokal im Browser.",
     heroFreeSub: "Ohne Login · US- & UK-Tarife 2027.",
     heroJoinBtn: "Studio starten",
-    heroUsedAcross: "Abdeckung für 15 US- ($) & UK- (£) Marktplätze",
+    heroUsedAcross: "26 US- ($) & UK- (£) Marktplätze und Zahlungsanbieter",
 
-    showcaseTabArena: "15-Plattform-Arena",
+    showcaseTabArena: "26-Kanal-Arena",
     showcaseTabAi: "KI-Gewinn-Copilot",
     showcaseTabAudit: "CSV-Abrechnung",
     showcaseTabStress: "Retouren & FX",
@@ -832,6 +1101,73 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
 
     snapTitle1: "Reale Verkaufsszenarien,",
     snapTitle2Muted: "in jeder Preisstufe getestet.",
+
+    groupAll: "Alle 26 Kanäle",
+    groupPinned: "Meine Favoriten",
+    groupFlagship: "Haupt-Marktplätze (7)",
+    groupResale: "Resale & Nische (9)",
+    groupUk: "UK-Markt £ (6)",
+    groupPayments: "Zahlung & Creator (4)",
+
+    wsDefaultsBtn: "Mein Shop",
+    wsVaultBtn: "SKU-Merkliste",
+    wsPulseBtn: "2027-Update · Plattform wünschen",
+
+    defaultsTitle: "Meine Shop-Standardwerte",
+    defaultsSub: "100% lokal im Browser gespeichert — lege Hauptplattformen, Verpackung, Versand und Mindestmarge fest.",
+    defaultsShopName: "Arbeitsbereich-Name",
+    defaultsShopPlaceholder: "z. B. Mein Kalkulations-Desk",
+    defaultsPinnedLabel: "Angeheftete Plattformen",
+    defaultsPackCost: "Verpackungskosten ($)",
+    defaultsShipCost: "Standard-Versand ($)",
+    defaultsReturnPct: "Retourenquote (%)",
+    defaultsMarginFloor: "Mindest-Nettomarge (%)",
+    defaultsFxUsd: "Kurs USD → CNY (¥)",
+    defaultsFxGbp: "Kurs GBP → CNY (¥)",
+    defaultsAutoApply: "Standardkosten automatisch in Rechnern vorausfüllen",
+    defaultsSaveBtn: "Standardwerte speichern",
+    defaultsSavedToast: "Lokal gespeichert!",
+
+    vaultTitle: "Meine SKU-Gewinnliste",
+    vaultSub: "Speichere Produktkandidaten, markiere Entscheidungen und exportiere deine Liste jederzeit lokal.",
+    vaultEmpty: "Noch keine SKUs gespeichert. Klicke im Rechner auf 'In SKU-Liste speichern'.",
+    vaultSaveSkuBtn: "In SKU-Liste speichern",
+    vaultSavedToast: "Gespeichert!",
+    vaultSkuPlaceholder: "Produkt- / SKU-Name",
+    vaultStatusReady: "Startklar",
+    vaultStatusOpt: "Einkauf prüfen",
+    vaultStatusPass: "Zu knapp",
+    vaultExportCsv: "CSV Export",
+    vaultCopyBackup: "Backup kopieren",
+    vaultImportBackup: "Importieren",
+    vaultOpenCalc: "Öffnen",
+
+    calcApplyDefaults: "Shop-Standards anwenden",
+    calcDefaultsActive: "Shop-Standards aktiv",
+    calcPinPlatform: "Anheften",
+    calcPinned: "Angeheftet",
+    calcFloorAbove: "über deiner Mindestmarge",
+    calcFloorBelow: "unter deiner Mindestmarge",
+    convToggleBtn: "¥ RMB / cm·g → Zoll·lb & FBA-Umrechner",
+    convRmbLabel: "Einkaufspreis (¥ RMB)",
+    convApplyCost: "Kosten übernehmen",
+    convDimLabel: "Maße L × B × H (cm)",
+    convWeightG: "Gewicht (g)",
+    convMatchedTier: "2027 FBA-Stufe:",
+    convApplyTier: "FBA-Stufe setzen",
+
+    wishTitle: "2027 Gebühren-Puls & Plattform-Wunschbox",
+    wishSub: "Alle 26 Rechner sind auf Stand Januar 2027 geprüft. Stimme für den nächsten Marktplatz ab.",
+    wishPulseNote: "Letztes Update: 15. Jan. 2027 Amazon FBA, Walmart WFS, GOAT, Stripe & PayPal.",
+    wishVoteLabel: "Für nächste Plattform abstimmen:",
+    wishCustomPlaceholder: "Plattform wünschen oder Gebührenänderung melden...",
+    wishSubmitBtn: "Feedback kopieren & senden",
+    wishCopiedToast: "Kopiert!",
+
+    vaultCountLabel: "SKUs",
+    vaultAvgMarginLabel: "Ø Marge",
+    vaultFilterAll: "Alle",
+    wsLocalFooter: "100% Lokaler Browser-Arbeitsbereich",
   },
 
   fr: {
@@ -839,7 +1175,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     navAuditDesc: "Analysez vos exports CSV de commandes pour repérer les SKUs déficitaires et frais cachés",
 
     arenaBadge: "ARÈNE INTERACTIVE · ZÉRO SAISIE REQUISE",
-    arenaTitle: "Arène de Marge & Retours en Direct (15 Plateformes)",
+    arenaTitle: "Arène de Marge & Retours en Direct (26 Canaux)",
     arenaSubtitle:
       "Glissez le prix ou le taux de retour pour comparer instantanément le bénéfice net 2027 après commissions, retours et change.",
     arenaPresetApparel: "Mode ($42)",
@@ -948,9 +1284,9 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
     heroFreeBold: "Gratuit & 100% local dans le navigateur.",
     heroFreeSub: "Sans compte · Barèmes US & UK 2027.",
     heroJoinBtn: "Essayer le Studio",
-    heroUsedAcross: "15 marketplaces US ($) et UK (£) couvertes",
+    heroUsedAcross: "26 marketplaces et passerelles US ($) & UK (£)",
 
-    showcaseTabArena: "Arène 15 Plateformes",
+    showcaseTabArena: "Arène 26 Canaux",
     showcaseTabAi: "Copilote IA",
     showcaseTabAudit: "Audit CSV",
     showcaseTabStress: "Retours & Devises",
@@ -999,5 +1335,72 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslationDict> = {
 
     snapTitle1: "Scénarios vendeurs réels,",
     snapTitle2Muted: "testés sur chaque tranche de prix.",
+
+    groupAll: "26 Canaux",
+    groupPinned: "Mes Favoris",
+    groupFlagship: "E-Commerce Majeur (7)",
+    groupResale: "Seconde Main & Niche (9)",
+    groupUk: "Marché UK £ (6)",
+    groupPayments: "Paiements & Créateurs (4)",
+
+    wsDefaultsBtn: "Ma Boutique",
+    wsVaultBtn: "Carnet SKU",
+    wsPulseBtn: "Veille 2027 · Suggérer un Canal",
+
+    defaultsTitle: "Mes Paramètres Boutique",
+    defaultsSub: "100% enregistré localement dans votre navigateur — fixez vos plateformes favorites, coûts d'emballage et marge cible.",
+    defaultsShopName: "Nom de l'Espace",
+    defaultsShopPlaceholder: "ex. Mon Atelier Pricing",
+    defaultsPinnedLabel: "Plateformes Épinglées",
+    defaultsPackCost: "Coût Emballage ($)",
+    defaultsShipCost: "Frais d'Envoi ($)",
+    defaultsReturnPct: "Taux de Retour (%)",
+    defaultsMarginFloor: "Marge Nette Minimale (%)",
+    defaultsFxUsd: "Taux USD → CNY (¥)",
+    defaultsFxGbp: "Taux GBP → CNY (¥)",
+    defaultsAutoApply: "Pré-remplir automatiquement mes coûts dans les calculateurs",
+    defaultsSaveBtn: "Enregistrer Mes Paramètres",
+    defaultsSavedToast: "Enregistré en local !",
+
+    vaultTitle: "Mon Carnet de Rentabilité SKU",
+    vaultSub: "Épinglez vos produits candidats, annotez vos choix et exportez vos calculs localement.",
+    vaultEmpty: "Aucun SKU enregistré. Cliquez sur 'Ajouter au Carnet SKU' dans un calculateur.",
+    vaultSaveSkuBtn: "Ajouter au Carnet SKU",
+    vaultSavedToast: "Ajouté au Carnet !",
+    vaultSkuPlaceholder: "Nom du produit / SKU",
+    vaultStatusReady: "Prêt à lancer",
+    vaultStatusOpt: "À négocier",
+    vaultStatusPass: "Trop faible",
+    vaultExportCsv: "Exporter CSV",
+    vaultCopyBackup: "Copier Sauvegarde",
+    vaultImportBackup: "Importer",
+    vaultOpenCalc: "Ouvrir",
+
+    calcApplyDefaults: "Appliquer Mes Paramètres",
+    calcDefaultsActive: "Paramètres Actifs",
+    calcPinPlatform: "Épingler",
+    calcPinned: "Épinglé",
+    calcFloorAbove: "au-dessus de votre seuil",
+    calcFloorBelow: "sous votre seuil minimal",
+    convToggleBtn: "Convertisseur ¥ RMB / cm·g → in·lb & Palier FBA",
+    convRmbLabel: "Prix Usine (¥ RMB)",
+    convApplyCost: "Remplir Coût",
+    convDimLabel: "Colis L × l × H (cm)",
+    convWeightG: "Poids (g)",
+    convMatchedTier: "Palier FBA 2027 :",
+    convApplyTier: "Appliquer Palier",
+
+    wishTitle: "Veille Tarifaire 2027 & Boîte à Idées",
+    wishSub: "Les 26 calculateurs sont vérifiés pour janvier 2027. Votez pour la prochaine plateforme à ajouter.",
+    wishPulseNote: "Dernière mise à jour : 15 janv. 2027 Amazon FBA, Walmart WFS, GOAT, Stripe & PayPal.",
+    wishVoteLabel: "Votez pour la prochaine plateforme :",
+    wishCustomPlaceholder: "Suggérez une marketplace ou signalez un changement de tarif...",
+    wishSubmitBtn: "Copier & Envoyer",
+    wishCopiedToast: "Copié !",
+
+    vaultCountLabel: "SKUs",
+    vaultAvgMarginLabel: "Marge Moy.",
+    vaultFilterAll: "Tous",
+    wsLocalFooter: "Espace 100% Local dans le Navigateur",
   },
 };

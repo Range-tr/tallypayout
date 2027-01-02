@@ -47,6 +47,17 @@ export interface PlatformAddons {
   stockxInboundShipping?: boolean; // $5.00 standard US seller shipping (default true)
   // Vinted (UK)
   vintedPromoSpend?: number; // optional Bump / Spotlight (£)
+  // Walmart WFS (US)
+  walmartWfsFee?: number; // $0 Seller-Fulfilled or $3.45 / $4.95 / $5.45 WFS
+  // Amazon UK FBA (£)
+  amazonUkFbaFee?: number; // £0 FBM or £2.48 / £3.05 / £3.85 UK FBA
+  // GOAT cash-out withdrawal toggle (2.9% default true)
+  goatCashout?: boolean;
+  // PayPal & Stripe cross-border / FX toggles
+  paypalInternational?: boolean; // +1.5%
+  paypalFxConversion?: boolean; // +3.0%
+  stripeInternational?: boolean; // +1.5%
+  stripeCurrencyConversion?: boolean; // +1.0%
 }
 
 export interface CalculatorInput {
@@ -602,6 +613,285 @@ export function calculateFees(
             label: "Optional Bump / Spotlight",
             amount: promo,
             detail: `£${promo.toFixed(2)} optional listing visibility boost`,
+          });
+        }
+        break;
+      }
+
+      case "walmart": {
+        const rate = getCategoryRate("walmart", rawInput.categoryId);
+        const effectiveRate =
+          rawInput.categoryId === "apparel-low" && orderSubtotal > 15
+            ? 15
+            : rate;
+        const referralFee = orderSubtotal * (effectiveRate / 100);
+        feeItems.push({
+          label: "Walmart Referral Fee",
+          amount: referralFee,
+          detail: `${effectiveRate}% of $${orderSubtotal.toFixed(2)} (excl. sales tax; $0/mo account fee)`,
+        });
+
+        const wfs = clampNonNegative(addons.walmartWfsFee ?? 0);
+        if (wfs > 0) {
+          feeItems.push({
+            label: "Walmart WFS Fulfillment",
+            amount: wfs,
+            detail: `$${wfs.toFixed(2)} WFS standard pick, pack & ship`,
+          });
+        }
+        break;
+      }
+
+      case "temu-us": {
+        const rate = getCategoryRate("temu-us", rawInput.categoryId);
+        const serviceFee = salePrice * (rate / 100);
+        feeItems.push({
+          label: "Temu Local Service Fee",
+          amount: serviceFee,
+          detail: `${rate}% of $${salePrice.toFixed(2)} item price`,
+        });
+
+        if (rate > 0) {
+          feeItems.push({
+            label: "Settlement Processing",
+            amount: 0.3,
+            detail: "$0.30 per-order settlement fixed fee",
+          });
+        }
+        break;
+      }
+
+      case "amazon-uk": {
+        const rate = getCategoryRate("amazon-uk", rawInput.categoryId);
+        const rawRef = orderSubtotal * (rate / 100);
+        const referralFee = Math.max(0.25, rawRef);
+        feeItems.push({
+          label: "Amazon UK Referral (incl. 2% DST)",
+          amount: referralFee,
+          detail:
+            rawRef < 0.25
+              ? "£0.25 UK minimum referral fee"
+              : `${rate}% of £${orderSubtotal.toFixed(2)} (includes 2% UK Digital Services Tax)`,
+        });
+
+        const ukFba = clampNonNegative(addons.amazonUkFbaFee ?? 3.05);
+        if (ukFba > 0) {
+          feeItems.push({
+            label: "UK FBA Fulfilment Fee",
+            amount: ukFba,
+            detail: `£${ukFba.toFixed(2)} 2027 Amazon UK FBA parcel tier`,
+          });
+        }
+        break;
+      }
+
+      case "goat": {
+        const rate = getCategoryRate("goat", rawInput.categoryId);
+        const commission = salePrice * (rate / 100);
+        feeItems.push({
+          label: "GOAT Seller Commission",
+          amount: commission,
+          detail: `${rate}% of $${salePrice.toFixed(2)}`,
+        });
+
+        const flatSellerFee = 5.0;
+        feeItems.push({
+          label: "US Flat Seller & Label Fee",
+          amount: flatSellerFee,
+          detail: "$5.00 standard US authentication inbound fee",
+        });
+
+        const includeCashout = addons.goatCashout ?? true;
+        if (includeCashout) {
+          const earningsBalance = Math.max(0, salePrice - commission - flatSellerFee);
+          const cashoutFee = earningsBalance * 0.029;
+          feeItems.push({
+            label: "Cash-Out Withdrawal Fee (2.9%)",
+            amount: cashoutFee,
+            detail: `2.9% of $${earningsBalance.toFixed(2)} net GOAT earnings balance`,
+          });
+        }
+        break;
+      }
+
+      case "grailed": {
+        const commission = orderSubtotal * 0.09;
+        feeItems.push({
+          label: "Grailed Commission",
+          amount: commission,
+          detail: `9.0% of $${orderSubtotal.toFixed(2)} (item + shipping)`,
+        });
+
+        const procRate = getCategoryRate("grailed", rawInput.categoryId);
+        const procFee = grossOrderWithTax * (procRate / 100) + 0.49;
+        feeItems.push({
+          label: "Grailed Payments Processing",
+          amount: procFee,
+          detail: `${procRate}% of $${grossOrderWithTax.toFixed(2)} (incl. tax) + $0.49`,
+        });
+        break;
+      }
+
+      case "reverb": {
+        const rawSell = orderSubtotal * 0.05;
+        const sellFee = Math.min(500, Math.max(0.5, rawSell));
+        feeItems.push({
+          label: "Reverb Selling Fee (5%)",
+          amount: sellFee,
+          detail:
+            rawSell > 500
+              ? "5.0% capped at $500.00 maximum fee"
+              : rawSell < 0.5
+              ? "$0.50 minimum selling fee"
+              : `5.0% of $${orderSubtotal.toFixed(2)}`,
+        });
+
+        const procRate = getCategoryRate("reverb", rawInput.categoryId);
+        const procFee = grossOrderWithTax * (procRate / 100) + 0.49;
+        feeItems.push({
+          label: "Reverb Payments Processing",
+          amount: procFee,
+          detail: `${procRate}% of $${grossOrderWithTax.toFixed(2)} (incl. tax) + $0.49`,
+        });
+        break;
+      }
+
+      case "tcgplayer": {
+        const rate = getCategoryRate("tcgplayer", rawInput.categoryId);
+        const rawComm = orderSubtotal * (rate / 100);
+        const commFee = Math.min(50, rawComm);
+        feeItems.push({
+          label: "TCGplayer Commission",
+          amount: commFee,
+          detail:
+            rawComm > 50
+              ? `${rate}% capped at $50.00 single-item maximum`
+              : `${rate}% of $${orderSubtotal.toFixed(2)}`,
+        });
+
+        const procFee = orderSubtotal * 0.025 + 0.3;
+        feeItems.push({
+          label: "Transaction Processing Fee",
+          amount: procFee,
+          detail: `2.5% of $${orderSubtotal.toFixed(2)} + $0.30`,
+        });
+        break;
+      }
+
+      case "faire": {
+        const catId = rawInput.categoryId ?? "opening-order";
+        const rate = getCategoryRate("faire", catId);
+        const commFee = salePrice * (rate / 100);
+        feeItems.push({
+          label: "Faire Wholesale Commission",
+          amount: commFee,
+          detail:
+            rate === 0
+              ? "0% commission via Faire Direct link"
+              : `${rate}% of $${salePrice.toFixed(2)} wholesale product subtotal`,
+        });
+
+        if (catId === "opening-order") {
+          feeItems.push({
+            label: "New Customer Opening Fee",
+            amount: 10.0,
+            detail: "$10.00 flat fee on first marketplace-matched order",
+          });
+        }
+        break;
+      }
+
+      case "paypal": {
+        const catId = rawInput.categoryId ?? "paypal-checkout";
+        const baseRate = getCategoryRate("paypal", catId);
+        const fixedFee = catId === "qr-inperson" ? 0.09 : 0.49;
+        const intlRate = addons.paypalInternational ? 1.5 : 0;
+        const fxRate = addons.paypalFxConversion ? 3.0 : 0;
+
+        const baseFee = grossOrderWithTax * (baseRate / 100) + fixedFee;
+        feeItems.push({
+          label: "PayPal Commercial Fee",
+          amount: baseFee,
+          detail: `${baseRate}% of $${grossOrderWithTax.toFixed(2)} + $${fixedFee.toFixed(2)}`,
+        });
+
+        if (intlRate > 0) {
+          feeItems.push({
+            label: "Cross-Border Surcharge (1.5%)",
+            amount: grossOrderWithTax * 0.015,
+            detail: "+1.5% international buyer payment surcharge",
+          });
+        }
+        if (fxRate > 0) {
+          feeItems.push({
+            label: "PayPal Currency Conversion (~3%)",
+            amount: grossOrderWithTax * 0.03,
+            detail: "~3.0% currency conversion spread above base exchange rate",
+          });
+        }
+        break;
+      }
+
+      case "stripe": {
+        const catId = rawInput.categoryId ?? "online-card";
+        if (catId === "ach-direct") {
+          const achFee = Math.min(5.0, grossOrderWithTax * 0.008);
+          feeItems.push({
+            label: "Stripe ACH Direct Debit (0.8%)",
+            amount: achFee,
+            detail:
+              grossOrderWithTax * 0.008 > 5.0
+                ? "0.8% capped at $5.00 maximum fee"
+                : `0.8% of $${grossOrderWithTax.toFixed(2)}`,
+          });
+        } else {
+          const baseRate = getCategoryRate("stripe", catId);
+          const baseFee = grossOrderWithTax * (baseRate / 100) + 0.3;
+          feeItems.push({
+            label: "Stripe Card Processing",
+            amount: baseFee,
+            detail: `${baseRate}% of $${grossOrderWithTax.toFixed(2)} + $0.30`,
+          });
+
+          if (addons.stripeInternational) {
+            feeItems.push({
+              label: "International Card Surcharge (+1.5%)",
+              amount: grossOrderWithTax * 0.015,
+              detail: "+1.5% non-US issued card fee",
+            });
+          }
+          if (addons.stripeCurrencyConversion) {
+            feeItems.push({
+              label: "Currency Conversion (+1.0%)",
+              amount: grossOrderWithTax * 0.01,
+              detail: "+1.0% settlement currency conversion fee",
+            });
+          }
+        }
+        break;
+      }
+
+      case "gumroad": {
+        const catId = rawInput.categoryId ?? "direct-link";
+        if (catId === "discover-30") {
+          const discFee = orderSubtotal * 0.3;
+          feeItems.push({
+            label: "Gumroad Discover Fee (30%)",
+            amount: discFee,
+            detail: `30.0% all-in Discover marketplace fee on $${orderSubtotal.toFixed(2)}`,
+          });
+        } else {
+          const gumFee = orderSubtotal * 0.1 + 0.5;
+          feeItems.push({
+            label: "Gumroad Platform Fee",
+            amount: gumFee,
+            detail: `10.0% of $${orderSubtotal.toFixed(2)} + $0.50`,
+          });
+          const cardFee = orderSubtotal * 0.029 + 0.3;
+          feeItems.push({
+            label: "Card / PayPal Processing",
+            amount: cardFee,
+            detail: `2.9% of $${orderSubtotal.toFixed(2)} + $0.30`,
           });
         }
         break;

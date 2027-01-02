@@ -476,6 +476,58 @@ export const FEE_HISTORY_EVENTS: FeeHistoryEvent[] = [
     summary:
       "Vinted UK maintained 0% seller commissions (funding platform operations via buyer-paid Buyer Protection fees) while scaling dynamic Item Bumps and Wardrobe Spotlights.",
   },
+  // Gumroad
+  {
+    id: "gumroad-2025-01",
+    platformId: "gumroad",
+    date: "2025-01-17",
+    displayDate: "Jan 2025 – 2027",
+    changeType: "increase",
+    previousRate: "10% flat (processing bundled)",
+    newRate: "10% + $0.50 + 2.9% + $0.30 processing (30% Discover)",
+    headline: "Gumroad Unbundled Card Processing & Added $0.50 Per-Sale Fee",
+    summary:
+      "Gumroad shifted to 10% + $0.50 on direct links with Stripe/PayPal fees (2.9% + $0.30) deducted separately, and set Gumroad Discover marketplace referrals at 30% all-in.",
+  },
+  // PayPal
+  {
+    id: "paypal-2021-08",
+    platformId: "paypal",
+    date: "2021-08-02",
+    displayDate: "Aug 2021 – 2027",
+    changeType: "increase",
+    previousRate: "2.9% + $0.30",
+    newRate: "3.49% + $0.49 Checkout (2.99% + $0.49 G&S)",
+    headline: "PayPal US Commercial Checkout Raised to 3.49% + $0.49",
+    summary:
+      "PayPal split commercial US pricing into 3.49% + $0.49 for PayPal Checkout/Invoicing and 2.99% + $0.49 for standard card/G&S transactions, plus +1.5% cross-border surcharge.",
+  },
+  // Faire
+  {
+    id: "faire-2023-05",
+    platformId: "faire",
+    date: "2023-05-01",
+    displayDate: "May 2023 – 2027",
+    changeType: "decrease",
+    previousRate: "25% opening order / 15% reorder",
+    newRate: "15% + $10 opening order / 15% reorder / 0% Direct",
+    headline: "Faire Replaced 25% Opening Commission with 15% + $10 Flat",
+    summary:
+      "Faire lowered opening wholesale marketplace orders from 25% down to 15% plus a one-time $10 new-customer fee, saving brands 5%–8% on $200+ opening cases.",
+  },
+  // Walmart
+  {
+    id: "walmart-2024-05",
+    platformId: "walmart",
+    date: "2024-05-01",
+    displayDate: "2024 – 2027",
+    changeType: "decrease",
+    previousRate: "15% flat apparel referral",
+    newRate: "5% apparel ≤$15 · $0/mo + WFS $3.45 base",
+    headline: "Walmart Expanded 5% Low-Price Apparel Tier & WFS Incentives",
+    summary:
+      "Walmart Marketplace retained $0 monthly account fees while offering a 5% referral tier on apparel ≤$15 and competitive $3.45 1-lb WFS fulfillment.",
+  },
 ];
 
 export function getFeeHistoryByPlatform(

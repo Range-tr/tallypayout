@@ -452,7 +452,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     cancelLabel: "Cancel",
 
     heroBadge:
-      "2027 SELLER PROFIT STUDIO • 15 US & UK PLATFORMS • BROWSER-LOCAL",
+      "2027 SELLER PROFIT STUDIO • 26 US & UK CHANNELS • BROWSER-LOCAL",
     heroTitleStart: "Every marketplace fee,",
     heroTitleHighlight: "decoded to the cent.",
     heroSubtitle:
@@ -472,12 +472,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pillar3Title: "Private & Instant",
     pillar3Desc:
       "Every calculation runs 100% locally inside your browser. Zero accounts, zero paywalls, and no cost data sent to any server.",
-    usSectionTitle: "US Marketplace Fee Calculators ($)",
+    usSectionTitle: "US Marketplace & Payment Calculators ($)",
     usSectionDesc:
-      "10 major US platforms (incl. Amazon FBA & StockX) with granular ad toggles, live Money Flow Sankey, reverse pricing, and 2027 rate tables.",
+      "20 US marketplaces, resale niches, and payment gateways (incl. Amazon FBA, Walmart WFS, GOAT, Stripe & PayPal) with live Sankey & 2027 rate tables.",
     ukSectionTitle: "UK Marketplace Fee Calculators (£)",
     ukSectionDesc:
-      "5 dedicated UK schedules including TikTok Shop UK 9%, Etsy UK 0.48% Regulatory Fee, Vinted UK £0, Depop UK, and eBay UK 0% Private Seller.",
+      "6 dedicated UK schedules including Amazon UK FBA (2% DST), TikTok Shop UK 9%, Etsy UK 0.48% Reg Fee, Vinted UK £0, Depop UK, and eBay UK.",
     openCalculator: "Open Calculator",
     openUkCalculator: "Open UK Calculator",
     compareHomeTitle: "Where Does Your Product Earn the Most?",
@@ -894,11 +894,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     noLabel: "不计入",
     cancelLabel: "取消",
 
-    heroBadge: "2027 跨境利润与费率工作台 • 15 大美英平台 • 纯本地免费运行",
-    heroTitleStart: "15 大美英电商费率，",
+    heroBadge: "2027 跨境利润与费率工作台 • 26 大美英渠道 • 纯本地免费运行",
+    heroTitleStart: "26 大美英电商与收款费率，",
     heroTitleHighlight: "精确到每一分净利。",
     heroSubtitle:
-      "一站式模拟 2027 美区（$）与英区（£）抽佣、现金流桑基图、500 SKU 批量 CSV 选品、大促折扣沙盘与 8 年历史费率曲线，免登录零上传。",
+      "一站式模拟 2027 美区（$）与英区（£）26 大平台与收款抽佣、退货损耗、500 SKU 批量选品、CSV 账单查亏与 2018–2027 费率曲线，免登录零上传。",
     heroBtnPrimary: "选择平台计算器",
     heroBtnSecondary: "对比全部平台利润",
     heroIndexTitle: "2027 平台费率指数（美区）",
@@ -914,12 +914,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     pillar3Title: "100% 浏览器本地隐私",
     pillar3Desc:
       "所有计算完全在您的浏览器本地执行，无需注册登录，绝不收集或上传您的进货成本与定价数据。",
-    usSectionTitle: "美国站平台费率计算器（USD $）",
+    usSectionTitle: "美国站平台与收款费率计算器（USD $）",
     usSectionDesc:
-      "覆盖 10 大美国热门平台（含 Amazon FBA 与 StockX），支持资金流向桑基图、利润体检分、广告开关与 2027 最新费率表。",
+      "覆盖 20 大美国主流平台、潮牌二手与收款通道（含 Amazon FBA、Walmart WFS、Temu、GOAT、Stripe 与 PayPal），支持店铺底牌与选品本收藏。",
     ukSectionTitle: "英国站平台费率计算器（GBP £）",
     ukSectionDesc:
-      "覆盖 5 大英国平台：含 Vinted UK £0 佣金、TikTok Shop 英区 9%、Etsy 英区 0.48% 监管费、Depop 英区与 eBay 英区个人 0%。",
+      "覆盖 6 大英国平台：含 Amazon UK（2% 数字服务税）、Vinted UK £0 佣金、TikTok 英区 9%、Etsy 英区 0.48% 监管费、Depop 与 eBay 英区。",
     openCalculator: "打开计算器",
     openUkCalculator: "打开英国站计算器",
     compareHomeTitle: "同一件货，挂哪个平台最赚钱？",
@@ -1246,7 +1246,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "美区 ($) 与英区 (£) 计算器",
     footerFeeCalcSuffix: "费率计算器",
     footerColCompareHistory: "跨平台对比与历史费率",
-    footerLinkMatrix: "15 平台净利润对比矩阵",
+    footerLinkMatrix: "26 渠道净利润对比矩阵",
     footerLinkBulk: "批量 SKU 选品工作台 (CSV)",
     footerLinkProfitLab: "折扣与套装利润沙盘",
     footerLinkHistory: "2022–2027 历史费率追踪",
@@ -1689,7 +1689,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "Calculadoras US ($) y UK (£)",
     footerFeeCalcSuffix: "Calculadora",
     footerColCompareHistory: "Comparar e Historial",
-    footerLinkMatrix: "Matriz de 15 Plataformas",
+    footerLinkMatrix: "Matriz de 26 Canales",
     footerLinkBulk: "Calculadora CSV por Lotes",
     footerLinkProfitLab: "Lab de Ofertas y Packs",
     footerLinkHistory: "Historial de Tarifas 2022–2027",
@@ -2579,7 +2579,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     footerColCalculators: "Calculateurs US ($) & UK (£)",
     footerFeeCalcSuffix: "Calculateur",
     footerColCompareHistory: "Comparateur & Historique",
-    footerLinkMatrix: "Matrice 15 Plateformes",
+    footerLinkMatrix: "Matrice 26 Canaux",
     footerLinkBulk: "Calculateur CSV en Lot",
     footerLinkProfitLab: "Labo Promos & Lots",
     footerLinkHistory: "Suivi des Frais 2022–2027",

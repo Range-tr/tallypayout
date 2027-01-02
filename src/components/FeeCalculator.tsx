@@ -27,6 +27,11 @@ import { evaluateProfitHealth } from "@/lib/profit-intelligence";
 import { MoneyFlowSankey } from "@/components/MoneyFlowSankey";
 import { ProfitHealthDoctor } from "@/components/ProfitHealthDoctor";
 import { RealWorldStressPanel } from "@/components/RealWorldStressPanel";
+import {
+  CalculatorPersonalBar,
+  InlineUnitAndCurrencyConverter,
+} from "@/components/InlineSellerTools";
+import { useSellerWorkspace } from "@/components/SellerWorkspaceProvider";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/components/LanguageProvider";
 
@@ -104,9 +109,11 @@ export function FeeCalculator({
   embedded?: boolean;
 }) {
   const { t } = useI18n();
+  const { defaults } = useSellerWorkspace();
   const sym = platform.currencySymbol;
   const isUk = platform.country === "UK";
   const presetStorageKey = `tallypayout_presets_${platform.id}`;
+  const [defaultsApplied, setDefaultsApplied] = useState(false);
 
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [reverseType, setReverseType] = useState<"profit" | "margin">("profit");
@@ -191,6 +198,41 @@ export function FeeCalculator({
   const [vintedPromoStr, setVintedPromoStr] = useState<string>(
     String(initialValues?.addons?.vintedPromoSpend ?? 0)
   );
+  const [walmartWfsFee, setWalmartWfsFee] = useState<number>(
+    initialValues?.addons?.walmartWfsFee ?? 0
+  );
+  const [amazonUkFbaFee, setAmazonUkFbaFee] = useState<number>(
+    initialValues?.addons?.amazonUkFbaFee ?? 3.05
+  );
+  const [goatCashout, setGoatCashout] = useState<boolean>(
+    initialValues?.addons?.goatCashout ?? true
+  );
+  const [paypalIntl, setPaypalIntl] = useState<boolean>(
+    initialValues?.addons?.paypalInternational ?? false
+  );
+  const [paypalFx, setPaypalFx] = useState<boolean>(
+    initialValues?.addons?.paypalFxConversion ?? false
+  );
+  const [stripeIntl, setStripeIntl] = useState<boolean>(
+    initialValues?.addons?.stripeInternational ?? false
+  );
+  const [stripeFx, setStripeFx] = useState<boolean>(
+    initialValues?.addons?.stripeCurrencyConversion ?? false
+  );
+
+  const applyMyStoreDefaults = () => {
+    const shipInMarket = isUk
+      ? (defaults.defaultShipUsd * 0.78).toFixed(2)
+      : defaults.defaultShipUsd.toFixed(2);
+    const packAddon = isUk
+      ? defaults.packagingCostUsd * 0.78
+      : defaults.packagingCostUsd;
+    setSellerShippingStr(shipInMarket);
+    setItemCostStr((prev) =>
+      (Math.max(0, parseFloat(prev) || defaultCost) + packAddon).toFixed(2)
+    );
+    setDefaultsApplied(true);
+  };
 
   // Hydrate shared URL query parameters & local saved presets on mount
   useEffect(() => {
@@ -219,6 +261,14 @@ export function FeeCalculator({
     }
 
     if (!embedded) {
+      const sp = new URLSearchParams(window.location.search);
+      if (!sp.has("ss") && defaults.autoApplyDefaults && defaults.customized) {
+        const shipInMarket = isUk
+          ? (defaults.defaultShipUsd * 0.78).toFixed(2)
+          : defaults.defaultShipUsd.toFixed(2);
+        setSellerShippingStr(shipInMarket);
+        setDefaultsApplied(true);
+      }
       try {
         const raw = window.localStorage.getItem(presetStorageKey);
         if (raw) {
@@ -250,6 +300,13 @@ export function FeeCalculator({
       amazonPpcRate: parseNum(amazonPpcStr),
       stockxInboundShipping: stockxShip,
       vintedPromoSpend: parseNum(vintedPromoStr),
+      walmartWfsFee,
+      amazonUkFbaFee,
+      goatCashout,
+      paypalInternational: paypalIntl,
+      paypalFxConversion: paypalFx,
+      stripeInternational: stripeIntl,
+      stripeCurrencyConversion: stripeFx,
     }),
     [
       tiktokAffiliateStr,
@@ -268,6 +325,13 @@ export function FeeCalculator({
       amazonPpcStr,
       stockxShip,
       vintedPromoStr,
+      walmartWfsFee,
+      amazonUkFbaFee,
+      goatCashout,
+      paypalIntl,
+      paypalFx,
+      stripeIntl,
+      stripeFx,
     ]
   );
 
@@ -494,6 +558,18 @@ export function FeeCalculator({
   return (
     <div className="space-y-6">
     <div className="apple-card overflow-hidden">
+      {!embedded && (
+        <CalculatorPersonalBar
+          platform={platform}
+          activeResult={activeResult}
+          itemCost={parseNum(itemCostStr)}
+          sellerShipping={parseNum(sellerShippingStr)}
+          buyerShipping={parseNum(buyerShippingStr)}
+          shippingMode={shippingMode}
+          onApplyStoreDefaults={applyMyStoreDefaults}
+          defaultsApplied={defaultsApplied}
+        />
+      )}
       {/* Clean Mode Toolbar */}
       <div
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4"
@@ -810,6 +886,15 @@ export function FeeCalculator({
             </div>
           </div>
 
+          {!embedded && (
+            <InlineUnitAndCurrencyConverter
+              platform={platform}
+              onFillCost={(c) => setItemCostStr(c)}
+              onSelectFbaTier={(tier) => setAmazonFbaTier(tier)}
+              onFillUkFbaFee={(fee) => setAmazonUkFbaFee(fee)}
+            />
+          )}
+
           {/* Category / Tier Picker */}
           {platform.categories.length > 1 && (
             <div>
@@ -843,7 +928,15 @@ export function FeeCalculator({
           )}
 
           {/* Platform-Specific Optional Setting */}
-          {platform.id !== "whatnot" && (
+          {![
+            "whatnot",
+            "temu-us",
+            "grailed",
+            "reverb",
+            "tcgplayer",
+            "faire",
+            "gumroad",
+          ].includes(platform.id) && (
             <div
               className="rounded-[14px] p-4 space-y-3"
               style={{
@@ -1135,6 +1228,100 @@ export function FeeCalculator({
                       </button>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {platform.id === "walmart" && (
+                <div className="space-y-2">
+                  <span
+                    className="block text-[0.875rem] font-medium"
+                    style={{ color: "var(--label-2)" }}
+                  >
+                    Walmart Fulfillment Services (WFS · 2027)
+                  </span>
+                  <div className="apple-segmented flex-wrap">
+                    {[
+                      { val: 0, label: "Seller-Fulfilled ($0)" },
+                      { val: 3.45, label: "WFS ≤1 lb ($3.45)" },
+                      { val: 4.95, label: "WFS ≤2 lb ($4.95)" },
+                      { val: 5.45, label: "WFS ≤3 lb ($5.45)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        aria-pressed={walmartWfsFee === opt.val}
+                        onClick={() => setWalmartWfsFee(opt.val)}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {platform.id === "amazon-uk" && (
+                <div className="space-y-2">
+                  <span
+                    className="block text-[0.875rem] font-medium"
+                    style={{ color: "var(--label-2)" }}
+                  >
+                    Amazon UK FBA Parcel Tier (2027)
+                  </span>
+                  <div className="apple-segmented flex-wrap">
+                    {[
+                      { val: 2.48, label: "Small (£2.48)" },
+                      { val: 3.05, label: "Std ≤1kg (£3.05)" },
+                      { val: 3.85, label: "Std ≤2kg (£3.85)" },
+                      { val: 0, label: "FBM (£0)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        aria-pressed={amazonUkFbaFee === opt.val}
+                        onClick={() => setAmazonUkFbaFee(opt.val)}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {platform.id === "goat" && (
+                <AppleSwitchRow
+                  label="Include 2.9% Cash-Out Bank Withdrawal Fee"
+                  checked={goatCashout}
+                  onChange={setGoatCashout}
+                />
+              )}
+
+              {platform.id === "paypal" && (
+                <div className="space-y-2">
+                  <AppleSwitchRow
+                    label="International Cross-Border Buyer (+1.5%)"
+                    checked={paypalIntl}
+                    onChange={setPaypalIntl}
+                  />
+                  <AppleSwitchRow
+                    label="PayPal Currency Conversion Spread (+3.0%)"
+                    checked={paypalFx}
+                    onChange={setPaypalFx}
+                  />
+                </div>
+              )}
+
+              {platform.id === "stripe" && (
+                <div className="space-y-2">
+                  <AppleSwitchRow
+                    label="International Non-US Card (+1.5%)"
+                    checked={stripeIntl}
+                    onChange={setStripeIntl}
+                  />
+                  <AppleSwitchRow
+                    label="Settlement Currency Conversion (+1.0%)"
+                    checked={stripeFx}
+                    onChange={setStripeFx}
+                  />
                 </div>
               )}
             </div>

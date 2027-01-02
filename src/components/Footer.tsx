@@ -1,16 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Sparkles } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { SITE_CONFIG } from "@/config/site";
 import { UK_PLATFORMS, US_PLATFORMS } from "@/data/platforms";
 import { COMPARISON_PAIRS } from "@/data/comparisons";
 import { LOCALES } from "@/i18n/translations";
 import { useI18n } from "@/components/LanguageProvider";
+import { useSellerWorkspace } from "@/components/SellerWorkspaceProvider";
+import { STUDIO_TRANSLATIONS } from "@/i18n/studio-translations";
 
 export function Footer() {
   const { locale, t } = useI18n();
+  const st = STUDIO_TRANSLATIONS[locale];
+  const { setActiveDrawer } = useSellerWorkspace();
   const homeHref = locale === "en" ? "/" : `/${locale}/`;
 
   return (
@@ -52,6 +56,21 @@ export function Footer() {
               {t.footerLocalBadge}
             </div>
 
+            <div>
+              <button
+                type="button"
+                onClick={() => setActiveDrawer("wish")}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.75rem] font-semibold transition-colors hover:opacity-90 cursor-pointer"
+                style={{
+                  background: "var(--mint-badge-bg)",
+                  color: "var(--mint-badge-fg)",
+                }}
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {st.wsPulseBtn}
+              </button>
+            </div>
+
             <div className="flex flex-wrap gap-1.5 pt-1">
               {LOCALES.map((loc) => (
                 <Link
@@ -77,8 +96,8 @@ export function Footer() {
             >
               {t.footerColCalculators}
             </h3>
-            <ul className="mt-3 space-y-2 text-[0.875rem]">
-              {US_PLATFORMS.map((p) => (
+            <ul className="mt-3 space-y-1.5 text-[0.84375rem]">
+              {US_PLATFORMS.slice(0, 10).map((p) => (
                 <li key={p.id}>
                   <Link
                     href={`/calculators/${p.slug}/`}

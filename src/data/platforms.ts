@@ -2,18 +2,31 @@ export type PlatformId =
   | "tiktok-shop"
   | "etsy"
   | "amazon-fba"
+  | "walmart"
+  | "temu-us"
   | "whatnot"
   | "depop"
   | "ebay"
   | "poshmark"
   | "mercari"
   | "stockx"
+  | "goat"
+  | "grailed"
+  | "reverb"
+  | "tcgplayer"
+  | "faire"
   | "shopify"
+  | "paypal"
+  | "stripe"
+  | "gumroad"
   | "tiktok-shop-uk"
   | "etsy-uk"
+  | "amazon-uk"
   | "depop-uk"
   | "ebay-uk"
   | "vinted-uk";
+
+export type PlatformGroup = "flagship" | "resale" | "uk" | "payments";
 
 export type MarketRegion = "US" | "UK";
 
@@ -1768,6 +1781,1001 @@ export const PLATFORMS: Record<PlatformId, PlatformConfig> = {
       "Track your HMRC UK trading allowance: Vinted reports UK accounts crossing 30 sales or £2,000 in a calendar year.",
     ],
   },
+
+  walmart: {
+    id: "walmart",
+    slug: "walmart-marketplace-fee-calculator",
+    name: "Walmart Marketplace (US)",
+    shortName: "Walmart",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "WM",
+    accentBg: "bg-sky-600",
+    accentText: "text-white",
+    accentBorder: "border-sky-600",
+    shortRateSummary: "6%–15% referral · $0/mo + WFS",
+    tagline:
+      "Calculate 2027 Walmart Marketplace US category referral fees (6%–15%), optional Walmart Fulfillment Services (WFS), and true net margin.",
+    seoTitle: "Walmart Marketplace Fee & WFS Profit Calculator (2027 US Rates)",
+    seoDescription:
+      "Free 2027 Walmart Marketplace US seller fee calculator. Estimate 6%–15% category referral fees, WFS fulfillment tiers, net profit, and reverse pricing with $0 monthly account fees.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Walmart Marketplace US Referral & WFS Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "general-15",
+    categories: [
+      {
+        id: "general-15",
+        label: "Home, Beauty, Toys & General (15%)",
+        rate: 15,
+        note: "Standard 15% referral across most Walmart US categories",
+      },
+      {
+        id: "apparel-low",
+        label: "Apparel & Accessories ≤$15 (5%)",
+        rate: 5,
+        note: "Reduced 5% tier for low-price apparel items ≤$15",
+      },
+      {
+        id: "consumer-electronics",
+        label: "Consumer Electronics & Cameras (8%)",
+        rate: 8,
+        note: "8% referral on consumer electronics, PC accessories & cameras",
+      },
+      {
+        id: "computers-6",
+        label: "Personal Computers & Video Game Consoles (6%)",
+        rate: 6,
+        note: "6% referral on laptops, desktops & consoles",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Monthly Subscription Fee",
+        rateDisplay: "$0.00 / month",
+        appliesTo: "Active Walmart Marketplace seller account",
+        notes: "Unlike Amazon Professional ($39.99/mo), Walmart charges $0 monthly subscription.",
+      },
+      {
+        feeName: "Category Referral Fee",
+        rateDisplay: "6% – 15% (5% apparel ≤$15)",
+        appliesTo: "Item sale price + buyer-paid shipping (excl. sales tax)",
+        notes: "15% for Home/Toys/Apparel >$20, 8% Consumer Electronics, 6% Computers.",
+      },
+      {
+        feeName: "Walmart Fulfillment Services (WFS)",
+        rateDisplay: "$3.45 – $5.75+ (optional)",
+        appliesTo: "Per unit fulfilled via WFS warehouses",
+        notes: "Standard base: $3.45 (≤1 lb), $4.95 (≤2 lb), $5.45 (≤3 lb), or $0 if Seller-Fulfilled.",
+      },
+    ],
+    formulaSteps: [
+      "Order Subtotal = Item Sale Price + Buyer-Paid Shipping (sales tax excluded).",
+      "Walmart Referral Fee = Order Subtotal × Category Referral Rate (6%–15%).",
+      "Optional WFS Fulfillment Fee = Selected WFS weight tier ($3.45 / $4.95 / $5.45, or $0 Seller-Fulfilled).",
+      "Net Profit = Order Subtotal − Total Walmart Fees − COGS − Seller Shipping/Inbound Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "$39.99 Kitchen Organizer via WFS (1 lb Tier)",
+        salePrice: 39.99,
+        buyerShipping: 0,
+        sellerShippingCost: 0.85,
+        itemCost: 11.5,
+        summary:
+          "15% referral ($6.00) + $3.45 WFS 1 lb fulfillment + $0.85 inbound prep → $18.19 net profit (45.5% margin).",
+      },
+      {
+        title: "$129.00 Electronics Accessory (8% Category, Seller-Fulfilled)",
+        salePrice: 129,
+        buyerShipping: 0,
+        sellerShippingCost: 6.8,
+        itemCost: 68,
+        summary:
+          "8% electronics referral ($10.32) + $6.80 label + $68 COGS → $43.88 net profit (34.0% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Walmart Marketplace charge a payment processing fee on top of referral fees?",
+        answer:
+          "No. Walmart's category referral fee (typically 6% to 15%) already covers payment processing — there is no extra 2.9% + $0.30 card fee and $0 monthly subscription.",
+      },
+      {
+        question: "How does Walmart WFS compare to Amazon FBA in 2027?",
+        answer:
+          "For standard 1 lb items, WFS base fulfillment ($3.45) is often $0.25 to $1.30 lower per unit than Amazon's 2027 Standard-Size FBA tiers ($3.70–$4.77), with simpler weight-only pricing.",
+      },
+    ],
+    tips: [
+      "Check Walmart's apparel price cliffs: items priced at $15.00 or under qualify for a 5% referral fee instead of 15%, creating strong margins on multipacks or basics.",
+      "Compare WFS vs. Amazon FBA directly in our Multi-Platform Matrix before allocating warehouse inventory.",
+    ],
+  },
+
+  "temu-us": {
+    id: "temu-us",
+    slug: "temu-seller-fee-calculator",
+    name: "Temu Local Seller (US)",
+    shortName: "Temu US",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "TM",
+    accentBg: "bg-orange-500",
+    accentText: "text-white",
+    accentBorder: "border-orange-500",
+    shortRateSummary: "0%–5% local referral + label",
+    tagline:
+      "Calculate 2027 Temu US Local-to-Local & Semi-Managed seller margins, subsidized referral tiers, and local warehouse fulfillment profit.",
+    seoTitle: "Temu US Local & Semi-Managed Seller Profit Calculator (2027)",
+    seoDescription:
+      "Free 2027 Temu US Local Seller profit calculator. Model Local-to-Local referral fees, small-order shipping charges, ad/promo buffers, and true net payout.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Temu US Local Marketplace Seller Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "local-standard",
+    categories: [
+      {
+        id: "local-standard",
+        label: "US Local Marketplace Standard (2.9%)",
+        rate: 2.9,
+        note: "Standard service/processing baseline on US local-warehouse orders",
+      },
+      {
+        id: "new-onboarding",
+        label: "New Local Seller Promo Window (0%)",
+        rate: 0,
+        note: "0% introductory referral period for eligible new US local stores",
+      },
+      {
+        id: "managed-category",
+        label: "Standard Category Commission Tier (5%)",
+        rate: 5,
+        note: "Post-promo category service rate where applicable",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Marketplace Service / Referral Fee",
+        rateDisplay: "0% promo / 2.9% – 5.0%",
+        appliesTo: "Item sale price (excl. sales tax)",
+        notes: "Temu US Local-to-Local uses low referral rates to attract US-stocked inventory.",
+      },
+      {
+        feeName: "Small-Order Buyer Shipping (<$30)",
+        rateDisplay: "$2.99 buyer fee (or Free ≥$30)",
+        appliesTo: "Self-shipped local orders under $30 threshold",
+        notes: "Sellers manage their own US domestic carrier labels (USPS/UPS/FedEx).",
+      },
+    ],
+    formulaSteps: [
+      "Platform Service Fee = Item Sale Price × Selected Tier Rate (0% / 2.9% / 5.0%) + $0.30 processing settlement where applicable.",
+      "Net Profit = (Item Sale Price + Buyer Shipping) − Platform Fee − COGS − US Local Warehouse Shipping Label.",
+    ],
+    workedExamples: [
+      {
+        title: "$26.99 Home Storage Set from US 3PL Warehouse",
+        salePrice: 26.99,
+        buyerShipping: 2.99,
+        sellerShippingCost: 5.4,
+        itemCost: 9.2,
+        summary:
+          "At 2.9% + $0.30 ($1.08), after $5.40 US label and $9.20 landed COGS, net profit is $14.30 (47.7% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "How does Temu US Local Seller pricing work in 2027?",
+        answer:
+          "Under Temu's Local-to-Local model, sellers ship from US inventory within 1–2 business days, set retail prices competitively, and pay minimal marketplace service fees compared to traditional 15% marketplaces.",
+      },
+    ],
+    tips: [
+      "Always include your head-haul freight, US 3PL pick-and-pack ($1.50–$2.50), and domestic label in COGS/Shipping so aggressive flash-sale pricing never pushes an SKU negative.",
+    ],
+  },
+
+  "amazon-uk": {
+    id: "amazon-uk",
+    slug: "amazon-uk-fba-fee-calculator",
+    name: "Amazon FBA (UK)",
+    shortName: "Amazon UK",
+    country: "UK",
+    region: "United Kingdom",
+    currency: "GBP",
+    currencySymbol: "£",
+    defaultTaxRate: 0,
+    monogram: "AU",
+    accentBg: "bg-amber-600",
+    accentText: "text-white",
+    accentBorder: "border-amber-600",
+    shortRateSummary: "15.3% (incl. DST) + £2.48+ FBA",
+    tagline:
+      "Calculate 2027 Amazon.co.uk referral fees (incl. 2% UK Digital Services Tax), UK FBA fulfilment tiers, 20% UK VAT impact, and net £ payout.",
+    seoTitle: "Amazon UK FBA Fee & Profit Calculator (2027 £ Rates + DST/VAT)",
+    seoDescription:
+      "Free 2027 Amazon UK seller fee calculator. Estimate 8.16%–15.3% referral fees (with 2% UK Digital Services Tax), UK FBA fulfilment tiers (£2.48–£3.85), and 20% UK VAT.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Amazon.co.uk Selling on Amazon & FBA UK Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "uk-standard",
+    categories: [
+      {
+        id: "uk-standard",
+        label: "Home, Beauty, Kitchen & General (15.3% incl. DST)",
+        rate: 15.3,
+        note: "15% base referral + 2% UK Digital Services Tax adjustment (15.3%)",
+      },
+      {
+        id: "uk-low-apparel",
+        label: "Clothing & Accessories ≤£15 (8.16% incl. DST)",
+        rate: 8.16,
+        note: "Reduced 8% referral (+2% DST) on UK apparel items ≤£15",
+      },
+      {
+        id: "uk-electronics",
+        label: "Consumer Electronics (7.14% incl. DST)",
+        rate: 7.14,
+        note: "7% referral (+2% DST) on consumer electronics",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "UK Referral Fee (incl. 2% DST)",
+        rateDisplay: "7.14% – 15.3% (£0.25 min)",
+        appliesTo: "VAT-inclusive buyer price + delivery",
+        notes: "Amazon UK applies a 2% UK Digital Services Tax uplift to referral & FBA fees (e.g., 15% becomes 15.3%).",
+      },
+      {
+        feeName: "UK FBA Fulfilment Fee",
+        rateDisplay: "£2.48 – £3.85+ (Standard Parcel)",
+        appliesTo: "Per unit fulfilled by Amazon UK FCs",
+        notes: "Small Parcel £2.48, Standard 1kg £3.05, Standard 2kg £3.85, or £0 FBM.",
+      },
+    ],
+    formulaSteps: [
+      "UK Referral Fee = max(£0.25, Order Total × Category Rate incl. 2% DST).",
+      "UK FBA Fulfilment Fee = Selected UK FBA parcel tier (£2.48 / £3.05 / £3.85, or £0 FBM).",
+      "Use the Cross-Border / UK 20% VAT Lab below to extract £(Gross − Gross/1.20) output VAT for VAT-registered sellers.",
+    ],
+    workedExamples: [
+      {
+        title: "£29.99 Homeware Product via Amazon UK FBA (Standard 1kg)",
+        salePrice: 29.99,
+        buyerShipping: 0,
+        sellerShippingCost: 0.6,
+        itemCost: 8.5,
+        summary:
+          "15.3% referral (£4.59) + £3.05 UK FBA + £0.60 inbound → £13.25 pre-VAT margin (enable 20% UK VAT extraction below if VAT-registered).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is Amazon UK's 15% referral fee actually 15.3%?",
+        answer:
+          "Amazon UK adds a 2% Digital Services Tax (DST) surcharge on top of selling and FBA fees in the UK (15% × 1.02 = 15.3%).",
+      },
+    ],
+    tips: [
+      "If you are a non-UK overseas seller storing goods in UK FBA, Amazon UK Marketplace Facilitator rules withhold 20% UK output VAT directly from the gross £ sale price — toggle the 20% VAT Lab below to see your exact net £/¥ payout.",
+    ],
+  },
+
+  goat: {
+    id: "goat",
+    slug: "goat-fee-calculator",
+    name: "GOAT (US)",
+    shortName: "GOAT",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "GT",
+    accentBg: "bg-neutral-900",
+    accentText: "text-white",
+    accentBorder: "border-neutral-900",
+    shortRateSummary: "9.5% + $5 seller + 2.9% cashout",
+    tagline:
+      "Calculate 2027 GOAT US sneaker commission (9.5%+), $5 US seller fee, and 2.9% cash-out withdrawal deduction.",
+    seoTitle: "GOAT Seller Fee & Payout Calculator (2027 Sneaker Rates)",
+    seoDescription:
+      "Free 2027 GOAT sneaker seller fee calculator. Compute 9.5% Good Standing commission, $5 US seller fee, 2.9% cash-out withdrawal fee, and compare against StockX & eBay.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "GOAT Seller Fee & Cash-Out Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "good-standing",
+    categories: [
+      {
+        id: "good-standing",
+        label: "Rating 90+ Good Standing (9.5%)",
+        rate: 9.5,
+        note: "Standard 9.5% commission for sellers with rating 90+",
+      },
+      {
+        id: "rating-70-89",
+        label: "Seller Rating 70–89 (15%)",
+        rate: 15,
+        note: "Elevated commission after cancellations/verification issues",
+      },
+      {
+        id: "rating-50-69",
+        label: "Seller Rating 50–69 (20%)",
+        rate: 20,
+        note: "High penalty tier for low seller rating",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "GOAT Commission Fee",
+        rateDisplay: "9.5% (Rating 90+)",
+        appliesTo: "Listing sale price",
+        notes: "Increases to 15%–25% if seller rating drops due to canceled orders.",
+      },
+      {
+        feeName: "US Flat Seller Fee",
+        rateDisplay: "$5.00",
+        appliesTo: "Per verified US domestic sale",
+        notes: "Covers prepaid authentication inbound shipping label in continental US.",
+      },
+      {
+        feeName: "Cash-Out Withdrawal Fee",
+        rateDisplay: "2.9% of earnings",
+        appliesTo: "Net balance after commission & $5 seller fee",
+        notes: "Charged when transferring GOAT credit to bank account or PayPal.",
+      },
+    ],
+    formulaSteps: [
+      "Commission = Sale Price × 9.5% (or selected rating tier).",
+      "GOAT Account Earnings = Sale Price − Commission − $5.00 US Seller Fee.",
+      "Cash-Out Fee = 2.9% × GOAT Account Earnings (when withdrawing cash).",
+      "True Bank Payout = GOAT Account Earnings − Cash-Out Fee.",
+    ],
+    workedExamples: [
+      {
+        title: "$240.00 Jordan 4 Retro ($170 Retail Cost)",
+        salePrice: 240,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 170,
+        summary:
+          "9.5% commission ($22.80) + $5.00 flat + 2.9% cash-out on $212.20 ($6.15) = $33.95 total fees → $36.05 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does GOAT charge an extra fee when you cash out?",
+        answer:
+          "Yes. Unlike StockX or eBay, GOAT deducts a 2.9% cash-out fee on your net earnings balance when you withdraw funds to your bank or PayPal.",
+      },
+    ],
+    tips: [
+      "Never forget GOAT's 2.9% cash-out fee when comparing payouts against StockX (9% + 3% + $5 ship) and eBay ($150+ 8% flat sneaker FVF).",
+    ],
+  },
+
+  grailed: {
+    id: "grailed",
+    slug: "grailed-fee-calculator",
+    name: "Grailed (US)",
+    shortName: "Grailed",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "GR",
+    accentBg: "bg-zinc-800",
+    accentText: "text-white",
+    accentBorder: "border-zinc-800",
+    shortRateSummary: "9% commission + 3.49% + $0.49",
+    tagline:
+      "Calculate 2027 Grailed 9% seller commission, domestic vs. international Grailed Payments processing, and menswear resale profit.",
+    seoTitle: "Grailed Fee & Payout Calculator (2027 Domestic & Intl Rates)",
+    seoDescription:
+      "Free 2027 Grailed seller fee calculator. Estimate 9% Grailed commission, 3.49% + $0.49 US payment processing (or 4.99% international), shipping labels, and net payout.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Grailed Selling & Payment Processing Fees",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "us-domestic",
+    categories: [
+      {
+        id: "us-domestic",
+        label: "US Domestic Sale (9% + 3.49% + $0.49)",
+        rate: 3.49,
+        note: "9% Grailed commission + 3.49% + $0.49 payment processing",
+      },
+      {
+        id: "international",
+        label: "International Cross-Border Sale (9% + 4.99% + $0.49)",
+        rate: 4.99,
+        note: "9% Grailed commission + 4.99% + $0.49 cross-border processing",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Grailed Commission",
+        rateDisplay: "9.0%",
+        appliesTo: "Sold price + shipping (excl. buyer tax)",
+        notes: "Flat 9% marketplace commission across menswear & streetwear.",
+      },
+      {
+        feeName: "Payment Processing (Stripe / PayPal)",
+        rateDisplay: "3.49% + $0.49 (US) / 4.99% + $0.49 (Intl)",
+        appliesTo: "Total checkout amount incl. tax",
+        notes: "Higher 4.99% processing applies when buyer is outside your country.",
+      },
+    ],
+    formulaSteps: [
+      "Grailed Commission = 9.0% × (Item Price + Buyer Shipping).",
+      "Payment Processing = (3.49% US or 4.99% Intl) × Gross Order Total + $0.49.",
+      "Net Profit = Order Subtotal − Total Fees − COGS − Shipping Label.",
+    ],
+    workedExamples: [
+      {
+        title: "$180.00 Archive Jacket + $15 Shipping (US Buyer)",
+        salePrice: 180,
+        buyerShipping: 15,
+        sellerShippingCost: 13.5,
+        itemCost: 85,
+        summary:
+          "9% commission ($17.55) + 3.49% + $0.49 processing ($7.77) = $25.32 fees → $71.18 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does Grailed take in total fees in 2027?",
+        answer:
+          "On a US domestic sale, Grailed takes 9% commission plus 3.49% + $0.49 payment processing — roughly 12.7% to 13.2% total depending on state sales tax.",
+      },
+    ],
+    tips: [
+      "Cross-list sub-$150 streetwear on Depop US (0% selling fee, 3.3% + $0.45 processing) to keep ~9% more margin on fast-moving pieces.",
+    ],
+  },
+
+  reverb: {
+    id: "reverb",
+    slug: "reverb-fee-calculator",
+    name: "Reverb (US)",
+    shortName: "Reverb",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "RV",
+    accentBg: "bg-amber-700",
+    accentText: "text-white",
+    accentBorder: "border-amber-700",
+    shortRateSummary: "5% ($500 cap) + 3.19% + $0.49",
+    tagline:
+      "Calculate 2027 Reverb 5% selling fees ($0.50 min / $500 max cap), 3.19% + $0.49 Reverb Payments, and music gear net payout.",
+    seoTitle: "Reverb Seller Fee & Gear Payout Calculator (2027 Rates)",
+    seoDescription:
+      "Free 2027 Reverb fee calculator for guitars, synths & audio gear. Models 5% selling fee ($500 cap), 3.19% + $0.49 Reverb Payments (2.99% Preferred Seller), and Bump fees.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Reverb Selling & Reverb Payments Schedule",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "standard",
+    categories: [
+      {
+        id: "standard",
+        label: "Standard Seller (5% + 3.19% + $0.49)",
+        rate: 3.19,
+        note: "5% selling fee + 3.19% + $0.49 Reverb Payments",
+      },
+      {
+        id: "preferred",
+        label: "Reverb Preferred Seller (5% + 2.99% + $0.49)",
+        rate: 2.99,
+        note: " discounted 2.99% + $0.49 payment processing tier",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Reverb Selling Fee",
+        rateDisplay: "5.0% ($0.50 min · $500 max)",
+        appliesTo: "Item sale price + buyer shipping (excl. sales tax)",
+        notes: "Capped at $500 maximum on high-end vintage guitars & studio gear over $10,000.",
+      },
+      {
+        feeName: "Reverb Payments Processing",
+        rateDisplay: "3.19% + $0.49 (2.99% Preferred)",
+        appliesTo: "Full checkout total including shipping & sales tax",
+        notes: "Deducted automatically before direct bank payout.",
+      },
+    ],
+    formulaSteps: [
+      "Selling Fee = clamp(5.0% × Order Subtotal, min $0.50, max $500.00).",
+      "Payment Processing = (3.19% or 2.99%) × Gross Taxed Total + $0.49.",
+      "Net Profit = Order Subtotal − Total Fees − Gear Cost − Insured Shipping.",
+    ],
+    workedExamples: [
+      {
+        title: "$650.00 Guitar Pedalboard / Amp + $35 Buyer Shipping",
+        salePrice: 650,
+        buyerShipping: 35,
+        sellerShippingCost: 38,
+        itemCost: 420,
+        summary:
+          "5% selling fee ($34.25) + 3.19% + $0.49 processing ($23.87) = $58.12 fees → $168.88 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is Reverb's maximum selling fee cap in 2027?",
+        answer:
+          "Reverb caps its 5% selling fee at $500 per item (reached at $10,000 subtotal), though the 3.19%/2.99% payment processing fee still applies to the full transaction amount.",
+      },
+    ],
+    tips: [
+      "Qualifying for Reverb Preferred Seller drops payment processing from 3.19% to 2.99%, saving $20 on every $10,000 in gear sales.",
+    ],
+  },
+
+  tcgplayer: {
+    id: "tcgplayer",
+    slug: "tcgplayer-fee-calculator",
+    name: "TCGplayer (US)",
+    shortName: "TCGplayer",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 7,
+    monogram: "TC",
+    accentBg: "bg-indigo-600",
+    accentText: "text-white",
+    accentBorder: "border-indigo-600",
+    shortRateSummary: "10.25% ($50 cap) + 2.5% + $0.30",
+    tagline:
+      "Calculate 2027 TCGplayer Marketplace 10.25% commission ($50 cap), 2.5% + $0.30 processing, PWE stamp vs. tracked shipping, and card net profit.",
+    seoTitle: "TCGplayer Fee & Card Profit Calculator (2027 Marketplace Rates)",
+    seoDescription:
+      "Free 2027 TCGplayer seller fee calculator. Break down 10.25% commission ($50 max cap), 2.5% + $0.30 payment processing, PWE vs. bubble-mailer shipping, and break-even card pricing.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "TCGplayer Marketplace & Pro Seller Fee Schedule",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "marketplace",
+    categories: [
+      {
+        id: "marketplace",
+        label: "Standard Marketplace Seller (10.25%)",
+        rate: 10.25,
+        note: "10.25% commission (capped at $50) + 2.5% + $0.30 processing",
+      },
+      {
+        id: "pro-website",
+        label: "TCGplayer Pro Storefront (9.25%)",
+        rate: 9.25,
+        note: "Pro tier effective commission + 2.5% + $0.30 processing",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Marketplace Commission",
+        rateDisplay: "10.25% (capped at $50.00)",
+        appliesTo: "Card price + buyer shipping",
+        notes: "Commission stops growing above ~$487.80 single-item value.",
+      },
+      {
+        feeName: "Transaction Processing Fee",
+        rateDisplay: "2.5% + $0.30",
+        appliesTo: "Card price + buyer shipping",
+        notes: "The $0.30 fixed fee heavily impacts sub-$3 singles — bundle cards whenever possible.",
+      },
+    ],
+    formulaSteps: [
+      "Commission = min($50.00, Order Subtotal × 10.25%).",
+      "Processing Fee = Order Subtotal × 2.5% + $0.30.",
+      "Net Profit = Order Subtotal − Total Fees − Card Cost − Postage ($0.73 PWE or $4.25 tracked).",
+    ],
+    workedExamples: [
+      {
+        title: "$24.00 Foil Single + $1.27 PWE Shipping ($0.85 Stamp + Top Loader)",
+        salePrice: 24,
+        buyerShipping: 1.27,
+        sellerShippingCost: 0.95,
+        itemCost: 14,
+        summary:
+          "10.25% commission ($2.59) + 2.5% + $0.30 ($0.93) = $3.52 fees → $6.80 net profit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why do cheap $1 cards lose money on TCGplayer?",
+        answer:
+          "Between the $0.30 fixed transaction fee, 12.75% combined percentage, and a ~$0.73+ stamp/envelope/toploader cost, single $1 orders lose money unless buyers pay separate shipping or buy multi-card carts.",
+      },
+    ],
+    tips: [
+      "Charge separate $1.22–$1.27 shipping on low-value singles so the buyer's shipping fee offsets your stamp, toploader, and $0.30 fixed fee.",
+    ],
+  },
+
+  faire: {
+    id: "faire",
+    slug: "faire-wholesale-fee-calculator",
+    name: "Faire Wholesale (US)",
+    shortName: "Faire",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 0,
+    monogram: "FA",
+    accentBg: "bg-stone-800",
+    accentText: "text-white",
+    accentBorder: "border-stone-800",
+    shortRateSummary: "15% + $10 opening · 0% Faire Direct",
+    tagline:
+      "Calculate 2027 Faire B2B wholesale margins: 15% + $10 new-retailer marketplace orders vs. 15% reorders vs. 0% Faire Direct link payouts.",
+    seoTitle: "Faire Wholesale Brand Commission & Margin Calculator (2027)",
+    seoDescription:
+      "Free 2027 Faire wholesale calculator for brands. Compare 15% + $10 opening marketplace orders, 15% repeat orders, 0% Faire Direct links, and next-day payout fees.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Faire Brand Commission & Payout Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: false,
+    defaultCategoryId: "opening-order",
+    categories: [
+      {
+        id: "opening-order",
+        label: "Marketplace Opening Order (15% + $10)",
+        rate: 15,
+        note: "15% commission + $10 flat new-customer fee on first order via Faire",
+      },
+      {
+        id: "repeat-order",
+        label: "Marketplace Reorder (15% · $0 flat)",
+        rate: 15,
+        note: "15% commission on repeat orders from marketplace-discovered retailers",
+      },
+      {
+        id: "faire-direct",
+        label: "Faire Direct Link Order (0% commission)",
+        rate: 0,
+        note: "0% commission when retailers order through your own Faire Direct link",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Opening Marketplace Order",
+        rateDisplay: "15.0% + $10.00",
+        appliesTo: "Wholesale item subtotal (first order from a Faire-matched retailer)",
+        notes: "Replaces legacy 25% opening commission with 15% + $10 flat fee.",
+      },
+      {
+        feeName: "Marketplace Reorder",
+        rateDisplay: "15.0%",
+        appliesTo: "Wholesale item subtotal",
+        notes: "No $10 flat fee on repeat orders.",
+      },
+      {
+        feeName: "Faire Direct Orders",
+        rateDisplay: "0.0%",
+        appliesTo: "Your own invited retailers via Faire Direct",
+        notes: "$0 commission while Faire still underwrites retailer Net-60 terms.",
+      },
+    ],
+    formulaSteps: [
+      "Commission = Wholesale Order Subtotal × (15% or 0%) + ($10 if Opening Marketplace Order).",
+      "Wholesale Net Profit = Wholesale Subtotal − Faire Commission − Batch Manufacturing COGS.",
+    ],
+    workedExamples: [
+      {
+        title: "$250.00 Opening Wholesale Case (20 Units, $85 Total COGS)",
+        salePrice: 250,
+        buyerShipping: 18,
+        sellerShippingCost: 18,
+        itemCost: 85,
+        summary:
+          "15% ($37.50) + $10 opening fee = $47.50 commission → $117.50 brand wholesale profit (47.0% margin).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Faire charge commission on shipping?",
+        answer:
+          "No. Faire's 15% commission applies strictly to the wholesale product subtotal, not shipping reimbursements.",
+      },
+    ],
+    tips: [
+      "Set a $150–$200 opening order minimum on Faire so the $10 flat new-customer fee stays under 5%–6.5% of the wholesale cart.",
+    ],
+  },
+
+  paypal: {
+    id: "paypal",
+    slug: "paypal-fee-calculator",
+    name: "PayPal Commercial (US)",
+    shortName: "PayPal",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 0,
+    monogram: "PP",
+    accentBg: "bg-blue-700",
+    accentText: "text-white",
+    accentBorder: "border-blue-700",
+    shortRateSummary: "3.49% + $0.49 · +1.5% cross-border",
+    tagline:
+      "Calculate 2027 PayPal Goods & Services, PayPal Checkout (3.49% + $0.49), Standard Card (2.99% + $0.49), and +1.5% international fees — or reverse-solve exact invoice amounts.",
+    seoTitle: "PayPal Fee & Reverse Invoice Calculator (2027 US & Cross-Border)",
+    seoDescription:
+      "Free 2027 PayPal commercial fee calculator. Compute Goods & Services (2.99%), PayPal Checkout/Invoicing (3.49% + $0.49), +1.5% cross-border fees, and exact reverse invoice totals.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "PayPal US Commercial Transaction Rates",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "paypal-checkout",
+    categories: [
+      {
+        id: "paypal-checkout",
+        label: "PayPal Checkout / Invoicing (3.49% + $0.49)",
+        rate: 3.49,
+        note: "Standard US PayPal button, invoice & wallet checkout",
+      },
+      {
+        id: "goods-services",
+        label: "Goods & Services / Card Processing (2.99% + $0.49)",
+        rate: 2.99,
+        note: "Standard credit/debit card & G&S commercial transfer",
+      },
+      {
+        id: "qr-inperson",
+        label: "PayPal QR / In-Person (2.29% + $0.09)",
+        rate: 2.29,
+        note: "In-person QR code commercial payment",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "PayPal Checkout / Invoicing",
+        rateDisplay: "3.49% + $0.49",
+        appliesTo: "Gross USD payment received",
+        notes: "Applies to standard PayPal Checkout, Pay Later, and Invoicing.",
+      },
+      {
+        feeName: "Standard Credit/Debit & G&S",
+        rateDisplay: "2.99% + $0.49",
+        appliesTo: "Gross USD payment received",
+        notes: "Standard card fields and Goods & Services transfers.",
+      },
+      {
+        feeName: "International Cross-Border Surcharge",
+        rateDisplay: "+1.50% (+3%–4% FX if converted)",
+        appliesTo: "Payments from non-US buyer accounts",
+        notes: "Toggle International Cross-Border below to model non-US buyers.",
+      },
+    ],
+    formulaSteps: [
+      "Domestic Processing Fee = Gross Payment × (3.49% or 2.99%) + $0.49 (or $0.09 QR).",
+      "Optional Cross-Border Add-on = +1.5% international surcharge (+3.0% FX spread if currency conversion applies).",
+      "Switch to Reverse Pricing mode above to calculate the exact amount to invoice so you receive 100% of your target payout after PayPal fees.",
+    ],
+    workedExamples: [
+      {
+        title: "$100.00 Client Invoice via PayPal Checkout (US Domestic)",
+        salePrice: 100,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 0,
+        summary:
+          "3.49% ($3.49) + $0.49 = $3.98 PayPal fee → $96.02 net received (or invoice $104.12 to net exactly $100.00).",
+      },
+    ],
+    faqs: [
+      {
+        question: "How much should I charge on PayPal to receive $100 net?",
+        answer:
+          "At the standard 3.49% + $0.49 PayPal Invoicing rate, switch to Reverse Target Profit ($100, $0 cost) — you need to request $104.13 so you pocket $100.00 after fees.",
+      },
+      {
+        question: "Does PayPal refund processing fees if I refund a customer?",
+        answer:
+          "No. PayPal retains the original commercial transaction fee when you issue a refund to a buyer.",
+      },
+    ],
+    tips: [
+      "For cross-border invoices over $500, PayPal's 3.49% + 1.5% + 3% FX (~8%) adds up fast — consider billing in USD without auto-conversion or using Stripe card links.",
+    ],
+  },
+
+  stripe: {
+    id: "stripe",
+    slug: "stripe-fee-calculator",
+    name: "Stripe Payments (US)",
+    shortName: "Stripe",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 0,
+    monogram: "ST",
+    accentBg: "bg-violet-600",
+    accentText: "text-white",
+    accentBorder: "border-violet-600",
+    shortRateSummary: "2.9% + $0.30 · +1.5% intl cards",
+    tagline:
+      "Calculate 2027 Stripe online card fees (2.9% + $0.30), +1.5% international cards, +1% FX conversion, and exact reverse gross-up charges.",
+    seoTitle: "Stripe Fee & Reverse Charge Calculator (2027 Domestic & Intl)",
+    seoDescription:
+      "Free 2027 Stripe payment fee calculator. Break down 2.9% + $0.30 domestic cards, +1.5% international card surcharges, +1% currency conversion, ACH (0.8% $5 cap), and reverse pricing.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Stripe US Standard Pricing Schedule",
+    chargesFeeOnSalesTax: true,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "online-card",
+    categories: [
+      {
+        id: "online-card",
+        label: "Standard Online Card / Wallet (2.9% + $0.30)",
+        rate: 2.9,
+        note: "Visa, Mastercard, Amex, Apple Pay, Google Pay",
+      },
+      {
+        id: "stripe-invoicing",
+        label: "Stripe Invoicing / Billing (+0.5% → 3.4% + $0.30)",
+        rate: 3.4,
+        note: "Includes +0.5% Stripe Starter Invoicing/Billing",
+      },
+      {
+        id: "ach-direct",
+        label: "ACH Direct Debit (0.8% · $5.00 cap)",
+        rate: 0.8,
+        note: "0.8% capped at $5.00 max per US bank transfer",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Domestic Cards & Wallets",
+        rateDisplay: "2.9% + $0.30",
+        appliesTo: "Gross card charge",
+        notes: "Flat rate across Visa, Mastercard, and Amex in the US.",
+      },
+      {
+        feeName: "International Cards",
+        rateDisplay: "+1.5% (+1.0% if FX conversion)",
+        appliesTo: "Non-US issued cards",
+        notes: "Total 4.4% + $0.30 (or 5.4% + $0.30 with currency conversion).",
+      },
+      {
+        feeName: "ACH Direct Debit",
+        rateDisplay: "0.8% (capped at $5.00)",
+        appliesTo: "US bank transfer payments",
+        notes: "Any invoice ≥$625 pays just $5.00 flat via ACH.",
+      },
+    ],
+    formulaSteps: [
+      "Card Processing = Gross Charge × (2.9% + optional 1.5% Intl + optional 1.0% FX) + $0.30.",
+      "ACH Direct Debit = min($5.00, Gross Charge × 0.8%).",
+      "Use Reverse Pricing mode to gross up client invoices cleanly.",
+    ],
+    workedExamples: [
+      {
+        title: "$49.00 SaaS / DTC Order (US Domestic Card)",
+        salePrice: 49,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 12,
+        summary:
+          "2.9% ($1.42) + $0.30 = $1.72 Stripe fee → $47.28 payout ($35.28 profit after $12 COGS).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Stripe return the 2.9% + $0.30 fee on refunds?",
+        answer:
+          "No. Stripe does not return processing fees from the original charge when you refund a customer, making high-return products noticeably costlier on direct checkout.",
+      },
+    ],
+    tips: [
+      "Enable ACH Direct Debit on B2B or high-ticket orders over $250 — Stripe caps ACH fees at $5.00 vs. $29.30 on a $1,000 credit card payment.",
+    ],
+  },
+
+  gumroad: {
+    id: "gumroad",
+    slug: "gumroad-fee-calculator",
+    name: "Gumroad Creator (US)",
+    shortName: "Gumroad",
+    country: "US",
+    region: "United States",
+    currency: "USD",
+    currencySymbol: "$",
+    defaultTaxRate: 0,
+    monogram: "GM",
+    accentBg: "bg-pink-600",
+    accentText: "text-white",
+    accentBorder: "border-pink-600",
+    shortRateSummary: "10% + $0.50 + 2.9% + $0.30",
+    tagline:
+      "Calculate 2027 Gumroad creator payouts: 10% + $0.50 flat fee plus 2.9% + $0.30 card processing (or 30% Gumroad Discover marketplace fee).",
+    seoTitle: "Gumroad Fee & Creator Net Payout Calculator (2027 Rates)",
+    seoDescription:
+      "Free 2027 Gumroad creator fee calculator. Break down Gumroad's 10% + $0.50 platform fee, separate 2.9% + $0.30 Stripe/PayPal processing, and 30% Discover marketplace sales.",
+    lastVerified: "2027-01",
+    officialFeeRefLabel: "Gumroad Creator Pricing & Discover Policy",
+    chargesFeeOnSalesTax: false,
+    chargesFeeOnShipping: true,
+    defaultCategoryId: "direct-link",
+    categories: [
+      {
+        id: "direct-link",
+        label: "Direct Profile / Link Sale (10% + $0.50 + Processing)",
+        rate: 10,
+        note: "10% + $0.50 Gumroad fee + 2.9% + $0.30 card processing",
+      },
+      {
+        id: "discover-30",
+        label: "Gumroad Discover Marketplace (30% All-In)",
+        rate: 30,
+        note: "30% total fee (includes payment processing) on Discover traffic",
+      },
+    ],
+    feeScheduleTable: [
+      {
+        feeName: "Gumroad Direct Sale Fee",
+        rateDisplay: "10.0% + $0.50",
+        appliesTo: "Sale price via your direct link or profile",
+        notes: "Flat 10% + $0.50 across all creator tiers ($0 monthly fee).",
+      },
+      {
+        feeName: "Card / PayPal Processing",
+        rateDisplay: "2.9% + $0.30",
+        appliesTo: "Direct link checkout total",
+        notes: "Charged separately on direct sales (bringing combined fixed cents to $0.80).",
+      },
+      {
+        feeName: "Gumroad Discover Fee",
+        rateDisplay: "30.0% (processing included)",
+        appliesTo: "Orders discovered via Gumroad's marketplace search/recommendations",
+        notes: "Replaces the 10% + processing structure on Discover-attributed purchases.",
+      },
+    ],
+    formulaSteps: [
+      "Direct Sale Total Fees = (10% × Subtotal + $0.50) + (2.9% × Subtotal + $0.30) = 12.9% + $0.80.",
+      "Discover Marketplace Sale Fees = 30.0% × Subtotal.",
+      "Net Creator Payout = Subtotal − Total Fees − Production/Fulfillment Cost.",
+    ],
+    workedExamples: [
+      {
+        title: "$29.00 Digital Template / E-Book (Direct Link)",
+        salePrice: 29,
+        buyerShipping: 0,
+        sellerShippingCost: 0,
+        itemCost: 0,
+        summary:
+          "Gumroad fee ($3.40) + card processing ($1.14) = $4.54 total fees (15.7%) → $24.46 net creator payout.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is my effective Gumroad fee higher than 10%?",
+        answer:
+          "Gumroad's 10% + $0.50 fee no longer bundles credit card processing — Stripe/PayPal processing (2.9% + $0.30) is deducted separately, making direct sales 12.9% + $0.80 total.",
+      },
+    ],
+    tips: [
+      "Avoid pricing digital products at $2–$5 on Gumroad where the $0.80 combined fixed fee takes 16%–40%; bundle micro-assets into $19–$39 packs.",
+    ],
+  },
 };
 
 export const PLATFORM_LIST: PlatformConfig[] = Object.values(PLATFORMS);
@@ -1783,6 +2791,53 @@ export const UK_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
 export function getPlatformBySlug(slug: string): PlatformConfig | undefined {
   return PLATFORM_LIST.find((p) => p.slug === slug);
 }
+
+export function getPlatformGroup(id: PlatformId): PlatformGroup {
+  if (
+    id === "tiktok-shop-uk" ||
+    id === "etsy-uk" ||
+    id === "amazon-uk" ||
+    id === "depop-uk" ||
+    id === "ebay-uk" ||
+    id === "vinted-uk"
+  ) {
+    return "uk";
+  }
+  if (
+    id === "depop" ||
+    id === "poshmark" ||
+    id === "mercari" ||
+    id === "whatnot" ||
+    id === "stockx" ||
+    id === "goat" ||
+    id === "grailed" ||
+    id === "reverb" ||
+    id === "tcgplayer"
+  ) {
+    return "resale";
+  }
+  if (
+    id === "shopify" ||
+    id === "paypal" ||
+    id === "stripe" ||
+    id === "gumroad"
+  ) {
+    return "payments";
+  }
+  return "flagship";
+}
+
+export const FLAGSHIP_US_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
+  (p) => getPlatformGroup(p.id) === "flagship"
+);
+
+export const RESALE_US_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
+  (p) => getPlatformGroup(p.id) === "resale"
+);
+
+export const PAYMENT_PLATFORMS: PlatformConfig[] = PLATFORM_LIST.filter(
+  (p) => getPlatformGroup(p.id) === "payments"
+);
 
 export function getPlatformById(id: PlatformId): PlatformConfig {
   return PLATFORMS[id];

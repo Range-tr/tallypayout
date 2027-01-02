@@ -455,4 +455,123 @@ describe("2026 Marketplace Fee Calculation Engine", () => {
     expect(roundCurrency(bumped.totalFees)).toBe(2.3);
     expect(roundCurrency(bumped.netProfit)).toBe(24.1);
   });
+
+  it("calculates Walmart US 6%–15% referral + WFS and enforces $15 apparel cliff", () => {
+    const wfs = calculateFees("walmart", {
+      salePrice: 39.99,
+      buyerShipping: 0,
+      sellerShippingCost: 0.85,
+      itemCost: 11.5,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      categoryId: "general-15",
+      addons: { walmartWfsFee: 3.45 },
+    });
+    // 15% of 39.99 (5.9985) + 3.45 = 9.45
+    expect(roundCurrency(wfs.totalFees)).toBe(9.45);
+
+    const lowApparel = calculateFees("walmart", {
+      salePrice: 14,
+      buyerShipping: 0,
+      sellerShippingCost: 3.8,
+      itemCost: 4,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      categoryId: "apparel-low",
+    });
+    expect(roundCurrency(lowApparel.totalFees)).toBe(0.7); // 5% of $14
+  });
+
+  it("calculates GOAT 9.5% + $5 seller fee + 2.9% cash-out on net balance", () => {
+    const goat = calculateFees("goat", {
+      salePrice: 240,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 170,
+      salesTaxRate: 7,
+      shippingMode: "free_shipping",
+      addons: { goatCashout: true },
+    });
+    // 9.5%*240 = 22.80; + 5 = 27.80; balance = 212.20; 2.9%*212.20 = 6.1538 -> total 33.95
+    expect(roundCurrency(goat.totalFees)).toBe(33.95);
+    expect(roundCurrency(goat.netProfit)).toBe(36.05);
+  });
+
+  it("calculates Reverb $500 cap, TCGplayer $50 cap, Faire $10 opening fee, PayPal, Stripe ACH cap, Gumroad & Amazon UK", () => {
+    const reverbHigh = calculateFees("reverb", {
+      salePrice: 12000,
+      buyerShipping: 0,
+      sellerShippingCost: 120,
+      itemCost: 8500,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+    });
+    expect(reverbHigh.feeItems[0].amount).toBe(500);
+
+    const tcgHigh = calculateFees("tcgplayer", {
+      salePrice: 600,
+      buyerShipping: 0,
+      sellerShippingCost: 6,
+      itemCost: 400,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+    });
+    expect(tcgHigh.feeItems[0].amount).toBe(50);
+
+    const faireOpen = calculateFees("faire", {
+      salePrice: 200,
+      buyerShipping: 15,
+      sellerShippingCost: 15,
+      itemCost: 70,
+      salesTaxRate: 0,
+      shippingMode: "buyer_pays",
+      categoryId: "opening-order",
+    });
+    expect(roundCurrency(faireOpen.totalFees)).toBe(40); // 15%*200 + $10
+
+    const paypalIntl = calculateFees("paypal", {
+      salePrice: 100,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 0,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+      addons: { paypalInternational: true },
+    });
+    expect(roundCurrency(paypalIntl.totalFees)).toBe(5.48); // 3.49 + 0.49 + 1.50
+
+    const stripeAch = calculateFees("stripe", {
+      salePrice: 1000,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 0,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+      categoryId: "ach-direct",
+    });
+    expect(stripeAch.totalFees).toBe(5);
+
+    const gumroad = calculateFees("gumroad", {
+      salePrice: 29,
+      buyerShipping: 0,
+      sellerShippingCost: 0,
+      itemCost: 0,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+    });
+    expect(roundCurrency(gumroad.totalFees)).toBe(4.54);
+
+    const amzUk = calculateFees("amazon-uk", {
+      salePrice: 30,
+      buyerShipping: 0,
+      sellerShippingCost: 0.5,
+      itemCost: 8,
+      salesTaxRate: 0,
+      shippingMode: "free_shipping",
+      addons: { amazonUkFbaFee: 3.05 },
+    });
+    // 15.3%*30 (4.59) + 3.05 = 7.64
+    expect(amzUk.currencySymbol).toBe("£");
+    expect(roundCurrency(amzUk.totalFees)).toBe(7.64);
+  });
 });

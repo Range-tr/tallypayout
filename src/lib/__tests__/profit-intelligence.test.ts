@@ -48,11 +48,11 @@ describe("Profit Intelligence & Local AI Parsers", () => {
     expect(bundles[1].netProfit).toBeGreaterThan(bundles[0].netProfit * 1.5);
   });
 
-  it("builds US (10 platforms) and UK (5 platforms) price-band matrices", () => {
+  it("builds US (20 channels) and UK (6 channels) price-band matrices", () => {
     const us = computePriceBandMatrix("US");
     const uk = computePriceBandMatrix("UK");
-    expect(us.platforms.length).toBe(10);
-    expect(uk.platforms.length).toBe(5);
+    expect(us.platforms.length).toBe(20);
+    expect(uk.platforms.length).toBe(6);
     expect(us.prices.length).toBe(7);
   });
 

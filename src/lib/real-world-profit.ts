@@ -83,10 +83,37 @@ export function calculateReturnAdjustedProfit(
           "Amazon keeps 100% of outbound FBA fee + 20% refund admin fee (max $5)";
         break;
       }
-      case "shopify": {
+      case "shopify":
+      case "stripe":
+      case "paypal": {
         nonRefundedPlatformFee = result.totalFees;
         nonRefundedRuleNote =
-          "Card processors do not refund 2.9% + $0.30 processing fees";
+          "Payment processors do not return card/commercial fees on customer refunds";
+        break;
+      }
+      case "amazon-uk": {
+        const refItem = result.feeItems.find((f) =>
+          f.label.toLowerCase().includes("referral")
+        );
+        const fbaItems = result.feeItems.filter((f) =>
+          f.label.toLowerCase().includes("fba")
+        );
+        const adminRetained = Math.min(4.0, (refItem?.amount ?? 0) * 0.2);
+        const sunkFba = fbaItems.reduce((acc, f) => acc + f.amount, 0);
+        nonRefundedPlatformFee = adminRetained + sunkFba;
+        nonRefundedRuleNote =
+          "Amazon UK retains outbound UK FBA fee + 20% refund admin fee (max £4)";
+        break;
+      }
+      case "walmart": {
+        const wfsItems = result.feeItems.filter((f) =>
+          f.label.toLowerCase().includes("wfs")
+        );
+        nonRefundedPlatformFee = wfsItems.reduce((acc, f) => acc + f.amount, 0);
+        nonRefundedRuleNote =
+          nonRefundedPlatformFee > 0
+            ? "Walmart credits 100% referral fee; outbound WFS fulfillment is sunk"
+            : "Walmart credits 100% of referral fee on full refund";
         break;
       }
       case "ebay":

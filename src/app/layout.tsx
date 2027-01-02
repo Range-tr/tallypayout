@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SellerWorkspaceProvider } from "@/components/SellerWorkspaceProvider";
 import { SITE_CONFIG } from "@/config/site";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -65,7 +66,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col">
         <ThemeProvider>
           <LanguageProvider>
-            <SiteChrome>{children}</SiteChrome>
+            <SellerWorkspaceProvider>
+              <SiteChrome>{children}</SiteChrome>
+            </SellerWorkspaceProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

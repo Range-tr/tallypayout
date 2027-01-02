@@ -1,39 +1,49 @@
 # TallyPayout
 
-> Free, 100% browser-local 2027 e-commerce seller fee calculators, live Cashflow Sankey diagrams, Profit Health Doctor, Discount & Bundle Profit Lab, 500-SKU bulk CSV workbench, AI natural-language Profit Copilot, and 2018–2027 historical marketplace fee tracker covering 15 US ($) and UK (£) marketplaces. Zero sign-ups, zero paywalls, zero data uploaded.
+> Free, 100% browser-local 2027 e-commerce seller fee calculators, Personal Store Defaults & Local SKU Profit Vault, inline RMB/dimension/FBA size converters, live Cashflow Sankey diagrams, Profit Health Doctor, Settlement CSV Profit Auditor, 500-SKU bulk CSV workbench, AI natural-language Profit Copilot, and 2018–2027 historical fee tracker covering 26 US ($) and UK (£) marketplaces and payment gateways. Zero sign-ups, zero paywalls, zero data uploaded.
 
 URL: https://tallypayout.com/
 Languages: English (`/`), 简体中文 (`/zh/`), Español (`/es/`), Deutsch (`/de/`), Français (`/fr/`)
 Last Fee Schedule Audit: January 2027
 
 ## Key Interactive Tools
-- [Multi-Platform Profit Comparison Matrix & Price-Band Heatmap (15 US & UK Platforms)](https://tallypayout.com/compare/): Enter product cost, sale price, and shipping once to compare net profit across 10 US ($) and 5 UK (£) marketplaces side-by-side plus a $12–$2,000 winner heatmap.
+- [Multi-Platform Profit Comparison Matrix & Price-Band Heatmap (26 US & UK Channels)](https://tallypayout.com/compare/): Enter product cost, sale price, and shipping once to compare net profit across 20 US ($) and 6 UK (£) marketplaces & gateways side-by-side plus a $12–$2,000 winner heatmap.
 - [Discount Trap, Bundle Profit & Paid Ads Lab](https://tallypayout.com/profit-lab/): Simulate 5%–40% OFF promo profit erosion, required volume surge, and 1-Pack vs. 2-Pack vs. 3-Pack bundle multipliers.
 - [Bulk SKU Profit & CSV Pricing Workbench (Up to 500 SKUs + AI Quote Paste)](https://tallypayout.com/bulk-calculator/): Drag-and-drop CSV import or paste messy supplier quotes, inline editing, target-margin reverse pricing, Break-Even ROAS, and Excel/CSV export — 100% local in the browser.
-- [Marketplace Settlement CSV Profit Auditor](https://tallypayout.com/statement-audit/): 100% browser-local forensic order CSV auditor for Etsy, eBay, TikTok Shop, Amazon, and Shopify statements to detect money-losing SKUs, ad bleed, and refund drag.
-- [Return Black-Hole & Cross-Border (¥ CNY / Freight / Tariff / UK 20% VAT / FX) Stress Lab](https://tallypayout.com/calculators/amazon-fba-fee-calculator/): Built into every calculator to model platform-specific non-refundable return penalties (Amazon FBA, TikTok 20% admin fee, Shopify retained processing) and cross-border RMB landed ROI.
-- [2018–2027 Marketplace Fee Change Tracker & Trend Charts](https://tallypayout.com/fee-history/): Stock-style interactive historical fee rate curves and verified milestone archive (Amazon FBA Jan 15, 2027 +$0.19/unit avg fulfillment update & Feb 1, 2027 storage reform, TikTok Shop 2% → 6% US / 9% UK, Etsy UK 0.48% Regulatory Fee, Depop 0% selling, Mercari 0% → 10% reversal, eBay 13.6%).
+- [Marketplace Settlement CSV Profit Auditor](https://tallypayout.com/statement-audit/): 100% browser-local forensic order CSV auditor for Etsy, eBay, TikTok Shop, Amazon, Walmart, and Shopify statements to detect money-losing SKUs, ad bleed, and refund drag.
+- [2018–2027 Marketplace Fee Change Tracker & Trend Charts](https://tallypayout.com/fee-history/): Stock-style interactive historical fee rate curves and verified milestone archive across 26 marketplaces and payment processors.
 
-## US Marketplace Calculators (USD $)
+## US Marketplace & Payment Calculators (20 Channels · USD $)
 - [TikTok Shop US Fee Calculator (6% referral + affiliate commission)](https://tallypayout.com/calculators/tiktok-shop-fee-calculator/)
-- [Etsy US Fee Calculator ($0.20 + 6.5% + 3%+$0.25 + Offsite Ads 12%/15%)](https://tallypayout.com/calculators/etsy-fee-calculator/)
 - [Amazon FBA US Fee Calculator (15% referral + 2027 Standard-Size FBA $3.70–$6.87 + PPC)](https://tallypayout.com/calculators/amazon-fba-fee-calculator/)
-- [eBay US Fee Calculator (13.6% FVF + $0.30/$0.40 + Promoted Listings)](https://tallypayout.com/calculators/ebay-fee-calculator/)
+- [Walmart Marketplace & WFS Fee Calculator (6%–15% referral + $0/mo + $3.45+ WFS)](https://tallypayout.com/calculators/walmart-marketplace-fee-calculator/)
+- [Temu US Local Seller Profit Calculator (0%–5% service fee + local fulfillment)](https://tallypayout.com/calculators/temu-seller-fee-calculator/)
+- [Etsy US Fee Calculator ($0.20 + 6.5% + 3%+$0.25 + Offsite Ads 12%/15%)](https://tallypayout.com/calculators/etsy-fee-calculator/)
+- [eBay US Fee Calculator (13.6% FVF + $0.30/$0.40 + $150+ 8% Sneakers)](https://tallypayout.com/calculators/ebay-fee-calculator/)
+- [Faire Wholesale Commission Calculator (15% + $10 opening / 15% reorder / 0% Faire Direct)](https://tallypayout.com/calculators/faire-wholesale-fee-calculator/)
+- [StockX Fee Calculator (Level 1–5: 9%–7% + 3% processing, $5 min)](https://tallypayout.com/calculators/stockx-fee-calculator/)
+- [GOAT Sneaker Fee Calculator (9.5% commission + $5 US seller fee + 2.9% cash-out)](https://tallypayout.com/calculators/goat-fee-calculator/)
+- [Grailed Fee Calculator (9% commission + 3.49%+$0.49 US / 4.99% Intl)](https://tallypayout.com/calculators/grailed-fee-calculator/)
+- [Reverb Gear Fee Calculator (5% selling fee [$500 cap] + 3.19%+$0.49)](https://tallypayout.com/calculators/reverb-fee-calculator/)
+- [TCGplayer Card Fee Calculator (10.25% [$50 cap] + 2.5%+$0.30)](https://tallypayout.com/calculators/tcgplayer-fee-calculator/)
 - [Whatnot Fee Calculator (8% commission + 2.9%+$0.30, $1,500 cap)](https://tallypayout.com/calculators/whatnot-fee-calculator/)
 - [Depop US Fee Calculator (0% selling fee + 3.3%+$0.45 + 12% Boosted)](https://tallypayout.com/calculators/depop-fee-calculator/)
 - [Poshmark Fee Calculator ($2.95 under $15 / 20% at $15+)](https://tallypayout.com/calculators/poshmark-fee-calculator/)
 - [Mercari Fee Calculator (10% flat seller fee, $0 payment fee)](https://tallypayout.com/calculators/mercari-fee-calculator/)
-- [StockX Fee Calculator (Level 1–5: 9%–7% + 3% processing, $5 min; StockX Live -2%)](https://tallypayout.com/calculators/stockx-fee-calculator/)
 - [Shopify Fee Calculator (2.9%+$0.30 Basic / 2.7% Grow / 2.5% Advanced)](https://tallypayout.com/calculators/shopify-fee-calculator/)
+- [Stripe Payment & ACH Fee Calculator (2.9%+$0.30 cards / +1.5% intl / 0.8% ACH $5 cap)](https://tallypayout.com/calculators/stripe-fee-calculator/)
+- [PayPal Commercial & Cross-Border Fee Calculator (3.49%+$0.49 Checkout / 2.99% G&S / +1.5% intl)](https://tallypayout.com/calculators/paypal-fee-calculator/)
+- [Gumroad Creator Fee Calculator (10%+$0.50 + 2.9%+$0.30 processing / 30% Discover)](https://tallypayout.com/calculators/gumroad-fee-calculator/)
 
-## UK Marketplace Calculators (GBP £)
+## UK Marketplace Calculators (6 Channels · GBP £)
+- [Amazon UK FBA Fee Calculator (15.3% incl. 2% UK DST + £2.48–£3.85 UK FBA + 20% VAT)](https://tallypayout.com/calculators/amazon-uk-fba-fee-calculator/)
 - [TikTok Shop UK Fee Calculator (9% standard / 5% electronics)](https://tallypayout.com/calculators/tiktok-shop-uk-fee-calculator/)
 - [Etsy UK Fee Calculator (£0.16 + 6.5% + 4%+£0.20 + 0.48% UK Regulatory Fee)](https://tallypayout.com/calculators/etsy-uk-fee-calculator/)
 - [Depop UK Fee Calculator (0% selling + 2.9%+£0.30 + 12% Boosted)](https://tallypayout.com/calculators/depop-uk-fee-calculator/)
 - [eBay UK Fee Calculator (0% Private Seller vs Business 12.9%+£0.40+0.35% reg fee)](https://tallypayout.com/calculators/ebay-uk-fee-calculator/)
 - [Vinted UK Fee Calculator (£0 selling fee + optional Bump / Spotlight)](https://tallypayout.com/calculators/vinted-uk-fee-calculator/)
 
-## Machine-Readable Benchmarks & Detailed Documentation
-- [Full 2027 Fee Schedules & Historical Reference (llms-full.txt)](https://tallypayout.com/llms-full.txt): Complete 2027 fee tables for all 15 US & UK platforms, tax/shipping calculation bases, piecewise reverse-pricing cliffs, and 2018–2027 historical fee change dataset.
-- [2027 Marketplace Fee Open JSON Dataset (CC-BY-4.0)](https://tallypayout.com/data/2027-marketplace-fees.json): Structured JSON feed of all 15 US & UK marketplace fee rules audited for January 2027 (2026 archive retained at `/data/2026-marketplace-fees.json`).
-- [Free Embeddable Calculators](https://tallypayout.com/embed/etsy-fee-calculator/): Responsive, ad-free iframe calculators available for all 15 platforms under `/embed/[slug]/`.
+## Machine-Readable Benchmarks & Embeds
+- [Full 2027 Fee Schedules & Historical Reference (llms-full.txt)](https://tallypayout.com/llms-full.txt)
+- [2027 Marketplace Fee Open JSON Dataset (CC-BY-4.0)](https://tallypayout.com/data/2027-marketplace-fees.json)
+- [Free Embeddable Calculators](https://tallypayout.com/embed/etsy-fee-calculator/): Available for all 26 channels under `/embed/[slug]/`.

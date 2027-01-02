@@ -209,6 +209,130 @@ export const PLATFORM_FEE_SERIES: Record<PlatformId, PlatformFeeSeries> = {
       { date: "2027-01-01", label: "Jan 2027", rate: 0.0, note: "Current 2027 UK baseline (£0 commission to sellers)" },
     ],
   },
+  walmart: {
+    platformId: "walmart",
+    metricLabel: "Standard US Referral Fee (%)",
+    colorLight: "#0284c7",
+    colorDark: "#38bdf8",
+    points: [
+      { date: "2020-01-01", label: "2020", rate: 15.0, note: "15% standard referral ($0 monthly fee)" },
+      { date: "2024-05-01", label: "May 2024", rate: 15.0, note: "Reduced 5% low-price apparel tier (≤$15) expanded" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 15.0, note: "Current 2027 US baseline (6%–15% + optional WFS)" },
+    ],
+  },
+  "temu-us": {
+    platformId: "temu-us",
+    metricLabel: "US Local Seller Service Rate (%)",
+    colorLight: "#ea580c",
+    colorDark: "#fb923c",
+    points: [
+      { date: "2024-03-15", label: "Mar 2024", rate: 0.0, note: "US Local-to-Local marketplace onboarding (0% promo)" },
+      { date: "2025-09-01", label: "Sep 2025", rate: 2.9, note: "Standardized local settlement processing (~2.9%)" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 2.9, note: "Current 2027 US local baseline (0% promo / 2.9%–5%)" },
+    ],
+  },
+  "amazon-uk": {
+    platformId: "amazon-uk",
+    metricLabel: "UK Referral Fee incl. 2% DST (%)",
+    colorLight: "#b45309",
+    colorDark: "#fbbf24",
+    points: [
+      { date: "2020-08-31", label: "Aug 2020", rate: 15.0, note: "15.0% base UK referral prior to DST pass-through" },
+      { date: "2020-09-01", label: "Sep 2020", rate: 15.3, note: "+2% UK Digital Services Tax uplift applied (15.3%)" },
+      { date: "2024-05-15", label: "May 2024", rate: 15.3, note: "Low-price clothing ≤£15 lowered to 8.16% (incl. DST)" },
+      { date: "2027-01-15", label: "Jan 2027", rate: 15.3, note: "Current 2027 UK baseline (15.3% + £2.48+ UK FBA)" },
+    ],
+  },
+  goat: {
+    platformId: "goat",
+    metricLabel: "90+ Commission + 2.9% Cash-Out (%)",
+    colorLight: "#171717",
+    colorDark: "#d4d4d8",
+    points: [
+      { date: "2021-01-01", label: "2021", rate: 12.1, note: "9.5% commission + 2.9% cash-out (+$5 US flat fee)" },
+      { date: "2024-01-01", label: "2024", rate: 12.1, note: "$5 flat US seller fee standardized alongside 9.5%" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 12.1, note: "Current 2027 effective % (9.5% + $5 + 2.9% cash-out)" },
+    ],
+  },
+  grailed: {
+    platformId: "grailed",
+    metricLabel: "Commission + US Processing (%)",
+    colorLight: "#3f3f46",
+    colorDark: "#a1a1aa",
+    points: [
+      { date: "2020-01-01", label: "2020", rate: 11.9, note: "9% Grailed + 2.9% legacy PayPal processing" },
+      { date: "2022-09-01", label: "Sep 2022", rate: 12.49, note: "9% Grailed + 3.49% + $0.49 Grailed/PayPal US rate" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 12.49, note: "Current 2027 US rate (9% + 3.49% + $0.49)" },
+    ],
+  },
+  reverb: {
+    platformId: "reverb",
+    metricLabel: "Selling Fee + Reverb Payments (%)",
+    colorLight: "#b45309",
+    colorDark: "#f59e0b",
+    points: [
+      { date: "2020-07-31", label: "Jul 2020", rate: 6.2, note: "Legacy 3.5% selling fee + 2.7% processing" },
+      { date: "2020-08-04", label: "Aug 2020", rate: 7.7, note: "Selling fee raised 3.5% → 5.0% (+2.7% payments)" },
+      { date: "2022-10-27", label: "Oct 2022", rate: 8.19, note: "Reverb Payments raised to 3.19% + $0.49 (5% selling)" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 8.19, note: "Current 2027 standard rate (5% [$500 cap] + 3.19%)" },
+    ],
+  },
+  tcgplayer: {
+    platformId: "tcgplayer",
+    metricLabel: "Marketplace Commission + Processing (%)",
+    colorLight: "#4338ca",
+    colorDark: "#818cf8",
+    points: [
+      { date: "2021-01-01", label: "2021", rate: 12.75, note: "10.25% Marketplace + 2.5% + $0.30 processing" },
+      { date: "2024-01-01", label: "2024", rate: 12.75, note: "$50 single-item commission cap maintained" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 12.75, note: "Current 2027 Marketplace rate (10.25% + 2.5% + $0.30)" },
+    ],
+  },
+  faire: {
+    platformId: "faire",
+    metricLabel: "Opening Marketplace Commission (%)",
+    colorLight: "#57534e",
+    colorDark: "#d6d3d1",
+    points: [
+      { date: "2021-01-01", label: "2021", rate: 25.0, note: "Legacy 25% opening order / 15% reorder (0% Direct)" },
+      { date: "2023-05-01", label: "May 2023", rate: 15.0, note: "Opening order lowered to 15% + $10 flat new-customer fee" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 15.0, note: "Current 2027 wholesale rate (15% + $10 open / 0% Direct)" },
+    ],
+  },
+  paypal: {
+    platformId: "paypal",
+    metricLabel: "US PayPal Checkout Rate (%)",
+    colorLight: "#1d4ed8",
+    colorDark: "#60a5fa",
+    points: [
+      { date: "2021-07-31", label: "Jul 2021", rate: 2.9, note: "Classic 2.9% + $0.30 commercial rate" },
+      { date: "2021-08-02", label: "Aug 2021", rate: 3.49, note: "PayPal Checkout / Invoicing raised to 3.49% + $0.49" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 3.49, note: "Current 2027 Checkout rate (3.49% + $0.49; G&S 2.99%)" },
+    ],
+  },
+  stripe: {
+    platformId: "stripe",
+    metricLabel: "US Online Card Processing (%)",
+    colorLight: "#6d28d9",
+    colorDark: "#a78bfa",
+    points: [
+      { date: "2019-01-01", label: "2019", rate: 2.9, note: "2.9% + $0.30 US online cards (+1% international)" },
+      { date: "2023-04-01", label: "Apr 2023", rate: 2.9, note: "International card add-on raised +1.0% → +1.5%" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 2.9, note: "Current 2027 US domestic rate (2.9% + $0.30)" },
+    ],
+  },
+  gumroad: {
+    platformId: "gumroad",
+    metricLabel: "Direct Link + Card Processing (%)",
+    colorLight: "#db2777",
+    colorDark: "#f472b6",
+    points: [
+      { date: "2022-12-01", label: "2022", rate: 9.0, note: "Tiered creator fees (2.9%–9% based on lifetime volume)" },
+      { date: "2023-01-01", label: "Jan 2023", rate: 10.0, note: "Flat 10% across all creators (tiers removed)" },
+      { date: "2025-01-17", label: "Jan 2025", rate: 12.9, note: "10% + $0.50 unbundled from 2.9% + $0.30 processing (30% Discover)" },
+      { date: "2027-01-01", label: "Jan 2027", rate: 12.9, note: "Current 2027 direct rate (10%+$0.50 + 2.9%+$0.30)" },
+    ],
+  },
 };
 
 export function getFeeSeries(platformId: PlatformId): PlatformFeeSeries {

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import {
   getPlatformById,
+  getPlatformGroup,
   PlatformConfig,
   PlatformId,
   UK_PLATFORMS,
@@ -141,7 +142,7 @@ export function AnimatedKpiStrip({ locale }: { locale: Locale }) {
     return () => obs.disconnect();
   }, []);
 
-  const count15 = useCountUp(15, started, 900);
+  const count26 = useCountUp(26, started, 950);
   const count500 = useCountUp(500, started, 1200);
   const count100 = useCountUp(100, started, 1000);
 
@@ -155,7 +156,7 @@ export function AnimatedKpiStrip({ locale }: { locale: Locale }) {
           className="text-[2.375rem] sm:text-[3rem] font-extrabold tracking-[-0.04em] leading-none font-mono-num"
           style={{ color: "var(--label)" }}
         >
-          {count15}
+          {count26}
         </div>
         <p
           className="mt-2 text-[0.875rem] font-medium"
@@ -947,27 +948,18 @@ export function FloatingMarketplaceWall({ locale }: { locale: Locale }) {
   const all = useMemo(() => [...US_PLATFORMS, ...UK_PLATFORMS], []);
 
   const isHighlighted = (p: PlatformConfig): boolean => {
-    if (filterIdx === 0) return p.region === "US";
-    if (filterIdx === 1) return p.region === "UK";
-    return (
-      p.id === "depop" ||
-      p.id === "depop-uk" ||
-      p.id === "vinted-uk" ||
-      p.id === "tiktok-shop" ||
-      p.id === "amazon-fba"
-    );
+    const grp = getPlatformGroup(p.id);
+    if (filterIdx === 0) return grp === "flagship" || grp === "resale";
+    if (filterIdx === 1) return grp === "uk";
+    return grp === "payments";
   };
 
-  // Split the 15 platforms across 3 vertical floating columns (5 each, duplicated for seamless drift)
+  // Split 18 highlighted platforms cleanly across 3 counter-oscillating vertical columns
   const columns = useMemo(() => {
-    const col1 = [all[0], all[3], all[6], all[9], all[12]];
-    const col2 = [all[1], all[4], all[7], all[10], all[13]];
-    const col3 = [all[2], all[5], all[8], all[11], all[14]];
-    return [
-      [...col1, col1[0], col1[1]],
-      [...col2, col2[0], col2[1]],
-      [...col3, col3[0], col3[1]],
-    ];
+    const col1 = all.filter((_, i) => i % 3 === 0).slice(0, 7);
+    const col2 = all.filter((_, i) => i % 3 === 1).slice(0, 7);
+    const col3 = all.filter((_, i) => i % 3 === 2).slice(0, 7);
+    return [col1, col2, col3];
   }, [all]);
 
   const filterItems = [

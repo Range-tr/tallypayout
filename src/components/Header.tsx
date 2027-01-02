@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Bookmark,
   FileCheck2,
   FileSpreadsheet,
   FlaskConical,
@@ -13,6 +14,7 @@ import {
   Moon,
   Scale,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Sun,
   TrendingUp,
@@ -25,6 +27,7 @@ import { UK_PLATFORMS, US_PLATFORMS } from "@/data/platforms";
 import { LOCALES, Locale } from "@/i18n/translations";
 import { useI18n } from "@/components/LanguageProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import { useSellerWorkspace } from "@/components/SellerWorkspaceProvider";
 import { STUDIO_TRANSLATIONS } from "@/i18n/studio-translations";
 
 export function Header() {
@@ -37,6 +40,7 @@ export function Header() {
 
   const { locale, setLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
+  const { defaults, vault, setActiveDrawer } = useSellerWorkspace();
   const st = STUDIO_TRANSLATIONS[locale];
 
   const homeHref = locale === "en" ? "/" : `/${locale}/`;
@@ -76,7 +80,6 @@ export function Header() {
     { href: "/compare/", label: t.navCompare },
     { href: "/statement-audit/", label: st.navAudit },
     { href: "/bulk-calculator/", label: t.navBulk },
-    { href: "/fee-history/", label: t.navHistory },
   ];
 
   const allPlatforms = useMemo(() => [...US_PLATFORMS, ...UK_PLATFORMS], []);
@@ -165,14 +168,14 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-[62px] items-center justify-between gap-3 py-2">
           {/* Left: Brand + Airy Flat Links */}
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex items-center gap-3.5 shrink-0">
             <Link
               href={homeHref}
-              className="flex items-center gap-2.5 min-h-[40px] transition-opacity hover:opacity-80"
+              className="flex items-center gap-2 min-h-[40px] transition-opacity hover:opacity-80"
               style={{ color: "var(--label)" }}
             >
               <BrandMark className="h-8 w-8 shrink-0" />
-              <span className="text-[1.0625rem] font-bold tracking-[-0.025em]">
+              <span className="text-[1.03125rem] font-bold tracking-[-0.025em]">
                 {SITE_CONFIG.name}
               </span>
             </Link>
@@ -185,7 +188,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center min-h-[34px] rounded-full px-3 text-[0.84375rem] font-medium transition-colors hover:bg-[var(--fill)]"
+                  className="inline-flex items-center min-h-[34px] rounded-full px-2.5 text-[0.8125rem] font-medium whitespace-nowrap transition-colors hover:bg-[var(--fill)]"
                   style={{ color: "var(--label-2)" }}
                 >
                   {item.label}
@@ -197,7 +200,7 @@ export function Header() {
           {/* Center: Interactive "/" Command & Cycling Prompt Search Pill */}
           <div
             ref={boxRef}
-            className="hidden md:block relative flex-1 min-w-[230px] max-w-[340px] lg:max-w-[380px] mx-2"
+            className="hidden md:block relative flex-1 min-w-[175px] max-w-[265px] 2xl:max-w-[335px] mx-1.5"
           >
             <form
               onSubmit={(e) => {
@@ -382,8 +385,62 @@ export function Header() {
             )}
           </div>
 
-          {/* Right: Language + Theme + Emerald Pill CTA + Mobile Hamburger */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right: My Store + SKU Vault + Language + Theme + Mobile Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveDrawer("defaults")}
+              className="hidden sm:inline-flex items-center gap-1.5 h-[35px] rounded-full px-3 text-[0.78125rem] font-semibold transition-colors hover:bg-[var(--fill)] cursor-pointer"
+              style={{
+                background: "var(--fill-2)",
+                border: "1px solid var(--border)",
+                color: "var(--label)",
+              }}
+            >
+              <SlidersHorizontal
+                className="h-3.5 w-3.5"
+                style={{ color: "var(--accent-text)" }}
+              />
+              <span className="hidden lg:inline max-w-[78px] truncate">
+                {defaults.shopName.trim() || st.wsDefaultsBtn}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveDrawer("vault")}
+              className="inline-flex items-center gap-1.5 h-[35px] rounded-full px-3 text-[0.78125rem] font-semibold transition-transform active:scale-95 cursor-pointer"
+              style={{
+                background:
+                  vault.length > 0
+                    ? "var(--btn-primary-bg)"
+                    : "var(--fill-2)",
+                color:
+                  vault.length > 0
+                    ? "var(--btn-primary-fg)"
+                    : "var(--label)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{st.wsVaultBtn}</span>
+              <span
+                className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold font-mono-num"
+                style={{
+                  background:
+                    vault.length > 0
+                      ? "rgba(255,255,255,0.22)"
+                      : "var(--bg-cell)",
+                  color:
+                    vault.length > 0
+                      ? "#ffffff"
+                      : "var(--accent-text)",
+                }}
+              >
+                {vault.length}
+              </span>
+            </button>
+
             <div className="relative flex items-center">
               <Globe
                 className="pointer-events-none absolute left-2.5 h-3.5 w-3.5"
@@ -443,17 +500,6 @@ export function Header() {
               )}
             </button>
 
-            <Link
-              href={`${homeHref}#studio-showcase`}
-              className="hidden sm:inline-flex items-center justify-center h-[35px] rounded-full px-4 text-[0.8125rem] font-semibold transition-transform active:scale-[0.97]"
-              style={{
-                background: "var(--btn-primary-bg)",
-                color: "var(--btn-primary-fg)",
-              }}
-            >
-              {st.navStartBtn}
-            </Link>
-
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -478,9 +524,32 @@ export function Header() {
           }}
         >
           <div className="divide-y divide-[var(--separator)]">
+            <div className="flex items-center gap-2 py-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setActiveDrawer("defaults");
+                }}
+                className="flex-1 apple-btn apple-btn--tinted !min-h-[38px] !text-[0.8125rem]"
+              >
+                {st.wsDefaultsBtn}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setActiveDrawer("vault");
+                }}
+                className="flex-1 apple-btn apple-btn--prominent !min-h-[38px] !text-[0.8125rem]"
+              >
+                {st.wsVaultBtn} ({vault.length})
+              </button>
+            </div>
             {[
               ...navLinks,
               { href: `${homeHref}#uk-calculators`, label: t.navUkCalc },
+              { href: "/fee-history/", label: t.navHistory },
               { href: "/profit-lab/", label: t.navProfitLab },
             ].map((item) => (
               <Link

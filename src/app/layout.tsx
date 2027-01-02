@@ -23,15 +23,19 @@ export const metadata: Metadata = {
     "Free, privacy-first 2027 US & UK marketplace fee calculators, reverse pricing solvers, stock-style historical fee trend charts, and multi-platform profit comparisons.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/tp-icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/tp-icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/tp-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/tp-favicon.ico", sizes: "48x48" },
+      { url: "/tp-icon.svg", type: "image/svg+xml" },
     ],
-    shortcut: ["/favicon.ico"],
+    shortcut: ["/tp-favicon.ico"],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      {
+        url: "/tp-apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
     ],
   },
   robots: {

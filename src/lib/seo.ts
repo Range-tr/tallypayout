@@ -64,7 +64,7 @@ export function buildWebApplicationSchema({
       url: SITE_CONFIG.url,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_CONFIG.url}/icon-512.png`,
+        url: `${SITE_CONFIG.url}/tp-icon-512.png`,
         width: 512,
         height: 512,
       },
